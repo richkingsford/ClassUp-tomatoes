@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassUp - Admin View</title>
+    <style>
+        body {
+            font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+            margin: 0; min-height: 100vh;
+            background:
+                radial-gradient(circle at 12% 20%, #ffd37f 0%, #ffd37f22 28%, transparent 29%),
+                radial-gradient(circle at 88% 82%, #89d5ff 0%, #89d5ff22 24%, transparent 25%),
+                linear-gradient(150deg, #f7fbff 0%, #fefaf2 45%, #f6fbf7 100%);
+            color: #1f2937;
+        }
+        .container {
+            max-width: 1280px; margin: 0 auto 28px;
+            background: #ffffffea; border: 1px solid #dbe5f1;
+            border-radius: 0 18px 18px 18px; padding: 28px;
+            box-shadow: 0 12px 34px rgba(18,50,84,0.12);
+        }
+        .top-nav {
+            display: flex; gap: 4px; max-width: 1280px;
+            margin: 28px auto -1px; padding: 0 4px;
+            position: relative; z-index: 1;
+        }
+        .nav-tab {
+            padding: 8px 18px; font-size: 14px; font-weight: 600;
+            color: #4b5563; text-decoration: none;
+            border-radius: 10px 10px 0 0;
+            background: rgba(255,255,255,0.5);
+            border: 1px solid #dbe5f1; border-bottom: none;
+            transition: background 0.2s, color 0.2s;
+        }
+        .nav-tab:hover { background: rgba(255,255,255,0.8); color: #12375e; }
+        .nav-tab.active {
+            background: #ffffffea; color: #12375e;
+            border-bottom: 1px solid #ffffffea;
+            margin-bottom: -1px; position: relative; z-index: 1;
+        }
+        h1 { text-align: center; color: #12375e; margin: 0 0 6px; }
+        .subtitle { text-align: center; color: #4b5563; margin: 0 0 20px; font-size: 14px; }
+        .dashboard { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+        .stat-card {
+            flex: 1; min-width: 120px;
+            background: #f7fbff; border: 1px solid #d8e4f2; border-radius: 10px;
+            padding: 14px 16px; text-align: center;
+        }
+        .stat-card .label { font-size: 11px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; }
+        .stat-card .value { font-size: 22px; font-weight: 700; color: #12375e; margin: 4px 0; }
+        .stat-card .detail { font-size: 12px; color: #4b5563; }
+        .demand-section { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+        .demand-card {
+            flex: 1; min-width: 280px;
+            background: #f7fbff; border: 1px solid #d8e4f2; border-radius: 10px;
+            padding: 14px 16px;
+        }
+        .demand-card h3 { margin: 0 0 8px; font-size: 14px; color: #12375e; }
+        .demand-card.high h3 { color: #b45309; }
+        .demand-card.low h3 { color: #1e6daa; }
+        .demand-list { list-style: none; padding: 0; margin: 0; }
+        .demand-list li {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 5px 0; border-bottom: 1px solid #eef3fa; font-size: 13px;
+        }
+        .demand-list li:last-child { border-bottom: none; }
+        .demand-badge {
+            font-size: 11px; font-weight: 700; padding: 2px 8px;
+            border-radius: 999px; white-space: nowrap;
+        }
+        .demand-badge.high { background: #fff2d3; color: #9a670f; border: 1px solid #efd08f; }
+        .demand-badge.low { background: #e8f4fd; color: #1e6daa; border: 1px solid #b3d7f0; }
+        .controls {
+            display: flex; gap: 10px; flex-wrap: wrap;
+            margin-bottom: 14px; align-items: center;
+        }
+        .controls input, .controls select {
+            padding: 8px 12px; border: 1px solid #d8e4f2; border-radius: 8px;
+            font-size: 14px; font-family: inherit; background: #fff;
+        }
+        .controls input { flex: 1; min-width: 200px; }
+        .controls select { min-width: 120px; }
+        .result-count { font-size: 13px; color: #6b7280; margin-left: auto; white-space: nowrap; }
+        .table-wrap { overflow-x: auto; max-height: 70vh; overflow-y: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th {
+            background: #eef3fa; color: #12375e; padding: 10px 8px;
+            text-align: left; cursor: pointer; user-select: none;
+            position: sticky; top: 0; white-space: nowrap; z-index: 2;
+        }
+        th:hover { background: #dde8f5; }
+        th .sort-arrow { font-size: 10px; margin-left: 4px; opacity: 0.4; }
+        th.sorted .sort-arrow { opacity: 1; }
+        td { padding: 8px; border-bottom: 1px solid #eef3fa; }
+        tr:hover td { background: #f1f8ff; }
+        .fill-bar {
+            width: 60px; height: 8px; background: #e5e7eb; border-radius: 4px;
+            display: inline-block; vertical-align: middle; margin-right: 6px;
+        }
+        .fill-bar-inner { height: 100%; border-radius: 4px; }
+        .tag {
+            display: inline-block; font-size: 11px; padding: 1px 7px;
+            border-radius: 999px; font-weight: 600;
+        }
+        .tag-required { background: #fff2d3; color: #9a670f; border: 1px solid #efd08f; }
+        .tag-elective { background: #e8f4fd; color: #1e6daa; border: 1px solid #b3d7f0; }
+        .tag-full { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+        @media (max-width: 768px) {
+            .container { margin: 10px; padding: 14px; }
+            .controls { flex-direction: column; }
+            .controls input, .controls select { min-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <a class="nav-tab" href="index.html">Student View</a>
+        <a class="nav-tab active" href="admin.html">Admin View</a>
+    </nav>
+    <div class="container">
+        <h1>Admin View — Course Overview</h1>
+        <p class="subtitle">Read-only view of all course sections with enrollment data and demand analytics</p>
+        <div class="dashboard" id="dashboard"></div>
+        <div class="demand-section" id="demand-section"></div>
+        <div class="controls">
+            <input type="text" id="search" placeholder="Search courses, instructors, rooms…">
+            <select id="filter-subject"><option value="">All Subjects</option></select>
+            <select id="filter-type"><option value="">All Types</option></select>
+            <select id="filter-level"><option value="">All Levels</option></select>
+            <select id="filter-pattern"><option value="">All Days</option></select>
+            <span class="result-count" id="result-count"></span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead id="thead"></thead>
+                <tbody id="tbody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="classes-data.js"></script>
+    <script src="students-data.js"></script>
+    <script>
+    (() => {
+        const classes = CLASSES_DATA;
+        const students = STUDENTS_DATA;
+
+        // Compute per-section student counts from student data
+        const sectionStudentCount = {};
+        students.forEach(s => s.enrolledSections.forEach(sid => {
+            sectionStudentCount[sid] = (sectionStudentCount[sid] || 0) + 1;
+        }));
+
+        // Enrich class data
+        const data = classes.map(c => ({
+            ...c,
+            studentCount: sectionStudentCount[c.id] || 0
+        }));
+
+        const columns = [
+            { key: 'sectionCode', label: 'Section' },
+            { key: 'name', label: 'Course' },
+            { key: 'subject', label: 'Subject' },
+            { key: 'level', label: 'Level' },
+            { key: 'type', label: 'Type' },
+            { key: 'isRequired', label: 'Req?' },
+            { key: 'instructor', label: 'Instructor' },
+            { key: 'meetingPattern', label: 'Day' },
+            { key: 'period', label: 'Period' },
+            { key: 'room', label: 'Room' },
+            { key: 'enrollment', label: 'Seats' },
+            { key: 'studentCount', label: 'Students' },
+            { key: 'coursePopularity', label: 'Popularity' },
+        ];
+
+        let sortCol = 'name', sortDir = 1;
+
+        // Dashboard
+        const totalSections = data.length;
+        const totalStudents = students.length;
+        const totalEnrolled = data.reduce((s, c) => s + c.enrolled, 0);
+        const totalSeats = data.reduce((s, c) => s + c.maxEnrolled, 0);
+        const fullSections = data.filter(c => c.enrolled >= c.maxEnrolled).length;
+        const avgPopularity = (data.reduce((s, c) => s + c.coursePopularity, 0) / data.length).toFixed(1);
+        const uniqueSubjects = new Set(data.map(c => c.subject)).size;
+        const gradeBreakdown = {};
+        students.forEach(s => gradeBreakdown[s.grade] = (gradeBreakdown[s.grade] || 0) + 1);
+        const gradeStr = ['Freshman','Sophomore','Junior','Senior'].map(g => `${g[0]}:${gradeBreakdown[g]||0}`).join(' ');
+
+        document.getElementById('dashboard').innerHTML = [
+            { label: 'Students', value: totalStudents.toLocaleString(), detail: gradeStr },
+            { label: 'Sections', value: totalSections, detail: `${uniqueSubjects} subjects` },
+            { label: 'Enrolled', value: totalEnrolled.toLocaleString(), detail: `of ${totalSeats.toLocaleString()} seats` },
+            { label: 'Occupancy', value: Math.round(totalEnrolled / totalSeats * 100) + '%', detail: `${fullSections} full` },
+            { label: 'Avg Popularity', value: avgPopularity, detail: 'out of 10' },
+        ].map(s => `<div class="stat-card"><div class="label">${s.label}</div><div class="value">${s.value}</div><div class="detail">${s.detail}</div></div>`).join('');
+
+        // Demand — aggregate by subject
+        const subjMap = {};
+        data.forEach(c => {
+            if (!subjMap[c.subject]) subjMap[c.subject] = { pop: 0, n: 0, enrolled: 0, max: 0, students: 0 };
+            subjMap[c.subject].pop += c.coursePopularity;
+            subjMap[c.subject].n++;
+            subjMap[c.subject].enrolled += c.enrolled;
+            subjMap[c.subject].max += c.maxEnrolled;
+            subjMap[c.subject].students += c.studentCount;
+        });
+        const subjList = Object.entries(subjMap).map(([s, d]) => ({
+            subject: s, avgPop: d.pop / d.n, fillPct: Math.round(d.enrolled / d.max * 100), students: d.students
+        })).sort((a, b) => b.avgPop - a.avgPop);
+
+        const top5 = subjList.slice(0, 5);
+        const bot5 = [...subjList].sort((a, b) => a.avgPop - b.avgPop).slice(0, 5);
+
+        function demandHTML(title, items, cls) {
+            return `<div class="demand-card ${cls}"><h3>${title}</h3><ul class="demand-list">${items.map(i =>
+                `<li><span>${i.subject}</span><span class="demand-badge ${cls}">${i.students} students · ${i.avgPop.toFixed(1)} pop · ${i.fillPct}% full</span></li>`
+            ).join('')}</ul></div>`;
+        }
+        document.getElementById('demand-section').innerHTML =
+            demandHTML('🔥 High Demand (Top 5)', top5, 'high') +
+            demandHTML('📉 Low Demand (Bottom 5)', bot5, 'low');
+
+        // Filters
+        function populateSelect(id, values) {
+            const sel = document.getElementById(id);
+            [...new Set(values)].sort().forEach(v => {
+                sel.innerHTML += `<option value="${v}">${v}</option>`;
+            });
+        }
+        populateSelect('filter-subject', data.map(c => c.subject));
+        populateSelect('filter-type', data.map(c => c.type));
+        populateSelect('filter-level', data.map(c => c.level));
+        populateSelect('filter-pattern', data.map(c => c.meetingPattern));
+
+        // Header
+        document.getElementById('thead').innerHTML = '<tr>' + columns.map(c =>
+            `<th data-key="${c.key}">${c.label}<span class="sort-arrow">▲</span></th>`
+        ).join('') + '</tr>';
+
+        function getFiltered() {
+            const q = document.getElementById('search').value.toLowerCase();
+            const fSubj = document.getElementById('filter-subject').value;
+            const fType = document.getElementById('filter-type').value;
+            const fLevel = document.getElementById('filter-level').value;
+            const fPat = document.getElementById('filter-pattern').value;
+            return data.filter(c => {
+                if (fSubj && c.subject !== fSubj) return false;
+                if (fType && c.type !== fType) return false;
+                if (fLevel && c.level !== fLevel) return false;
+                if (fPat && c.meetingPattern !== fPat) return false;
+                if (q) {
+                    const hay = [c.name, c.subject, c.sectionCode, c.instructor, c.room, c.type, c.level, c.description].join(' ').toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+        }
+
+        function sortData(arr) {
+            return arr.sort((a, b) => {
+                let va = a[sortCol], vb = b[sortCol];
+                if (sortCol === 'enrollment') { va = a.enrolled / a.maxEnrolled; vb = b.enrolled / b.maxEnrolled; }
+                if (typeof va === 'string') return va.localeCompare(vb) * sortDir;
+                if (typeof va === 'boolean') return ((va ? 1 : 0) - (vb ? 1 : 0)) * sortDir;
+                return (va - vb) * sortDir;
+            });
+        }
+
+        function fillColor(pct) {
+            if (pct >= 95) return '#ef4444';
+            if (pct >= 80) return '#f59e0b';
+            return '#22c55e';
+        }
+
+        function render() {
+            const filtered = sortData(getFiltered());
+            document.getElementById('result-count').textContent = `${filtered.length} of ${data.length} sections`;
+            document.querySelectorAll('th').forEach(th => {
+                th.classList.toggle('sorted', th.dataset.key === sortCol);
+                th.querySelector('.sort-arrow').textContent = th.dataset.key === sortCol ? (sortDir === 1 ? '▲' : '▼') : '▲';
+            });
+            document.getElementById('tbody').innerHTML = filtered.map(c => {
+                const pct = Math.round(c.enrolled / c.maxEnrolled * 100);
+                return `<tr>
+                    <td>${c.sectionCode}</td>
+                    <td>${c.name}</td>
+                    <td>${c.subject}</td>
+                    <td>${c.level}</td>
+                    <td>${c.type}</td>
+                    <td>${c.isRequired ? '<span class="tag tag-required">Required</span>' : '<span class="tag tag-elective">Elective</span>'}</td>
+                    <td>${c.instructor}</td>
+                    <td>${c.meetingPattern}</td>
+                    <td>${c.period}</td>
+                    <td>${c.room}</td>
+                    <td><span class="fill-bar"><span class="fill-bar-inner" style="width:${pct}%;background:${fillColor(pct)}"></span></span>${c.enrolled}/${c.maxEnrolled}${pct >= 100 ? ' <span class="tag tag-full">FULL</span>' : ''}</td>
+                    <td>${c.studentCount}</td>
+                    <td>${c.coursePopularity}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        document.getElementById('thead').addEventListener('click', e => {
+            const th = e.target.closest('th');
+            if (!th) return;
+            const key = th.dataset.key;
+            if (sortCol === key) sortDir *= -1;
+            else { sortCol = key; sortDir = 1; }
+            render();
+        });
+
+        ['search', 'filter-subject', 'filter-type', 'filter-level', 'filter-pattern'].forEach(id => {
+            document.getElementById(id).addEventListener('input', render);
+            document.getElementById(id).addEventListener('change', render);
+        });
+
+        render();
+    })();
+    </script>
+</body>
+</html>

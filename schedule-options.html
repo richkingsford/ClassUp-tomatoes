@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassUp - Schedule Options</title>
+    <style>
+        body {
+            font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 12% 20%, #ffd37f 0%, #ffd37f22 28%, transparent 29%),
+                radial-gradient(circle at 88% 82%, #89d5ff 0%, #89d5ff22 24%, transparent 25%),
+                linear-gradient(150deg, #f7fbff 0%, #fefaf2 45%, #f6fbf7 100%);
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 28px auto;
+            background: #ffffffea;
+            border: 1px solid #dbe5f1;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 12px 34px rgba(18, 50, 84, 0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #12375e;
+            margin: 0;
+            letter-spacing: 0.3px;
+        }
+
+        .greeting {
+            text-align: center;
+            font-size: 18px;
+            color: #2c5c8f;
+            margin: 10px 0 0;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin: 14px auto 18px;
+            color: #4b5563;
+            max-width: 760px;
+            line-height: 1.45;
+        }
+
+        .summary {
+            background: #f7fbff;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            text-align: center;
+            border: 1px solid #d8e4f2;
+            color: #334155;
+            font-weight: 600;
+        }
+
+        .option-card {
+            background: #f8fbff;
+            border: 1px solid #d8e4f2;
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .option-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .option-title {
+            font-size: 20px;
+            color: #12375e;
+            margin: 0;
+        }
+
+        .fit-score {
+            background: #ecf6ff;
+            border: 1px solid #c8def6;
+            border-radius: 999px;
+            padding: 5px 10px;
+            color: #1e6daa;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .day-panel {
+            background: #ffffff;
+            border: 1px solid #dbe6f3;
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .day-title {
+            margin: 0 0 8px;
+            color: #12375e;
+            font-size: 16px;
+        }
+
+        .class-list {
+            margin: 0;
+            padding-left: 18px;
+            color: #334155;
+            line-height: 1.45;
+        }
+
+        .class-list li {
+            margin: 6px 0;
+        }
+
+        .course-name {
+            display: block;
+            color: #1f2937;
+            font-weight: 600;
+        }
+
+        .course-detail {
+            display: block;
+            color: #4b5563;
+            font-size: 13px;
+            margin-top: 1px;
+        }
+
+        .notes {
+            margin: 0;
+            padding: 10px 12px;
+            background: #fff6e5;
+            border: 1px solid #efc16a;
+            border-radius: 9px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .btn {
+            padding: 12px 26px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1e6daa 0%, #2f84c8 100%);
+            color: white;
+            box-shadow: 0 5px 16px rgba(30, 109, 170, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(30, 109, 170, 0.42);
+        }
+
+        .btn-secondary {
+            background: #edf5ff;
+            color: #1e6daa;
+            border: 1px solid #c7ddf4;
+        }
+
+        .btn-secondary:hover {
+            background: #e4f0ff;
+        }
+
+        .btn:disabled {
+            background: #9ca3af;
+            color: #ffffff;
+            border: none;
+            box-shadow: none;
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        .option-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+
+        .progress-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .nav-arrow {
+            width: 40px;
+            height: 40px;
+            border-radius: 999px;
+            border: 1px solid #9fd0ef;
+            background: linear-gradient(180deg, #8fd0f3 0%, #71c3eb 100%);
+            color: #f8fcff;
+            font-size: 23px;
+            font-weight: 700;
+            line-height: 1;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 3px 10px rgba(63, 149, 199, 0.18);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+        }
+
+        .nav-arrow:hover {
+            transform: translateY(-1px);
+            filter: brightness(0.98);
+            box-shadow: 0 5px 12px rgba(63, 149, 199, 0.24);
+        }
+
+        .nav-arrow:disabled {
+            opacity: 0.45;
+            box-shadow: none;
+            filter: grayscale(0.2);
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #c7d8eb;
+        }
+
+        .dot.active {
+            background: #2f84c8;
+        }
+
+        .empty-state {
+            text-align: center;
+            background: #fff6e5;
+            border: 1px solid #efc16a;
+            border-radius: 10px;
+            padding: 16px;
+            color: #6b7280;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 760px) {
+            .container {
+                margin: 14px;
+                padding: 18px;
+            }
+
+            .days-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .greeting {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Review Your 3 Schedule Options</h1>
+        <div class="greeting">Hi Hailey Kingsford, Senior at Riverbend High School</div>
+        <p class="subtitle">Step through each option, compare your A/B days, and choose the one you like best before fine-tuning details.</p>
+
+        <div id="summary" class="summary">Option 1 of 3</div>
+
+        <div id="empty-state" class="empty-state" hidden>
+            We do not have enough ranking data yet. Go back and complete your interest ranking first.
+        </div>
+
+        <section id="option-card" class="option-card" hidden>
+            <div class="option-header">
+                <h2 id="option-title" class="option-title">Option 1</h2>
+                <span id="fit-score" class="fit-score">Fit Score: --</span>
+            </div>
+
+            <div class="days-grid">
+                <div class="day-panel">
+                    <h3 class="day-title">A Day</h3>
+                    <ol id="aday-list" class="class-list"></ol>
+                </div>
+                <div class="day-panel">
+                    <h3 class="day-title">B Day</h3>
+                    <ol id="bday-list" class="class-list"></ol>
+                </div>
+            </div>
+
+            <p id="option-notes" class="notes"></p>
+        </section>
+
+        <div class="option-nav">
+            <button id="prev-arrow" class="nav-arrow" type="button" aria-label="Previous option">&#8249;</button>
+            <div id="dots" class="progress-dots"></div>
+            <button id="next-arrow" class="nav-arrow" type="button" aria-label="Next option">&#8250;</button>
+        </div>
+
+        <div class="actions">
+            <button id="back-btn" class="btn btn-secondary" type="button">Back to Ranking</button>
+            <button id="fine-tune-btn" class="btn btn-primary" type="button">Fine-tune this option</button>
+        </div>
+    </div>
+
+    <script>
+        const REQUIRED_SUBJECTS = ["English", "Mathematics", "Science", "History", "Physical"];
+
+        const rankedInterests = parseArrayFromStorage('rankedInterests');
+        const strongPreferenceCounts = parseObjectFromStorage('strongPreferenceCounts');
+
+        const summaryEl = document.getElementById('summary');
+        const optionCardEl = document.getElementById('option-card');
+        const emptyStateEl = document.getElementById('empty-state');
+        const optionTitleEl = document.getElementById('option-title');
+        const fitScoreEl = document.getElementById('fit-score');
+        const adayListEl = document.getElementById('aday-list');
+        const bdayListEl = document.getElementById('bday-list');
+        const notesEl = document.getElementById('option-notes');
+        const dotsEl = document.getElementById('dots');
+        const prevArrow = document.getElementById('prev-arrow');
+        const nextArrow = document.getElementById('next-arrow');
+
+        const backBtn = document.getElementById('back-btn');
+        const fineTuneBtn = document.getElementById('fine-tune-btn');
+
+        let options = [];
+        let currentIndex = 0;
+
+        initialize();
+
+        function parseArrayFromStorage(key) {
+            const raw = localStorage.getItem(key);
+            if (!raw) {
+                return [];
+            }
+
+            try {
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function parseObjectFromStorage(key) {
+            const raw = localStorage.getItem(key);
+            if (!raw) {
+                return {};
+            }
+
+            try {
+                const parsed = JSON.parse(raw);
+                return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+            } catch (error) {
+                return {};
+            }
+        }
+
+        function initialize() {
+            const electives = rankedInterests.filter((subject) => !REQUIRED_SUBJECTS.includes(subject));
+
+            if (electives.length === 0) {
+                showEmptyState();
+                return;
+            }
+
+            options = buildScheduleOptions(electives, strongPreferenceCounts);
+            localStorage.setItem('scheduleOptions', JSON.stringify(options));
+
+            renderDots();
+            renderOption();
+            hookEvents();
+        }
+
+        function showEmptyState() {
+            emptyStateEl.hidden = false;
+            optionCardEl.hidden = true;
+            summaryEl.textContent = 'No schedule options available yet';
+            prevArrow.disabled = true;
+            nextArrow.disabled = true;
+            fineTuneBtn.disabled = true;
+        }
+
+        function buildScheduleOptions(electives, preferenceMap) {
+            const requiredA = ["English", "Mathematics", "Science"];
+            const requiredB = ["History", "Physical Education"];
+
+            const weighted = [...electives].sort((a, b) => {
+                const aScore = preferenceMap[a] || 0;
+                const bScore = preferenceMap[b] || 0;
+                return bScore - aScore;
+            });
+
+            const byRank = [...electives];
+            const balanced = interleaveArrays(weighted, byRank).slice(0, electives.length);
+            const sectionCatalog = createSectionCatalog(electives);
+
+            const option1Electives = byRank.slice(0, 6);
+            const option2Electives = rotateArray(weighted, 1).slice(0, 6);
+            const option3Electives = rotateArray(balanced, 2).slice(0, 6);
+
+            return [
+                buildOption(1, requiredA, requiredB, option1Electives, 92, 'Leans heavily into your ranked order and top classes.', sectionCatalog),
+                buildOption(2, requiredA, requiredB, option2Electives, 95, 'Optimized around your Strong Preference points.', sectionCatalog),
+                buildOption(3, requiredA, requiredB, option3Electives, 89, 'Balanced mix between rank order and preference strength.', sectionCatalog)
+            ];
+        }
+
+        function buildOption(id, requiredA, requiredB, electives, fitScore, notes, sectionCatalog) {
+            const aElectives = electives.filter((_, index) => index % 2 === 0).slice(0, 3);
+            const bElectives = electives.filter((_, index) => index % 2 !== 0).slice(0, 3);
+            const aDay = mixDaySchedule(requiredA, aElectives, id, 'A');
+            const bDay = mixDaySchedule(requiredB, bElectives, id, 'B');
+            const allSubjects = [...new Set([...aDay, ...bDay])];
+            const sectionAssignments = assignSectionsForOption(allSubjects, sectionCatalog, aDay, bDay, id - 1);
+
+            return {
+                id,
+                title: `Option ${id}`,
+                fitScore,
+                aDay,
+                bDay,
+                sectionAssignments,
+                notes
+            };
+        }
+
+        function mixDaySchedule(requiredSubjects, electiveSubjects, optionId, dayPattern) {
+            const slotTemplates = dayPattern === 'A'
+                ? [
+                    ['required', 'elective', 'required', 'elective', 'required', 'elective'],
+                    ['elective', 'required', 'elective', 'required', 'elective', 'required'],
+                    ['required', 'elective', 'elective', 'required', 'required', 'elective']
+                ]
+                : [
+                    ['elective', 'required', 'elective', 'required', 'elective'],
+                    ['required', 'elective', 'required', 'elective', 'elective'],
+                    ['elective', 'elective', 'required', 'elective', 'required']
+                ];
+
+            const template = slotTemplates[(optionId - 1) % slotTemplates.length];
+            const requiredQueue = [...requiredSubjects];
+            const electiveQueue = [...electiveSubjects];
+
+            return template.map((slotType) => {
+                if (slotType === 'required' && requiredQueue.length > 0) {
+                    return requiredQueue.shift();
+                }
+                if (slotType === 'elective' && electiveQueue.length > 0) {
+                    return electiveQueue.shift();
+                }
+                return requiredQueue.shift() || electiveQueue.shift();
+            }).filter(Boolean);
+        }
+
+        function createSectionCatalog(electives) {
+            const requiredSubjects = ["English", "Mathematics", "Science", "History", "Physical Education"];
+            const teacherPool = [
+                "Ms. Lee", "Mr. Patel", "Mrs. Thompson", "Dr. Alvarez", "Ms. Chen", "Mr. Brooks",
+                "Mrs. Morgan", "Dr. Rivera", "Ms. Nelson", "Mr. Carter", "Mrs. Diaz", "Dr. James"
+            ];
+            const roomPool = ["102", "104", "109", "117", "121", "204", "208", "215", "301", "Lab 2"];
+            const catalog = {};
+
+            requiredSubjects.forEach((subject) => {
+                catalog[subject] = buildSections(subject, 3, teacherPool, roomPool);
+            });
+
+            const twoSectionCount = Math.floor(electives.length / 2);
+            electives.forEach((subject, index) => {
+                const sectionCount = index < twoSectionCount ? 2 : 1;
+                catalog[subject] = buildSections(subject, sectionCount, teacherPool, roomPool);
+            });
+
+            return catalog;
+        }
+
+        function buildSections(subject, sectionCount, teacherPool, roomPool) {
+            const seed = hashSubject(subject);
+            const sections = [];
+
+            for (let i = 0; i < sectionCount; i += 1) {
+                sections.push({
+                    code: `Section ${i + 1}`,
+                    instructor: teacherPool[(seed + i * 3) % teacherPool.length],
+                    room: roomPool[(seed + i * 5) % roomPool.length]
+                });
+            }
+
+            return sections;
+        }
+
+        function assignSectionsForOption(subjects, sectionCatalog, aDay, bDay, optionOffset) {
+            const assignments = {};
+            const periodMap = {};
+
+            aDay.forEach((subject, index) => {
+                periodMap[subject] = { dayPattern: 'A', period: index + 1 };
+            });
+
+            bDay.forEach((subject, index) => {
+                periodMap[subject] = { dayPattern: 'B', period: index + 1 };
+            });
+
+            subjects.forEach((subject, index) => {
+                const sections = sectionCatalog[subject] || [{ code: 'Section 1', instructor: 'TBD', room: 'TBD' }];
+                const section = sections[(optionOffset + index) % sections.length];
+                assignments[subject] = {
+                    ...section,
+                    dayPattern: periodMap[subject] ? periodMap[subject].dayPattern : 'A',
+                    period: periodMap[subject] ? periodMap[subject].period : index + 1
+                };
+            });
+
+            return assignments;
+        }
+
+        function rotateArray(values, offset) {
+            if (values.length === 0) {
+                return [];
+            }
+
+            const shift = ((offset % values.length) + values.length) % values.length;
+            return [...values.slice(shift), ...values.slice(0, shift)];
+        }
+
+        function hashSubject(subject) {
+            return subject.split('').reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
+        }
+
+        function interleaveArrays(primary, secondary) {
+            const result = [];
+            const seen = new Set();
+            let i = 0;
+
+            while (i < primary.length || i < secondary.length) {
+                if (i < primary.length && !seen.has(primary[i])) {
+                    result.push(primary[i]);
+                    seen.add(primary[i]);
+                }
+                if (i < secondary.length && !seen.has(secondary[i])) {
+                    result.push(secondary[i]);
+                    seen.add(secondary[i]);
+                }
+                i += 1;
+            }
+
+            return result;
+        }
+
+        function renderDots() {
+            dotsEl.innerHTML = '';
+            options.forEach((_, index) => {
+                const dot = document.createElement('span');
+                dot.className = `dot${index === currentIndex ? ' active' : ''}`;
+                dotsEl.appendChild(dot);
+            });
+        }
+
+        function renderOption() {
+            const option = options[currentIndex];
+            optionCardEl.hidden = false;
+
+            summaryEl.textContent = `Option ${currentIndex + 1} of ${options.length}`;
+            optionTitleEl.textContent = option.title;
+            fitScoreEl.textContent = `Fit Score: ${option.fitScore}%`;
+            notesEl.textContent = option.notes;
+
+            renderClassList(adayListEl, option.aDay, option.sectionAssignments);
+            renderClassList(bdayListEl, option.bDay, option.sectionAssignments);
+
+            prevArrow.disabled = currentIndex === 0;
+            nextArrow.disabled = currentIndex === options.length - 1;
+
+            const dots = [...dotsEl.children];
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentIndex);
+            });
+        }
+
+        function renderClassList(targetEl, classes, sectionAssignments) {
+            targetEl.innerHTML = '';
+            classes.forEach((className) => {
+                const li = document.createElement('li');
+                const section = sectionAssignments && sectionAssignments[className];
+                if (section) {
+                    li.innerHTML = `
+                        <span class="course-name">${className}</span>
+                        <span class="course-detail">${section.dayPattern} Day Period ${section.period} | ${section.code} | ${section.instructor} | Room ${section.room}</span>
+                    `;
+                } else {
+                    li.innerHTML = `<span class="course-name">${className}</span>`;
+                }
+                targetEl.appendChild(li);
+            });
+        }
+
+        function hookEvents() {
+            backBtn.addEventListener('click', () => {
+                window.location.href = 'rank.html';
+            });
+
+            prevArrow.addEventListener('click', () => {
+                if (currentIndex > 0) {
+                    currentIndex -= 1;
+                    renderOption();
+                }
+            });
+
+            nextArrow.addEventListener('click', () => {
+                if (currentIndex < options.length - 1) {
+                    currentIndex += 1;
+                    renderOption();
+                }
+            });
+
+            fineTuneBtn.addEventListener('click', () => {
+                const selectedOptionId = options[currentIndex].id;
+                localStorage.setItem('selectedScheduleOption', String(selectedOptionId));
+                localStorage.setItem('selectedScheduleOptionData', JSON.stringify(options[currentIndex]));
+                window.location.href = 'fine-tune.html';
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassUp - Select Interests</title>
+    <style>
+        body {
+            font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 12% 20%, #ffd37f 0%, #ffd37f22 28%, transparent 29%),
+                radial-gradient(circle at 88% 82%, #89d5ff 0%, #89d5ff22 24%, transparent 25%),
+                linear-gradient(150deg, #f7fbff 0%, #fefaf2 45%, #f6fbf7 100%);
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto 28px;
+            background: #ffffffea;
+            border: 1px solid #dbe5f1;
+            border-radius: 0 18px 18px 18px;
+            padding: 28px;
+            box-shadow: 0 12px 34px rgba(18, 50, 84, 0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #12375e;
+            margin: 0;
+            letter-spacing: 0.3px;
+        }
+
+        .greeting {
+            text-align: center;
+            font-size: 18px;
+            color: #2c5c8f;
+            margin: 10px 0 0;
+            font-weight: 600;
+        }
+
+        p {
+            text-align: center;
+            margin: 14px auto 26px;
+            color: #4b5563;
+            max-width: 760px;
+            line-height: 1.45;
+        }
+
+        .interests {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .interest-item {
+            display: flex;
+            align-items: center;
+            background: #f8fbff;
+            border: 1px solid #d8e4f2;
+            border-radius: 10px;
+            padding: 12px 13px;
+            transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+        }
+
+        .interest-item:hover {
+            border-color: #7aa9d8;
+            background: #f1f8ff;
+            transform: translateY(-1px);
+        }
+
+        .interest-item.required {
+            background: #fff6e5;
+            border-color: #efc16a;
+        }
+
+        .interest-item input {
+            margin-right: 10px;
+            accent-color: #2f7fc1;
+            transform: scale(1.15);
+        }
+
+        .interest-item label {
+            font-weight: 500;
+            color: #1f2937;
+        }
+
+        .required-label {
+            font-size: 12px;
+            color: #9a670f;
+            font-weight: bold;
+            margin-left: auto;
+            background: #fff2d3;
+            border: 1px solid #efd08f;
+            border-radius: 999px;
+            padding: 2px 8px;
+        }
+
+        .summary {
+            background: #f7fbff;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            text-align: center;
+            border: 1px solid #d8e4f2;
+        }
+
+        .summary p {
+            margin: 4px 0;
+            font-size: 15px;
+            color: #334155;
+        }
+
+        .summary strong {
+            color: #12375e;
+        }
+
+        .helper-text {
+            text-align: center;
+            color: #6b7280;
+            margin: 0 0 14px;
+            font-size: 14px;
+        }
+
+        button {
+            display: block;
+            margin: 0 auto;
+            padding: 12px 26px;
+            font-size: 16px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e6daa 0%, #2f84c8 100%);
+            color: white;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 5px 16px rgba(30, 109, 170, 0.35);
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(30, 109, 170, 0.42);
+        }
+
+        button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .top-nav {
+            display: flex;
+            gap: 4px;
+            max-width: 980px;
+            margin: 28px auto -1px;
+            padding: 0 4px;
+            position: relative;
+            z-index: 1;
+        }
+        .nav-tab {
+            padding: 8px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #4b5563;
+            text-decoration: none;
+            border-radius: 10px 10px 0 0;
+            background: rgba(255,255,255,0.5);
+            border: 1px solid #dbe5f1;
+            border-bottom: none;
+            transition: background 0.2s, color 0.2s;
+        }
+        .nav-tab:hover { background: rgba(255,255,255,0.8); color: #12375e; }
+        .nav-tab.active {
+            background: #ffffffea;
+            color: #12375e;
+            border-bottom: 1px solid #ffffffea;
+            margin-bottom: -1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .random-pick-btn {
+            position: fixed;
+            left: 12px;
+            bottom: 12px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(18, 55, 94, 0.2);
+            background: rgba(18, 55, 94, 0.08);
+            color: #12375e;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            opacity: 0.02;
+            transition: opacity 0.2s ease;
+            box-shadow: none;
+            padding: 0;
+            margin: 0;
+            z-index: 20;
+        }
+
+        .random-pick-btn:hover {
+            opacity: 0.12;
+            transform: none;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                margin: 14px;
+                padding: 18px;
+            }
+
+            .greeting {
+                font-size: 16px;
+            }
+
+            .interests {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <a class="nav-tab active" href="index.html">Student View</a>
+        <a class="nav-tab" href="admin.html">Admin View</a>
+    </nav>
+    <div class="container">
+        <h1>Select Your Interests</h1>
+        <div class="greeting">Hi Hailey Kingsford, Senior at Riverbend High School</div>
+        <p>Pick classes you are interested in. Core graduation subjects are already selected for you, and your electives help us build your first schedule options.</p>
+
+        <form id="interests-form">
+            <div class="interests">
+            <div class="interest-item">
+                <input type="checkbox" id="algebra" name="interests" value="Algebra">
+                <label for="algebra">Algebra</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="anatomy" name="interests" value="Anatomy">
+                <label for="anatomy">Anatomy</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="art" name="interests" value="Art">
+                <label for="art">Art</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="astronomy" name="interests" value="Astronomy">
+                <label for="astronomy">Astronomy</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="biology" name="interests" value="Biology">
+                <label for="biology">Biology</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="calculus" name="interests" value="Calculus">
+                <label for="calculus">Calculus</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="chemistry" name="interests" value="Chemistry">
+                <label for="chemistry">Chemistry</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="computer" name="interests" value="Computer">
+                <label for="computer">Computer Science</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="debate" name="interests" value="Debate">
+                <label for="debate">Debate</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="drama" name="interests" value="Drama">
+                <label for="drama">Drama</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="economics" name="interests" value="Economics">
+                <label for="economics">Economics</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="engineering" name="interests" value="Engineering">
+                <label for="engineering">Engineering</label>
+            </div>
+            <div class="interest-item required">
+                <input type="checkbox" id="english" name="interests" value="English" checked disabled>
+                <label for="english">English</label>
+                <span class="required-label">Required</span>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="environmental" name="interests" value="Environmental">
+                <label for="environmental">Environmental Science</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="foreign" name="interests" value="Foreign">
+                <label for="foreign">Foreign Language</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="geography" name="interests" value="Geography">
+                <label for="geography">Geography</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="geometry" name="interests" value="Geometry">
+                <label for="geometry">Geometry</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="health" name="interests" value="Health">
+                <label for="health">Health</label>
+            </div>
+            <div class="interest-item required">
+                <input type="checkbox" id="history" name="interests" value="History" checked disabled>
+                <label for="history">History</label>
+                <span class="required-label">Required</span>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="journalism" name="interests" value="Journalism">
+                <label for="journalism">Journalism</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="literature" name="interests" value="Literature">
+                <label for="literature">Literature</label>
+            </div>
+            <div class="interest-item required">
+                <input type="checkbox" id="mathematics" name="interests" value="Mathematics" checked disabled>
+                <label for="mathematics">Mathematics</label>
+                <span class="required-label">Required</span>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="music" name="interests" value="Music">
+                <label for="music">Music</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="philosophy" name="interests" value="Philosophy">
+                <label for="philosophy">Philosophy</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="photography" name="interests" value="Photography">
+                <label for="photography">Photography</label>
+            </div>
+            <div class="interest-item required">
+                <input type="checkbox" id="physical" name="interests" value="Physical" checked disabled>
+                <label for="physical">Physical Education</label>
+                <span class="required-label">Required</span>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="physics" name="interests" value="Physics">
+                <label for="physics">Physics</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="psychology" name="interests" value="Psychology">
+                <label for="psychology">Psychology</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="robotics" name="interests" value="Robotics">
+                <label for="robotics">Robotics</label>
+            </div>
+            <div class="interest-item required">
+                <input type="checkbox" id="science" name="interests" value="Science" checked disabled>
+                <label for="science">Science</label>
+                <span class="required-label">Required</span>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="social" name="interests" value="Social">
+                <label for="social">Social Studies</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="sociology" name="interests" value="Sociology">
+                <label for="sociology">Sociology</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="statistics" name="interests" value="Statistics">
+                <label for="statistics">Statistics</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="technology" name="interests" value="Technology">
+                <label for="technology">Technology</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="trigonometry" name="interests" value="Trigonometry">
+                <label for="trigonometry">Trigonometry</label>
+            </div>
+            <div class="interest-item">
+                <input type="checkbox" id="writing" name="interests" value="Writing">
+                <label for="writing">Writing</label>
+            </div>
+            </div>
+
+            <div class="summary">
+                <p><strong id="required-summary">Required Subjects Selected: 0</strong></p>
+                <p><strong id="elective-summary">Elective Subjects Selected: 0 of 0</strong></p>
+            </div>
+            <p class="helper-text" id="helper-text">Select exactly 7 electives to continue.</p>
+            <button type="button" id="next-btn" disabled>Next: Rank Your Interests</button>
+        </form>
+    </div>
+
+    <button
+        type="button"
+        id="random-pick-btn"
+        class="random-pick-btn"
+        aria-label="Randomly select electives"
+        title="Randomly select electives"
+    >
+        ○
+    </button>
+
+    <script>
+        const ELECTIVE_LIMIT = 7;
+        const requiredSubjects = ["English", "Mathematics", "Science", "History", "Physical"];
+        const interestCards = Array.from(document.querySelectorAll('.interest-item'));
+        const allInputs = Array.from(document.querySelectorAll('input[name="interests"]'));
+        const electiveInputs = allInputs.filter((input) => !requiredSubjects.includes(input.value));
+        const randomPickButton = document.getElementById('random-pick-btn');
+
+        function pickRandomElectives() {
+            electiveInputs.forEach((input) => {
+                input.checked = false;
+                input.disabled = false;
+            });
+
+            const shuffled = [...electiveInputs].sort(() => Math.random() - 0.5);
+            shuffled.slice(0, ELECTIVE_LIMIT).forEach((input) => {
+                input.checked = true;
+            });
+
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const selectedValues = allInputs.filter((input) => input.checked).map((input) => input.value);
+            const requiredSelected = selectedValues.filter((value) => requiredSubjects.includes(value)).length;
+            const electivesSelected = electiveInputs.filter((input) => input.checked).length;
+
+            document.getElementById('required-summary').textContent =
+                `Required Subjects Selected: ${requiredSelected}`;
+            document.getElementById('elective-summary').textContent =
+                `Elective Subjects Selected: ${electivesSelected} of ${ELECTIVE_LIMIT}`;
+
+            electiveInputs.forEach((input) => {
+                input.disabled = !input.checked && electivesSelected >= ELECTIVE_LIMIT;
+            });
+
+            const canContinue = requiredSelected === requiredSubjects.length && electivesSelected === ELECTIVE_LIMIT;
+            const helper = document.getElementById('helper-text');
+            const nextButton = document.getElementById('next-btn');
+
+            nextButton.disabled = !canContinue;
+            helper.textContent = canContinue
+                ? 'Great. You are ready to rank your interests.'
+                : `Select exactly ${ELECTIVE_LIMIT} electives to continue.`;
+        }
+
+        allInputs.forEach((input) => {
+            input.addEventListener('change', updateSummary);
+        });
+
+        interestCards.forEach((card) => {
+            card.addEventListener('click', (event) => {
+                if (event.target.closest('input') || event.target.closest('label')) {
+                    return;
+                }
+
+                const input = card.querySelector('input[name="interests"]');
+                if (!input || input.disabled) {
+                    return;
+                }
+
+                input.checked = !input.checked;
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+        });
+
+        updateSummary();
+
+        randomPickButton.addEventListener('click', pickRandomElectives);
+
+        document.getElementById('next-btn').addEventListener('click', function () {
+            const selected = allInputs.filter((input) => input.checked).map((input) => input.value);
+            localStorage.setItem('selectedInterests', JSON.stringify(selected));
+            window.location.href = 'rank.html';
+        });
+    </script>
+</body>
+</html>
