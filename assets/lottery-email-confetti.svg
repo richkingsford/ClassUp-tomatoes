@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-labelledby="title desc">
+  <title id="title">Lottery win email celebration</title>
+  <desc id="desc">A friendly email card with confetti and a winning class ticket.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f0f9ff"/>
+      <stop offset=".55" stop-color="#fff7ed"/>
+      <stop offset="1" stop-color="#f0fdf4"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#12375e" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <rect width="900" height="520" rx="34" fill="url(#bg)"/>
+  <g opacity=".85">
+    <rect x="88" y="86" width="18" height="38" rx="5" fill="#36a3d9" transform="rotate(-18 97 105)"/>
+    <rect x="180" y="64" width="18" height="38" rx="5" fill="#f59e0b" transform="rotate(24 189 83)"/>
+    <rect x="747" y="76" width="18" height="38" rx="5" fill="#ef476f" transform="rotate(17 756 95)"/>
+    <rect x="795" y="176" width="18" height="38" rx="5" fill="#22c55e" transform="rotate(-21 804 195)"/>
+    <circle cx="130" cy="380" r="12" fill="#ffd166"/>
+    <circle cx="742" cy="388" r="10" fill="#36a3d9"/>
+    <circle cx="690" cy="125" r="9" fill="#22c55e"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="180" y="104" width="540" height="312" rx="30" fill="#ffffff"/>
+    <rect x="180" y="104" width="540" height="76" rx="30" fill="#1e6daa"/>
+    <path d="M180 151h540" stroke="#1e6daa" stroke-width="56"/>
+    <circle cx="234" cy="143" r="11" fill="#ffb4a2"/>
+    <circle cx="270" cy="143" r="11" fill="#ffd166"/>
+    <circle cx="306" cy="143" r="11" fill="#98e2b7"/>
+    <rect x="232" y="226" width="258" height="18" rx="9" fill="#12375e" opacity=".16"/>
+    <rect x="232" y="264" width="340" height="15" rx="8" fill="#12375e" opacity=".11"/>
+    <rect x="232" y="293" width="292" height="15" rx="8" fill="#12375e" opacity=".11"/>
+    <rect x="232" y="335" width="156" height="42" rx="21" fill="#f59e0b"/>
+  </g>
+  <g filter="url(#shadow)">
+    <path d="M571 211h159a20 20 0 0 1 20 20v112a20 20 0 0 1-20 20H571a20 20 0 0 1-20-20v-23a27 27 0 0 0 0-54v-35a20 20 0 0 1 20-20z" fill="#fff7df" stroke="#f59e0b" stroke-width="5"/>
+    <path d="M627 246l15 30 34 5-24 24 5 34-30-16-31 16 6-34-25-24 34-5z" fill="#ffd166" stroke="#d97706" stroke-width="4"/>
+    <text x="674" y="336" fill="#7c2d12" font-family="Trebuchet MS, Segoe UI, sans-serif" font-size="24" font-weight="800" text-anchor="middle">SEAT</text>
+  </g>
+  <text x="450" y="467" fill="#12375e" font-family="Trebuchet MS, Segoe UI, sans-serif" font-size="30" font-weight="800" text-anchor="middle">the good news lands clearly</text>
+</svg>

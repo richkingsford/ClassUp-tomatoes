@@ -17,6 +17,7 @@
         }
 
         .container {
+            position: relative;
             max-width: 980px;
             margin: 28px auto;
             background: #ffffffea;
@@ -49,14 +50,185 @@
             line-height: 1.45;
         }
 
+        .dice-btn {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 34px;
+            height: 34px;
+            border: 1px solid #c7ddf4;
+            border-radius: 10px;
+            background: #f7fbff;
+            color: #1e6daa;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(30, 109, 170, 0.12);
+            transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+        }
+
+        .dice-btn:hover:not(:disabled) {
+            background: #edf5ff;
+            border-color: #8fb9dc;
+            transform: rotate(-6deg) translateY(-1px);
+        }
+
+        .dice-btn:focus-visible {
+            outline: 3px solid rgba(30, 109, 170, 0.22);
+            outline-offset: 2px;
+        }
+
+        .dice-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .dice-face {
+            position: relative;
+            width: 17px;
+            height: 17px;
+            border: 2px solid currentColor;
+            border-radius: 5px;
+            transform: rotate(8deg);
+        }
+
+        .dice-face::before,
+        .dice-face::after,
+        .dice-face span {
+            content: "";
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            border-radius: 999px;
+            background: currentColor;
+        }
+
+        .dice-face::before {
+            top: 3px;
+            left: 3px;
+            box-shadow: 8px 8px 0 currentColor;
+        }
+
+        .dice-face::after {
+            top: 3px;
+            right: 3px;
+            box-shadow: -8px 8px 0 currentColor;
+        }
+
+        .dice-face span {
+            top: 7px;
+            left: 7px;
+        }
+
         .summary {
             background: #f7fbff;
             border-radius: 10px;
             padding: 14px 16px;
             margin-bottom: 16px;
-            text-align: center;
             border: 1px solid #d8e4f2;
             color: #334155;
+        }
+
+        .priority-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-weight: 800;
+            color: #12375e;
+        }
+
+        .priority-label-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        .info-tip {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .info-button {
+            width: 20px;
+            height: 20px;
+            border: 1px solid #bfdbfe;
+            border-radius: 999px;
+            background: #ffffff;
+            color: #1e6daa;
+            display: grid;
+            place-items: center;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 900;
+            line-height: 1;
+            cursor: help;
+            padding: 0;
+        }
+
+        .info-button:hover,
+        .info-button:focus-visible {
+            background: #edf5ff;
+            border-color: #8fb9dc;
+            outline: none;
+        }
+
+        .info-button:focus-visible {
+            box-shadow: 0 0 0 3px rgba(30, 109, 170, 0.18);
+        }
+
+        .info-bubble {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            z-index: 20;
+            width: min(290px, calc(100vw - 56px));
+            padding: 10px 12px;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            background: #ffffff;
+            box-shadow: 0 10px 22px rgba(18, 50, 84, 0.16);
+            color: #334155;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.35;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-3px);
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+
+        .info-tip:hover .info-bubble,
+        .info-tip:focus-within .info-bubble,
+        .info-button:focus + .info-bubble,
+        .info-button:focus-visible + .info-bubble {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .points-left {
+            color: #1e6daa;
+            white-space: nowrap;
+        }
+
+        .priority-meter {
+            height: 10px;
+            border-radius: 999px;
+            background: #dcebf9;
+            overflow: hidden;
+            margin: 10px 0 8px;
+        }
+
+        .priority-meter-fill {
+            display: block;
+            height: 100%;
+            width: 0%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #1e6daa 0%, #f59e0b 100%);
+            transition: width 0.2s ease;
         }
 
         .rank-list {
@@ -68,6 +240,7 @@
         }
 
         .rank-item {
+            position: relative;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -75,9 +248,26 @@
             border: 1px solid #d8e4f2;
             border-radius: 10px;
             padding: 12px 13px;
+            overflow: visible;
             transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
             cursor: default;
             user-select: none;
+        }
+
+        .rank-item > :not(.emoji-field) {
+            position: relative;
+            z-index: 4;
+        }
+
+        .rank-item:hover,
+        .rank-item:focus-within,
+        .rank-item.badge-tip-open {
+            z-index: 80;
+        }
+
+        .rank-item.priority-eligible {
+            border-color: #b8d6f2;
+            background: #f5fbff;
         }
 
         .rank-item:hover {
@@ -88,6 +278,16 @@
 
         .rank-list.sorting .rank-item {
             transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+        }
+
+        .rank-list.randomizing .rank-item {
+            animation: shuffle-pop 0.34s ease;
+        }
+
+        @keyframes shuffle-pop {
+            0% { transform: scale(0.98); background: #fff7ed; }
+            55% { transform: translateY(-2px); border-color: #f59e0b; }
+            100% { transform: none; }
         }
 
         .rank-item.drag-active {
@@ -106,6 +306,119 @@
             border-radius: 10px;
             background: #f2f8ff;
             height: 60px;
+        }
+
+        .rank-item.priority-bump-up {
+            animation: priority-bump-up 0.58s cubic-bezier(0.2, 1.2, 0.3, 1);
+            border-color: #f59e0b;
+            background: #fff7ed;
+        }
+
+        @keyframes priority-bump-up {
+            0% { transform: translateY(0) scale(1); }
+            35% { transform: translateY(-13px) scale(1.025) rotate(-0.5deg); }
+            68% { transform: translateY(4px) scale(0.995) rotate(0.25deg); }
+            100% { transform: translateY(0) scale(1); }
+        }
+
+        .rank-item.invalid-priority {
+            animation: invalid-priority 0.46s ease;
+            border-color: #ef4444;
+            background: #fff1f2;
+        }
+
+        @keyframes invalid-priority {
+            0% { transform: translateX(0); }
+            18% { transform: translateX(-5px); }
+            36% { transform: translateX(5px); }
+            54% { transform: translateX(-4px); }
+            72% { transform: translateX(4px); }
+            100% { transform: translateX(0); }
+        }
+
+        .emoji-field {
+            position: absolute;
+            top: 7px;
+            right: 118px;
+            bottom: 7px;
+            left: 52%;
+            z-index: 2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .emoji-pop {
+            position: absolute;
+            display: inline-grid;
+            place-items: center;
+            width: 28px;
+            height: 28px;
+            font-size: 23px;
+            line-height: 1;
+            filter: drop-shadow(0 3px 4px rgba(18, 50, 84, 0.18));
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.6) rotate(-8deg);
+            animation: emoji-blast 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .emoji-pop.settled {
+            opacity: 1;
+            animation: none;
+            transform: translate(-50%, -50%) scale(1) rotate(var(--emoji-spin));
+        }
+
+        .emoji-pop.dropping {
+            z-index: 3;
+            animation: emoji-drop-off 920ms cubic-bezier(0.22, 0.72, 0.2, 1) forwards;
+        }
+
+        @keyframes emoji-blast {
+            0% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--emoji-entry-x)), calc(-50% + var(--emoji-entry-y))) scale(0.52) rotate(-12deg);
+            }
+
+            64% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.24) rotate(var(--emoji-spin));
+            }
+
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1) rotate(var(--emoji-spin));
+            }
+        }
+
+        @keyframes emoji-drop-off {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1) rotate(var(--emoji-spin));
+            }
+
+            24% {
+                opacity: 1;
+                transform: translate(calc(-50% + var(--emoji-bounce-x)), calc(-50% + 26px)) scale(1.1) rotate(var(--emoji-bounce-spin));
+            }
+
+            42% {
+                opacity: 1;
+                transform: translate(calc(-50% + var(--emoji-bounce-x)), calc(-50% + 4px)) scale(0.96) rotate(var(--emoji-spin));
+            }
+
+            70% {
+                opacity: 1;
+                transform: translate(calc(-50% + var(--emoji-fall-x)), calc(-50% + 56px)) scale(0.9) rotate(var(--emoji-drop-spin));
+            }
+
+            84% {
+                opacity: 1;
+                transform: translate(calc(-50% + var(--emoji-fall-x)), calc(-50% + 36px)) scale(0.82) rotate(var(--emoji-bounce-spin));
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--emoji-drop-x)), calc(-50% + var(--emoji-drop-y))) scale(0.58) rotate(var(--emoji-drop-spin));
+            }
         }
 
         .position {
@@ -163,24 +476,182 @@
 
         .pref-count {
             min-width: 26px;
-            text-align: right;
+            text-align: center;
             font-weight: 800;
             color: #12375e;
         }
 
-        .strong-btn {
+        .point-btn {
+            width: 32px;
+            height: 32px;
             border: 1px solid #d0deef;
             border-radius: 8px;
             background: #ffffff;
-            color: #9f1239;
+            color: #1e6daa;
             font-weight: 700;
-            height: 34px;
-            padding: 0 12px;
+            font-size: 18px;
+            line-height: 1;
             cursor: pointer;
         }
 
-        .strong-btn:hover {
+        .point-btn:hover:not(:disabled) {
             background: #f2f8ff;
+        }
+
+        .point-btn:disabled {
+            color: #9ca3af;
+            background: #f3f4f6;
+            cursor: not-allowed;
+        }
+
+        .priority-note {
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .priority-badges {
+            position: relative;
+            z-index: 30;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex: 0 0 auto;
+            isolation: isolate;
+        }
+
+        .science-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            z-index: 32;
+        }
+
+        .science-wrap.show-tip {
+            z-index: 90;
+        }
+
+        .science-victory {
+            position: relative;
+            width: 32px;
+            height: 32px;
+            border: 1px solid #9dd8bd;
+            border-radius: 999px;
+            background: #f0fdf4;
+            color: #14532d;
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            line-height: 1;
+            cursor: help;
+            flex: 0 0 auto;
+            padding: 0;
+        }
+
+        .science-popover {
+            position: absolute;
+            right: 0;
+            bottom: calc(100% + 8px);
+            z-index: 120;
+            width: min(280px, calc(100vw - 48px));
+            padding: 9px 11px;
+            border: 1px solid #86efac;
+            border-radius: 10px;
+            background: #ffffff;
+            box-shadow: 0 10px 22px rgba(20, 83, 45, 0.16);
+            color: #14532d;
+            font-size: 12px;
+            font-weight: 800;
+            line-height: 1.35;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(4px);
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+
+        .science-wrap:hover .science-popover,
+        .science-wrap:focus-within .science-popover,
+        .science-wrap.show-tip .science-popover {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .lottery-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            z-index: 31;
+        }
+
+        .lottery-wrap.show-tip {
+            z-index: 90;
+        }
+
+        .lottery-badge {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #f6c26f;
+            border-radius: 999px;
+            background: #fff7ed;
+            color: #7c2d12;
+            display: grid;
+            place-items: center;
+            font: inherit;
+            font-size: 18px;
+            line-height: 1;
+            cursor: help;
+            padding: 0;
+        }
+
+        .lottery-popover {
+            position: absolute;
+            right: 0;
+            bottom: calc(100% + 9px);
+            z-index: 120;
+            width: min(335px, calc(100vw - 48px));
+            padding: 11px 12px;
+            border: 1px solid #fed7aa;
+            border-radius: 10px;
+            background: #ffffff;
+            box-shadow: 0 12px 26px rgba(124, 45, 18, 0.17);
+            color: #334155;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.38;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(4px);
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+
+        .lottery-wrap:hover .lottery-popover,
+        .lottery-wrap:focus-within .lottery-popover,
+        .lottery-wrap.show-tip .lottery-popover {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .lottery-countdown {
+            display: inline-block;
+            margin: 4px 0;
+            padding: 3px 7px;
+            border-radius: 999px;
+            background: #fff7ed;
+            color: #9a3412;
+            font-weight: 900;
+        }
+
+        .lottery-popover a {
+            color: #1e6daa;
+            font-weight: 900;
+            text-decoration: none;
+        }
+
+        .lottery-popover a:hover {
+            text-decoration: underline;
         }
 
         .overflow-jiggle {
@@ -202,6 +673,23 @@
             justify-content: center;
             gap: 12px;
             flex-wrap: wrap;
+        }
+
+        .rank-footer-links {
+            margin: 14px 0 0;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .rank-footer-links a {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .rank-footer-links a:hover {
+            color: #1e6daa;
+            text-decoration: underline;
         }
 
         .btn {
@@ -245,6 +733,42 @@
             margin-bottom: 16px;
         }
 
+        .priority-warning {
+            min-height: 0;
+            margin: -4px 0 12px;
+            padding: 0;
+            border: 0;
+            color: #991b1b;
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1.35;
+            opacity: 0;
+            transform: translateY(-4px);
+            transition: opacity 0.18s ease, transform 0.18s ease, padding 0.18s ease, border-color 0.18s ease;
+        }
+
+        .priority-warning.active {
+            min-height: auto;
+            padding: 10px 12px;
+            border: 1px solid #fecaca;
+            border-radius: 10px;
+            background: #fff1f2;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
         @media (max-width: 640px) {
             .container {
                 margin: 14px;
@@ -270,40 +794,110 @@
             .preference-wrap {
                 margin-left: auto;
             }
+
+            .priority-note {
+                margin-left: auto;
+            }
+
+            .science-wrap {
+                margin-left: auto;
+            }
+
+            .priority-badges {
+                margin-left: auto;
+            }
+
+            .info-bubble {
+                left: -74px;
+            }
+
+            .dice-btn {
+                top: 14px;
+                right: 14px;
+            }
+
+            .emoji-field {
+                left: 50%;
+                right: 98px;
+                top: 8px;
+                bottom: 8px;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <button class="dice-btn" type="button" id="randomize-btn" aria-label="Randomly rank interests and assign Priority Points" title="Randomize ranking">
+            <span class="dice-face" aria-hidden="true"><span></span></span>
+        </button>
         <h1>Rank Your Interests</h1>
         <div class="greeting">Hi Hailey Kingsford, Senior at Riverbend High School</div>
-        <p class="subtitle">Drag your electives to rank them from most important to least important. Use Strong Preference to add extra weight for classes you care about most.</p>
+        <p class="subtitle">Drag your electives from most important to least important, then spend Priority Points on your top 3.</p>
 
-        <div class="summary" id="summary-text">Top priority: --</div>
+        <div class="summary">
+            <div class="priority-header">
+                <span class="priority-label-wrap">
+                    <span>Priority Points</span>
+                    <span class="info-tip">
+                        <button class="info-button" type="button" aria-label="What are Priority Points?" aria-describedby="priority-help">?</button>
+                        <span id="priority-help" class="info-bubble" role="tooltip">Popular classes fill fast. Priority Points are your little boost: more points on a course means a better shot at that session.</span>
+                    </span>
+                </span>
+                <strong id="points-left" class="points-left">10 left</strong>
+            </div>
+            <div class="priority-meter" aria-hidden="true">
+                <span id="priority-meter-fill" class="priority-meter-fill"></span>
+            </div>
+        </div>
 
         <div id="empty-state" class="empty-state" hidden>
             No selected interests found yet. Return to the previous page and choose your subjects first.
         </div>
 
         <ul id="rank-list" class="rank-list"></ul>
+        <p id="priority-warning" class="priority-warning" role="status" aria-live="polite"></p>
+        <p id="randomize-status" class="sr-only" role="status" aria-live="polite"></p>
 
         <div class="actions">
             <button class="btn btn-secondary" type="button" id="back-btn">Back to Select Interests</button>
             <button class="btn btn-primary" type="button" id="next-btn">Next: View Schedule Options</button>
         </div>
+        <p class="rank-footer-links"><a href="lottery-win-email.html">Lottery Win email template</a></p>
     </div>
 
+    <script src="classes-data.js"></script>
     <script>
         const REQUIRED_SUBJECTS = ["English", "Mathematics", "Science", "History", "Physical"];
-        const MAX_STRONG_PREFERENCE = 10;
+        const PRIORITY_POINT_BUDGET = 10;
+        const PRIORITY_ELIGIBLE_COUNT = 3;
+        const SCIENCE_PRIORITY_LIMIT = 4;
+        const SCIENCE_ELECTIVE_SUBJECTS = new Set(['Anatomy', 'Astronomy', 'Biology', 'Chemistry', 'Environmental', 'Environmental Science', 'Physics', 'Science']);
+        const LOTTERY_WINDOW_MS = 27 * 60 * 60 * 1000;
+        const LOTTERY_TIME_STORE_KEY = 'classupHighDemandLotteryAt';
+        const HIGH_DEMAND_FALLBACK_SUBJECTS = new Set(['Art', 'Biology', 'Chemistry', 'Computer', 'Computer Science', 'Engineering', 'Music', 'Photography', 'Physics', 'Robotics']);
+        const SUBJECT_ALIASES = {
+            Computer: 'Computer Science',
+            Environmental: 'Environmental Science',
+            Foreign: 'Foreign Language',
+            Physical: 'Physical Education',
+            Social: 'Social Studies'
+        };
+        const POINT_EMOJIS = ['✨', '⭐', '🎉', '💖', '⚡', '🌈', '🔥', '🍓'];
+        const PRIORITY_EMOJI_STORE_KEY = 'priorityPointEmojiBursts';
         const listEl = document.getElementById('rank-list');
-        const summaryEl = document.getElementById('summary-text');
+        const pointsLeftEl = document.getElementById('points-left');
+        const priorityMeterFillEl = document.getElementById('priority-meter-fill');
         const emptyStateEl = document.getElementById('empty-state');
         const backBtn = document.getElementById('back-btn');
         const nextBtn = document.getElementById('next-btn');
+        const randomizeBtn = document.getElementById('randomize-btn');
+        const priorityWarningEl = document.getElementById('priority-warning');
+        const randomizeStatusEl = document.getElementById('randomize-status');
 
         let rankedInterests = [];
-        let strongPreferenceCounts = {};
+        let priorityPointCounts = {};
+        let priorityEmojiBursts = {};
+        let lotteryAt = getLotteryAt();
 
         function parseArrayFromStorage(key) {
             const stored = localStorage.getItem(key);
@@ -349,57 +943,759 @@
         }
 
         function updateSummary() {
+            normalizePriorityPoints();
+
             if (rankedInterests.length === 0) {
-                summaryEl.textContent = 'Top elective priority: --';
+                pointsLeftEl.textContent = `${PRIORITY_POINT_BUDGET} left`;
+                priorityMeterFillEl.style.width = '0%';
                 return;
             }
 
-            const strongTotal = rankedInterests.reduce((sum, subject) => {
-                return sum + (strongPreferenceCounts[subject] || 0);
-            }, 0);
+            const pointTotal = getPriorityPointTotal();
+            const pointsLeft = PRIORITY_POINT_BUDGET - pointTotal;
+            const pointLabel = pointsLeft === 1 ? 'point' : 'points';
 
-            summaryEl.textContent = `Top elective priority: ${rankedInterests[0]} | Electives ranked: ${rankedInterests.length} | Strong Preference points: ${strongTotal}`;
+            pointsLeftEl.textContent = `${pointsLeft} ${pointLabel} left`;
+            priorityMeterFillEl.style.width = `${(pointTotal / PRIORITY_POINT_BUDGET) * 100}%`;
         }
 
         function saveRanking() {
             localStorage.setItem('rankedInterests', JSON.stringify(rankedInterests));
-            localStorage.setItem('strongPreferenceCounts', JSON.stringify(strongPreferenceCounts));
+            localStorage.setItem('priorityPointCounts', JSON.stringify(priorityPointCounts));
+            localStorage.setItem(PRIORITY_EMOJI_STORE_KEY, JSON.stringify(priorityEmojiBursts));
+            localStorage.removeItem('strongPreferenceCounts');
         }
 
-        function incrementStrongPreference(subject, countEl, buttonEl) {
-            const current = strongPreferenceCounts[subject] || 0;
+        function loadPriorityPointCounts() {
+            const currentPoints = parseObjectFromStorage('priorityPointCounts');
 
-            if (current >= MAX_STRONG_PREFERENCE) {
-                countEl.classList.remove('overflow-jiggle');
-                buttonEl.classList.remove('overflow-jiggle');
-                void countEl.offsetWidth;
-                countEl.classList.add('overflow-jiggle');
-                buttonEl.classList.add('overflow-jiggle');
-                setTimeout(() => {
-                    countEl.classList.remove('overflow-jiggle');
-                    buttonEl.classList.remove('overflow-jiggle');
-                }, 360);
+            if (Object.keys(currentPoints).length > 0) {
+                return currentPoints;
+            }
+
+            return parseObjectFromStorage('strongPreferenceCounts');
+        }
+
+        function loadPriorityEmojiBursts() {
+            return parseObjectFromStorage(PRIORITY_EMOJI_STORE_KEY);
+        }
+
+        function getLotteryAt() {
+            const stored = Number(localStorage.getItem(LOTTERY_TIME_STORE_KEY));
+            const now = Date.now();
+
+            if (Number.isFinite(stored) && stored > now + 60 * 60 * 1000) {
+                return stored;
+            }
+
+            const nextLotteryAt = now + LOTTERY_WINDOW_MS;
+            localStorage.setItem(LOTTERY_TIME_STORE_KEY, String(nextLotteryAt));
+            return nextLotteryAt;
+        }
+
+        function formatLotteryCountdown(ms) {
+            const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            return `${hours}h ${String(minutes).padStart(2, '0')}m ${String(seconds).padStart(2, '0')}s`;
+        }
+
+        function updateLotteryCountdowns() {
+            const countdown = formatLotteryCountdown(lotteryAt - Date.now());
+            document.querySelectorAll('[data-lottery-countdown]').forEach((element) => {
+                element.textContent = countdown;
+            });
+        }
+
+        function getCatalogSubject(subject) {
+            return SUBJECT_ALIASES[subject] || subject;
+        }
+
+        function getCourseRecordsForSubject(subject) {
+            const catalogSubject = getCatalogSubject(subject);
+            const catalog = Array.isArray(window.CLASSES_DATA) ? window.CLASSES_DATA : [];
+            return catalog.filter((course) => course.subject === catalogSubject);
+        }
+
+        function isHighDemandSubject(subject) {
+            if (HIGH_DEMAND_FALLBACK_SUBJECTS.has(subject) || HIGH_DEMAND_FALLBACK_SUBJECTS.has(getCatalogSubject(subject))) {
+                return true;
+            }
+
+            const records = getCourseRecordsForSubject(subject);
+            if (records.length === 0) {
+                return false;
+            }
+
+            const averagePopularity = records.reduce((sum, course) => sum + (Number(course.coursePopularity) || 0), 0) / records.length;
+            const maxFillRate = records.reduce((max, course) => {
+                const maxEnrolled = Number(course.maxEnrolled) || 0;
+                const enrolled = Number(course.enrolled) || 0;
+                return maxEnrolled > 0 ? Math.max(max, enrolled / maxEnrolled) : max;
+            }, 0);
+
+            return averagePopularity >= 8.4 || maxFillRate >= 0.92;
+        }
+
+        function clampNumber(value, min, max) {
+            return Math.min(Math.max(value, min), max);
+        }
+
+        function isScienceElective(subject) {
+            return SCIENCE_ELECTIVE_SUBJECTS.has(subject);
+        }
+
+        function getScienceRequirementSubject(ranking = rankedInterests) {
+            return ranking.slice(0, SCIENCE_PRIORITY_LIMIT).find((subject) => isScienceElective(subject));
+        }
+
+        function isScienceRequirementActive(ranking = rankedInterests) {
+            return ranking.some((subject) => isScienceElective(subject));
+        }
+
+        function isScienceRequirementMet(ranking = rankedInterests) {
+            return !isScienceRequirementActive(ranking) || Boolean(getScienceRequirementSubject(ranking));
+        }
+
+        function repairScienceRequirement(ranking) {
+            if (isScienceRequirementMet(ranking)) {
+                return ranking;
+            }
+
+            const repaired = [...ranking];
+            const scienceIndex = repaired.findIndex((subject) => isScienceElective(subject));
+
+            if (scienceIndex < 0) {
+                return repaired;
+            }
+
+            const [scienceSubject] = repaired.splice(scienceIndex, 1);
+            repaired.splice(Math.min(SCIENCE_PRIORITY_LIMIT - 1, repaired.length), 0, scienceSubject);
+            return repaired;
+        }
+
+        function setPriorityWarning(message = '') {
+            priorityWarningEl.textContent = message;
+            priorityWarningEl.classList.toggle('active', Boolean(message));
+        }
+
+        function flashRankItem(subject, className) {
+            const item = getSubjectItem(subject);
+
+            if (!item) {
                 return;
             }
 
-            const next = current + 1;
-            strongPreferenceCounts[subject] = next;
-            countEl.textContent = String(next);
+            item.classList.remove(className);
+            void item.offsetWidth;
+            item.classList.add(className);
+            setTimeout(() => item.classList.remove(className), 620);
+        }
+
+        function showInvalidSciencePriority(subject) {
+            setPriorityWarning('Invalid priority: keep at least one science elective in your top 4 because it can satisfy a science requirement.');
+            flashRankItem(subject, 'invalid-priority');
+        }
+
+        function closeOpenTips(exceptWrapper = null) {
+            document.querySelectorAll('.science-wrap.show-tip, .lottery-wrap.show-tip').forEach((wrapper) => {
+                if (wrapper === exceptWrapper) {
+                    return;
+                }
+
+                wrapper.classList.remove('show-tip');
+                wrapper.querySelector('button')?.setAttribute('aria-expanded', 'false');
+            });
+
+            document.querySelectorAll('.rank-item.badge-tip-open').forEach((item) => {
+                if (!item.querySelector('.science-wrap.show-tip, .lottery-wrap.show-tip')) {
+                    item.classList.remove('badge-tip-open');
+                }
+            });
+        }
+
+        function attachTipToggle(button) {
+            button.addEventListener('click', (event) => {
+                event.stopPropagation();
+                const wrapper = button.closest('.lottery-wrap, .science-wrap');
+
+                if (!wrapper) {
+                    return;
+                }
+
+                const willOpen = !wrapper.classList.contains('show-tip');
+                closeOpenTips(wrapper);
+                wrapper.classList.toggle('show-tip', willOpen);
+                button.setAttribute('aria-expanded', String(willOpen));
+                wrapper.closest('.rank-item')?.classList.toggle('badge-tip-open', willOpen);
+
+                if (willOpen) {
+                    button.focus({ preventScroll: true });
+                }
+            });
+        }
+
+        document.addEventListener('click', () => closeOpenTips());
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeOpenTips();
+            }
+        });
+
+        function createScienceVictoryBadge() {
+            const wrapper = document.createElement('span');
+            wrapper.className = 'science-wrap';
+
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'science-victory';
+            button.setAttribute('aria-label', 'Science requirement satisfied');
+            button.setAttribute('aria-expanded', 'false');
+            button.textContent = '🧪';
+            attachTipToggle(button);
+
+            const popover = document.createElement('span');
+            popover.className = 'science-popover';
+            popover.textContent = 'Science stays in your top 4, so you are meeting the science requirement.';
+
+            wrapper.append(button, popover);
+            return wrapper;
+        }
+
+        function getLotteryStatusText(subject) {
+            const points = priorityPointCounts[subject] || 0;
+            const rank = rankedInterests.indexOf(subject) + 1;
+
+            if (points > 0) {
+                return `You are included in this lottery with ${points} Priority ${points === 1 ? 'Point' : 'Points'} factored in. Rank #${rank} also helps your odds.`;
+            }
+
+            if (rank <= PRIORITY_ELIGIBLE_COUNT) {
+                return 'Add at least 1 Priority Point before the drawing to be included; your points will be factored in automatically.';
+            }
+
+            return 'This is in your top 4, so the lottery notice shows here. Move it into your top 3 and add at least 1 Priority Point to be included.';
+        }
+
+        function createLotteryBadge(subject) {
+            const wrapper = document.createElement('span');
+            wrapper.className = 'lottery-wrap';
+
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'lottery-badge';
+            button.setAttribute('aria-label', `High-demand lottery for ${subject}`);
+            button.setAttribute('aria-expanded', 'false');
+            button.textContent = '🎟️';
+            attachTipToggle(button);
+
+            const popover = document.createElement('span');
+            popover.className = 'lottery-popover';
+            popover.innerHTML = `
+                <strong>${subject} is high demand.</strong><br>
+                Lottery drawing in <span class="lottery-countdown" data-lottery-countdown></span>.<br>
+                ${getLotteryStatusText(subject)} The more points you add and the higher the course is in your priority list, the better your chance at a seat.
+                <br><a href="lottery-info.html">How lotteries work for high-demand classes</a>
+            `;
+
+            wrapper.append(button, popover);
+            return wrapper;
+        }
+
+        function getPriorityBadgeElements(subject, index) {
+            const badges = [];
+
+            if (subject === getScienceRequirementSubject()) {
+                badges.push(createScienceVictoryBadge());
+            }
+
+            if (index < SCIENCE_PRIORITY_LIMIT && isHighDemandSubject(subject)) {
+                badges.push(createLotteryBadge(subject));
+            }
+
+            return badges;
+        }
+
+        function syncPriorityBadges() {
+            listEl.querySelectorAll('.priority-badges').forEach((badgeGroup) => badgeGroup.remove());
+
+            rankedInterests.forEach((subject, index) => {
+                const item = getSubjectItem(subject);
+                const badges = getPriorityBadgeElements(subject, index);
+
+                if (!item || badges.length === 0) {
+                    return;
+                }
+
+                const group = document.createElement('span');
+                group.className = 'priority-badges';
+                group.append(...badges);
+                item.insertBefore(group, item.querySelector('.preference-wrap, .priority-note'));
+            });
+
+            updateLotteryCountdowns();
+        }
+
+        function getPriorityPointTotal() {
+            return rankedInterests.reduce((sum, subject) => {
+                return sum + (priorityPointCounts[subject] || 0);
+            }, 0);
+        }
+
+        function normalizePriorityPoints() {
+            const eligibleSubjects = new Set(rankedInterests.slice(0, PRIORITY_ELIGIBLE_COUNT));
+
+            Object.keys(priorityPointCounts).forEach((subject) => {
+                const pointValue = Math.floor(Number(priorityPointCounts[subject]) || 0);
+
+                if (!eligibleSubjects.has(subject) || pointValue <= 0) {
+                    delete priorityPointCounts[subject];
+                    return;
+                }
+
+                priorityPointCounts[subject] = Math.min(pointValue, PRIORITY_POINT_BUDGET);
+            });
+
+            let pointTotal = getPriorityPointTotal();
+            for (let index = PRIORITY_ELIGIBLE_COUNT - 1; pointTotal > PRIORITY_POINT_BUDGET && index >= 0; index -= 1) {
+                const subject = rankedInterests[index];
+                const current = priorityPointCounts[subject] || 0;
+                const refund = Math.min(current, pointTotal - PRIORITY_POINT_BUDGET);
+
+                if (refund > 0) {
+                    priorityPointCounts[subject] = current - refund;
+                    pointTotal -= refund;
+                }
+
+                if (priorityPointCounts[subject] <= 0) {
+                    delete priorityPointCounts[subject];
+                }
+            }
+        }
+
+        function shuffleArray(items) {
+            const shuffled = [...items];
+
+            for (let index = shuffled.length - 1; index > 0; index -= 1) {
+                const swapIndex = Math.floor(Math.random() * (index + 1));
+                [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+            }
+
+            return shuffled;
+        }
+
+        function getRandomPriorityPointCounts() {
+            const eligibleSubjects = rankedInterests.slice(0, PRIORITY_ELIGIBLE_COUNT);
+            const counts = {};
+
+            if (eligibleSubjects.length === 0) {
+                return counts;
+            }
+
+            const pointBuckets = new Array(eligibleSubjects.length).fill(0);
+            const guaranteedPoints = Math.min(eligibleSubjects.length, PRIORITY_POINT_BUDGET);
+
+            for (let index = 0; index < guaranteedPoints; index += 1) {
+                pointBuckets[index] += 1;
+            }
+
+            for (let point = guaranteedPoints; point < PRIORITY_POINT_BUDGET; point += 1) {
+                const bucketIndex = Math.floor(Math.random() * pointBuckets.length);
+                pointBuckets[bucketIndex] += 1;
+            }
+
+            eligibleSubjects.forEach((subject, index) => {
+                if (pointBuckets[index] > 0) {
+                    counts[subject] = pointBuckets[index];
+                }
+            });
+
+            return counts;
+        }
+
+        function randomizeRanking() {
+            if (rankedInterests.length === 0) {
+                return;
+            }
+
+            const nextRanking = shuffleArray(rankedInterests);
+            if (nextRanking.length > 1 && nextRanking.every((subject, index) => subject === rankedInterests[index])) {
+                nextRanking.push(nextRanking.shift());
+            }
+
+            rankedInterests = repairScienceRequirement(nextRanking);
+            priorityPointCounts = getRandomPriorityPointCounts();
+            const bumpedSubjects = resolvePointPriorityOrder();
+            renderList();
+            bumpedSubjects.forEach((subject) => flashRankItem(subject, 'priority-bump-up'));
+
+            listEl.classList.remove('randomizing');
+            void listEl.offsetWidth;
+            listEl.classList.add('randomizing');
+            setTimeout(() => listEl.classList.remove('randomizing'), 380);
+
+            const topSubject = rankedInterests[0];
+            randomizeStatusEl.textContent = `Random ranking created. ${topSubject} is now first, and all ${PRIORITY_POINT_BUDGET} Priority Points were assigned to the top ${Math.min(PRIORITY_ELIGIBLE_COUNT, rankedInterests.length)} interests.`;
+            setPriorityWarning('');
+        }
+
+        function jigglePriorityControls(...elements) {
+            elements.forEach((element) => element.classList.remove('overflow-jiggle'));
+            void document.body.offsetWidth;
+            elements.forEach((element) => element.classList.add('overflow-jiggle'));
+            setTimeout(() => {
+                elements.forEach((element) => element.classList.remove('overflow-jiggle'));
+            }, 360);
+        }
+
+        function getRandomEmojiPair() {
+            const firstIndex = Math.floor(Math.random() * POINT_EMOJIS.length);
+            let secondIndex = Math.floor(Math.random() * POINT_EMOJIS.length);
+
+            if (POINT_EMOJIS.length > 1) {
+                while (secondIndex === firstIndex) {
+                    secondIndex = Math.floor(Math.random() * POINT_EMOJIS.length);
+                }
+            }
+
+            return [POINT_EMOJIS[firstIndex], POINT_EMOJIS[secondIndex]];
+        }
+
+        function getEmojiStickerPlacement(stickerIndex) {
+            const columns = [18, 39, 60, 81];
+            const rows = [32, 68];
+            const slot = stickerIndex % (columns.length * rows.length);
+            const layer = Math.floor(stickerIndex / (columns.length * rows.length));
+            const column = columns[slot % columns.length];
+            const row = rows[Math.floor(slot / columns.length)];
+
+            return {
+                left: clampNumber(column + Math.random() * 8 - 4 + layer * 1.8, 8, 92),
+                top: clampNumber(row + Math.random() * 12 - 6 - layer * 1.4, 18, 82)
+            };
+        }
+
+        function createPriorityEmojiBurst(stickerStartIndex = 0) {
+            return {
+                id: `emoji-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+                stickers: getRandomEmojiPair().map((emoji, index) => ({
+                    emoji,
+                    ...getEmojiStickerPlacement(stickerStartIndex + index),
+                    entryX: Math.round(Math.random() * 72 - 36),
+                    entryY: Math.round(Math.random() * 34 - 48),
+                    spin: Math.round(Math.random() * 64 - 32),
+                    delay: index * 45
+                }))
+            };
+        }
+
+        function getSubjectItem(subject) {
+            return [...listEl.querySelectorAll('.rank-item')].find((item) => item.dataset.subject === subject);
+        }
+
+        function getSubjectEmojiBursts(subject) {
+            if (!Array.isArray(priorityEmojiBursts[subject])) {
+                priorityEmojiBursts[subject] = [];
+            }
+
+            return priorityEmojiBursts[subject];
+        }
+
+        function sanitizePriorityEmojiBursts() {
+            Object.values(priorityEmojiBursts).forEach((bursts) => {
+                if (!Array.isArray(bursts)) {
+                    return;
+                }
+
+                bursts.forEach((burst, burstIndex) => {
+                    if (!burst.id) {
+                        burst.id = `emoji-saved-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+                    }
+
+                    if (!Array.isArray(burst.stickers)) {
+                        burst.stickers = [];
+                    }
+
+                    burst.stickers.forEach((sticker, stickerIndex) => {
+                        const placement = getEmojiStickerPlacement(burstIndex * 2 + stickerIndex);
+                        if (sticker.emoji === '\u{1F345}') {
+                            sticker.emoji = '🍓';
+                        }
+                        sticker.left = Number.isFinite(Number(sticker.left)) ? Number(sticker.left) : placement.left;
+                        sticker.top = Number.isFinite(Number(sticker.top)) ? Number(sticker.top) : placement.top;
+                    });
+                });
+            });
+        }
+
+        function syncPriorityEmojiBursts() {
+            sanitizePriorityEmojiBursts();
+            const eligibleSubjects = new Set(rankedInterests.slice(0, PRIORITY_ELIGIBLE_COUNT));
+
+            Object.keys(priorityEmojiBursts).forEach((subject) => {
+                if (!eligibleSubjects.has(subject) || !priorityPointCounts[subject]) {
+                    delete priorityEmojiBursts[subject];
+                }
+            });
+
+            eligibleSubjects.forEach((subject) => {
+                const targetCount = priorityPointCounts[subject] || 0;
+                const bursts = getSubjectEmojiBursts(subject);
+
+                while (bursts.length < targetCount) {
+                    bursts.push(createPriorityEmojiBurst(bursts.length * 2));
+                }
+
+                if (bursts.length > targetCount) {
+                    bursts.length = targetCount;
+                }
+
+                if (bursts.length === 0) {
+                    delete priorityEmojiBursts[subject];
+                }
+            });
+        }
+
+        function addPriorityEmojiBurst(subject) {
+            const bursts = getSubjectEmojiBursts(subject);
+            const burst = createPriorityEmojiBurst(bursts.length * 2);
+            bursts.push(burst);
+            return burst;
+        }
+
+        function removePriorityEmojiBurst(subject) {
+            const bursts = priorityEmojiBursts[subject];
+
+            if (!Array.isArray(bursts) || bursts.length === 0) {
+                return null;
+            }
+
+            const burst = bursts.pop();
+            if (bursts.length === 0) {
+                delete priorityEmojiBursts[subject];
+            }
+
+            return burst;
+        }
+
+        function applyEmojiStickerStyle(pop, sticker) {
+            pop.textContent = sticker.emoji || POINT_EMOJIS[0];
+            pop.style.left = `${Number(sticker.left) || 50}%`;
+            pop.style.top = `${Number(sticker.top) || 50}%`;
+            pop.style.setProperty('--emoji-entry-x', `${Number(sticker.entryX) || 0}px`);
+            pop.style.setProperty('--emoji-entry-y', `${Number(sticker.entryY) || -30}px`);
+            pop.style.setProperty('--emoji-spin', `${Number(sticker.spin) || 0}deg`);
+            pop.style.animationDelay = `${Number(sticker.delay) || 0}ms`;
+        }
+
+        function renderPriorityEmojiBurst(subject, burst, animate = false) {
+            const item = getSubjectItem(subject);
+            const field = item ? item.querySelector('.emoji-field') : null;
+
+            if (!field || !burst || !Array.isArray(burst.stickers)) {
+                return;
+            }
+
+            burst.stickers.forEach((sticker, index) => {
+                const pop = document.createElement('span');
+                pop.className = `emoji-pop${animate ? '' : ' settled'}`;
+                pop.dataset.burstId = burst.id;
+                pop.dataset.stickerIndex = index;
+                applyEmojiStickerStyle(pop, sticker);
+
+                field.appendChild(pop);
+
+                if (animate) {
+                    pop.addEventListener('animationend', () => pop.classList.add('settled'), { once: true });
+                }
+            });
+        }
+
+        function renderPriorityEmojis(subject) {
+            (priorityEmojiBursts[subject] || []).forEach((burst) => renderPriorityEmojiBurst(subject, burst, false));
+        }
+
+        function dropPriorityEmojiBurst(subject, burst) {
+            const item = getSubjectItem(subject);
+            const field = item ? item.querySelector('.emoji-field') : null;
+
+            if (!field || !burst) {
+                return;
+            }
+
+            [...field.querySelectorAll('.emoji-pop')]
+                .filter((pop) => pop.dataset.burstId === burst.id)
+                .forEach((pop, index) => {
+                    const direction = Math.random() > 0.5 ? 1 : -1;
+                    pop.classList.remove('settled');
+                    pop.style.setProperty('--emoji-bounce-x', `${direction * (6 + Math.random() * 10)}px`);
+                    pop.style.setProperty('--emoji-fall-x', `${direction * (16 + Math.random() * 18)}px`);
+                    pop.style.setProperty('--emoji-drop-x', `${direction * (22 + Math.random() * 30)}px`);
+                    pop.style.setProperty('--emoji-drop-y', `${86 + Math.random() * 24}px`);
+                    pop.style.setProperty('--emoji-bounce-spin', `${direction * (16 + Math.random() * 18)}deg`);
+                    pop.style.setProperty('--emoji-drop-spin', `${direction * (72 + Math.random() * 64)}deg`);
+                    pop.style.animationDelay = `${index * 55}ms`;
+                    pop.classList.add('dropping');
+                    pop.addEventListener('animationend', () => pop.remove(), { once: true });
+                });
+        }
+
+        function resolvePointPriorityOrder() {
+            const bumpedSubjects = new Set();
+            let changed = true;
+
+            while (changed) {
+                changed = false;
+
+                for (let index = 1; index < rankedInterests.length; index += 1) {
+                    const subject = rankedInterests[index];
+                    const previousSubject = rankedInterests[index - 1];
+                    const points = priorityPointCounts[subject] || 0;
+                    const previousPoints = priorityPointCounts[previousSubject] || 0;
+
+                    if (points > previousPoints) {
+                        rankedInterests[index - 1] = subject;
+                        rankedInterests[index] = previousSubject;
+                        bumpedSubjects.add(subject);
+                        changed = true;
+                    }
+                }
+            }
+
+            return bumpedSubjects;
+        }
+
+        function syncRenderedRankOrder(bumpedSubjects = new Set()) {
+            const rowsBySubject = new Map(
+                [...listEl.querySelectorAll('.rank-item')].map((item) => [item.dataset.subject, item])
+            );
+
+            rankedInterests.forEach((subject, index) => {
+                const item = rowsBySubject.get(subject);
+
+                if (!item) {
+                    return;
+                }
+
+                listEl.appendChild(item);
+                item.dataset.index = index;
+                item.classList.toggle('priority-eligible', index < PRIORITY_ELIGIBLE_COUNT);
+
+                const positionEl = item.querySelector('.position');
+                if (positionEl) {
+                    positionEl.textContent = index + 1;
+                }
+            });
+
+            refreshPriorityControls();
+            syncPriorityBadges();
+            bumpedSubjects.forEach((subject) => flashRankItem(subject, 'priority-bump-up'));
+        }
+
+        function refreshPriorityControls() {
+            normalizePriorityPoints();
+            syncPriorityEmojiBursts();
+            const pointsLeft = PRIORITY_POINT_BUDGET - getPriorityPointTotal();
+
+            listEl.querySelectorAll('.rank-item').forEach((item) => {
+                const subject = item.dataset.subject;
+                const preferenceCount = priorityPointCounts[subject] || 0;
+                const countEl = item.querySelector('.pref-count');
+
+                if (countEl) {
+                    countEl.textContent = preferenceCount;
+                    countEl.setAttribute('aria-label', `Priority Points for ${subject}: ${preferenceCount}`);
+                }
+
+                item.querySelectorAll('.point-btn').forEach((button) => {
+                    const delta = Number(button.dataset.delta);
+                    button.disabled = delta < 0 ? preferenceCount === 0 : pointsLeft === 0;
+                });
+            });
+
+            syncPriorityBadges();
             saveRanking();
             updateSummary();
         }
 
+        function adjustPriorityPoints(subject, delta, buttonEl) {
+            const eligibleSubjects = rankedInterests.slice(0, PRIORITY_ELIGIBLE_COUNT);
+
+            if (!eligibleSubjects.includes(subject)) {
+                return;
+            }
+
+            normalizePriorityPoints();
+            const current = priorityPointCounts[subject] || 0;
+            const pointsLeft = PRIORITY_POINT_BUDGET - getPriorityPointTotal();
+
+            if (delta > 0 && pointsLeft <= 0) {
+                jigglePriorityControls(buttonEl, pointsLeftEl);
+                return;
+            }
+
+            if (delta < 0 && current <= 0) {
+                return;
+            }
+
+            const next = current + delta;
+            if (next <= 0) {
+                delete priorityPointCounts[subject];
+            } else {
+                priorityPointCounts[subject] = next;
+            }
+
+            const addedBurst = delta > 0 ? addPriorityEmojiBurst(subject) : null;
+            const removedBurst = delta < 0 ? removePriorityEmojiBurst(subject) : null;
+            const bumpedSubjects = resolvePointPriorityOrder();
+
+            if (bumpedSubjects.size > 0) {
+                syncRenderedRankOrder(bumpedSubjects);
+            } else {
+                refreshPriorityControls();
+            }
+
+            if (isScienceRequirementMet()) {
+                setPriorityWarning('');
+            }
+
+            if (addedBurst) {
+                renderPriorityEmojiBurst(subject, addedBurst, true);
+            }
+
+            if (removedBurst) {
+                dropPriorityEmojiBurst(subject, removedBurst);
+            }
+        }
+
         function renderList() {
+            normalizePriorityPoints();
+            syncPriorityEmojiBursts();
             listEl.innerHTML = '';
 
             rankedInterests.forEach((subject, index) => {
                 const item = document.createElement('li');
-                item.className = 'rank-item';
+                const isPriorityEligible = index < PRIORITY_ELIGIBLE_COUNT;
+                item.className = `rank-item${isPriorityEligible ? ' priority-eligible' : ''}`;
                 item.dataset.index = index;
+                item.dataset.subject = subject;
 
-                const preferenceCount = strongPreferenceCounts[subject] || 0;
+                const preferenceCount = priorityPointCounts[subject] || 0;
+                const pointsLeft = PRIORITY_POINT_BUDGET - getPriorityPointTotal();
+                const preferenceControls = isPriorityEligible
+                    ? `
+                    <div class="preference-wrap">
+                        <button type="button" class="point-btn" data-delta="-1" aria-label="Remove one Priority Point from ${subject}" ${preferenceCount === 0 ? 'disabled' : ''}>&minus;</button>
+                        <span class="pref-count" aria-label="Priority Points for ${subject}">${preferenceCount}</span>
+                        <button type="button" class="point-btn" data-delta="1" aria-label="Add one Priority Point to ${subject}" ${pointsLeft === 0 ? 'disabled' : ''}>+</button>
+                    </div>
+                `
+                    : '<span class="priority-note">Top 3 only</span>';
 
                 item.innerHTML = `
+                    <span class="emoji-field" aria-hidden="true"></span>
                     <span class="drag-handle" aria-hidden="true">
                         <span class="grip-line"></span>
                         <span class="grip-line"></span>
@@ -407,18 +1703,14 @@
                     </span>
                     <span class="position">${index + 1}</span>
                     <span class="subject-name">${subject}</span>
-                    <div class="preference-wrap">
-                        <span class="pref-count" aria-label="Strong preference score for ${subject}">${preferenceCount}</span>
-                        <button type="button" class="strong-btn" aria-label="Increase strong preference for ${subject}">Strong Preference</button>
-                    </div>
+                    ${preferenceControls}
                 `;
 
-                const strongButton = item.querySelector('.strong-btn');
-                const countEl = item.querySelector('.pref-count');
-
-                strongButton.addEventListener('click', (event) => {
-                    event.stopPropagation();
-                    incrementStrongPreference(subject, countEl, strongButton);
+                item.querySelectorAll('.point-btn').forEach((button) => {
+                    button.addEventListener('click', (event) => {
+                        event.stopPropagation();
+                        adjustPriorityPoints(subject, Number(button.dataset.delta), button);
+                    });
                 });
 
                 const dragHandle = item.querySelector('.drag-handle');
@@ -427,8 +1719,10 @@
                 });
 
                 listEl.appendChild(item);
+                renderPriorityEmojis(subject);
             });
 
+            syncPriorityBadges();
             saveRanking();
             updateSummary();
         }
@@ -458,7 +1752,8 @@
             dragState = {
                 item,
                 placeholder,
-                pointerOffsetY: event.clientY - itemRect.top
+                pointerOffsetY: event.clientY - itemRect.top,
+                originalRanking: [...rankedInterests]
             };
 
             moveDraggedItem(event.clientY);
@@ -505,7 +1800,7 @@
                 return;
             }
 
-            const { item, placeholder } = dragState;
+            const { item, placeholder, originalRanking } = dragState;
             placeholder.replaceWith(item);
 
             item.classList.remove('drag-active');
@@ -515,19 +1810,34 @@
 
             listEl.classList.remove('sorting');
 
-            rankedInterests = [...listEl.querySelectorAll('.subject-name')].map((el) => el.textContent);
+            const proposedRanking = [...listEl.querySelectorAll('.subject-name')].map((el) => el.textContent);
+            const draggedSubject = item.dataset.subject;
             dragState = null;
 
             document.removeEventListener('pointermove', onPointerMove);
             document.removeEventListener('pointerup', onPointerUp);
             document.removeEventListener('pointercancel', onPointerUp);
 
+            if (!isScienceRequirementMet(proposedRanking)) {
+                rankedInterests = originalRanking;
+                renderList();
+                showInvalidSciencePriority(draggedSubject);
+                return;
+            }
+
+            setPriorityWarning('');
+            rankedInterests = proposedRanking;
+            normalizePriorityPoints();
+            const bumpedSubjects = resolvePointPriorityOrder();
             renderList();
+            bumpedSubjects.forEach((subject) => flashRankItem(subject, 'priority-bump-up'));
         }
 
         backBtn.addEventListener('click', () => {
             window.location.href = 'index.html';
         });
+
+        randomizeBtn.addEventListener('click', randomizeRanking);
 
         nextBtn.addEventListener('click', () => {
             saveRanking();
@@ -535,22 +1845,25 @@
         });
 
         rankedInterests = loadElectiveRanking();
-        strongPreferenceCounts = parseObjectFromStorage('strongPreferenceCounts');
+        priorityPointCounts = loadPriorityPointCounts();
+        priorityEmojiBursts = loadPriorityEmojiBursts();
 
-        rankedInterests.forEach((subject) => {
-            if (typeof strongPreferenceCounts[subject] !== 'number') {
-                strongPreferenceCounts[subject] = 0;
-            }
-            strongPreferenceCounts[subject] = Math.max(0, Math.min(MAX_STRONG_PREFERENCE, strongPreferenceCounts[subject]));
-        });
+        rankedInterests = repairScienceRequirement(rankedInterests);
+        normalizePriorityPoints();
+        resolvePointPriorityOrder();
+        syncPriorityEmojiBursts();
 
         if (rankedInterests.length === 0) {
             emptyStateEl.hidden = false;
             nextBtn.disabled = true;
-            summaryEl.textContent = 'Top elective priority: --';
+            randomizeBtn.disabled = true;
+            updateSummary();
         } else {
             renderList();
         }
+
+        updateLotteryCountdowns();
+        setInterval(updateLotteryCountdowns, 1000);
     </script>
 </body>
 </html>

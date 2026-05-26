@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassUp - How Lotteries Work</title>
+    <style>
+        body {
+            font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(150deg, #f7fbff 0%, #fff7ed 48%, #f0fdf4 100%);
+            color: #1f2937;
+        }
+
+        .top-nav {
+            background: #12375e;
+            padding: 12px 20px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            color: #d9ecff;
+            text-decoration: none;
+            font-weight: 800;
+            padding: 9px 14px;
+            border-radius: 999px;
+        }
+
+        .nav-tab:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .container {
+            max-width: 1060px;
+            margin: 28px auto;
+            padding: 0 20px 36px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+            align-items: center;
+            gap: 28px;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            color: #12375e;
+            font-size: clamp(34px, 6vw, 64px);
+            line-height: 1.02;
+        }
+
+        .lead {
+            margin: 0;
+            color: #334155;
+            font-size: 18px;
+            line-height: 1.55;
+        }
+
+        .hero-image {
+            width: 100%;
+            display: block;
+            border-radius: 18px;
+            box-shadow: 0 18px 40px rgba(18, 50, 84, 0.14);
+        }
+
+        .countdown-strip {
+            margin: 22px 0 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 11px 14px;
+            border: 1px solid #fed7aa;
+            border-radius: 999px;
+            background: #ffffffd9;
+            color: #7c2d12;
+            font-weight: 900;
+        }
+
+        .countdown {
+            color: #1e6daa;
+        }
+
+        .steps {
+            margin-top: 32px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .step {
+            background: #ffffffde;
+            border: 1px solid #d8e4f2;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 10px 24px rgba(18, 50, 84, 0.08);
+        }
+
+        .step-number {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            display: grid;
+            place-items: center;
+            background: #1e6daa;
+            color: #ffffff;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            color: #12375e;
+            margin: 0 0 8px;
+            font-size: 22px;
+        }
+
+        p {
+            line-height: 1.5;
+        }
+
+        .fairness {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(280px, 1.1fr);
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .panel {
+            background: #ffffffde;
+            border: 1px solid #d8e4f2;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .signal-list {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .signal-list li {
+            margin: 10px 0;
+        }
+
+        .mini-board {
+            display: grid;
+            gap: 10px;
+        }
+
+        .mini-row {
+            display: grid;
+            grid-template-columns: 42px 1fr auto;
+            gap: 10px;
+            align-items: center;
+            padding: 11px 12px;
+            border-radius: 10px;
+            background: #f7fbff;
+            border: 1px solid #d8e4f2;
+            font-weight: 800;
+        }
+
+        .mini-points {
+            color: #1e6daa;
+        }
+
+        .note {
+            margin-top: 18px;
+            padding: 16px 18px;
+            border-radius: 12px;
+            border: 1px solid #bbf7d0;
+            background: #f0fdf4;
+            color: #14532d;
+            font-weight: 800;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 24px;
+            color: #1e6daa;
+            font-weight: 900;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 760px) {
+            .hero,
+            .fairness,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <a class="nav-tab" href="index.html">Student View</a>
+        <a class="nav-tab" href="rank.html">Rank Interests</a>
+    </nav>
+    <main class="container">
+        <section class="hero">
+            <div>
+                <h1>How lotteries work for high-demand classes</h1>
+                <p class="lead">When a class has more interested students than seats, ClassUp runs the drawing automatically. You do your ranking, add Priority Points where they matter, and the system handles the rest fairly.</p>
+                <div class="countdown-strip">
+                    Next high-demand drawing:
+                    <span class="countdown" id="countdown" data-lottery-countdown>27h 00m 00s</span>
+                </div>
+            </div>
+            <img class="hero-image" src="assets/lottery-machine.svg" alt="Friendly automated lottery machine with class tickets">
+        </section>
+
+        <section class="steps" aria-label="Lottery steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h2>You rank</h2>
+                <p>Your top choices tell ClassUp what you care about most. High-demand classes only show the lottery badge when they are in your top 4.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h2>Points count</h2>
+                <p>If a high-demand class has at least 1 Priority Point, you are included in that class lottery. More points and a higher rank improve your chance.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h2>Seats land</h2>
+                <p>The drawing is automatic. No extra forms, inbox chasing, or admin spreadsheets. The system applies the rules and updates schedules.</p>
+            </div>
+        </section>
+
+        <section class="fairness">
+            <div class="panel">
+                <h2>What improves your chance?</h2>
+                <ul class="signal-list">
+                    <li>At least 1 Priority Point on the class.</li>
+                    <li>More Priority Points when you really care.</li>
+                    <li>A higher position in your priority list.</li>
+                    <li>Keeping requirement-friendly classes, like science, where they can still help your schedule.</li>
+                </ul>
+            </div>
+            <div class="panel">
+                <h2>Example priority stack</h2>
+                <div class="mini-board">
+                    <div class="mini-row"><span>#1</span><span>Engineering</span><span class="mini-points">4 pts</span></div>
+                    <div class="mini-row"><span>#2</span><span>Biology</span><span class="mini-points">3 pts</span></div>
+                    <div class="mini-row"><span>#3</span><span>Photography</span><span class="mini-points">2 pts</span></div>
+                    <div class="mini-row"><span>#4</span><span>Music</span><span class="mini-points">badge only</span></div>
+                </div>
+                <div class="note">ClassUp keeps this fair and 100% automated so students can focus on choices, not paperwork.</div>
+            </div>
+        </section>
+
+        <a class="back-link" href="rank.html">Back to Rank Interests</a>
+    </main>
+    <script>
+        const LOTTERY_TIME_STORE_KEY = 'classupHighDemandLotteryAt';
+        const LOTTERY_WINDOW_MS = 27 * 60 * 60 * 1000;
+
+        function getLotteryAt() {
+            const stored = Number(localStorage.getItem(LOTTERY_TIME_STORE_KEY));
+            const now = Date.now();
+            if (Number.isFinite(stored) && stored > now + 60 * 60 * 1000) return stored;
+            const next = now + LOTTERY_WINDOW_MS;
+            localStorage.setItem(LOTTERY_TIME_STORE_KEY, String(next));
+            return next;
+        }
+
+        const lotteryAt = getLotteryAt();
+        const countdownEl = document.getElementById('countdown');
+
+        function updateCountdown() {
+            const totalSeconds = Math.max(0, Math.floor((lotteryAt - Date.now()) / 1000));
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+            countdownEl.textContent = `${hours}h ${String(minutes).padStart(2, '0')}m ${String(seconds).padStart(2, '0')}s`;
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassUp - Lottery Win Email Template</title>
+    <style>
+        body {
+            font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(150deg, #f7fbff 0%, #fff7ed 52%, #f0fdf4 100%);
+            color: #1f2937;
+        }
+
+        .top-nav {
+            background: #12375e;
+            padding: 12px 20px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            color: #d9ecff;
+            text-decoration: none;
+            font-weight: 800;
+            padding: 9px 14px;
+            border-radius: 999px;
+        }
+
+        .nav-tab:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .container {
+            max-width: 1060px;
+            margin: 28px auto;
+            padding: 0 20px 38px;
+        }
+
+        .page-header {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            gap: 24px;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            color: #12375e;
+            font-size: clamp(32px, 5vw, 56px);
+            line-height: 1.05;
+        }
+
+        .lead {
+            margin: 0;
+            color: #334155;
+            font-size: 17px;
+            line-height: 1.5;
+        }
+
+        .header-art {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 14px 34px rgba(18, 50, 84, 0.13);
+        }
+
+        .preview-shell {
+            max-width: 740px;
+            margin: 0 auto;
+            border: 1px solid #d8e4f2;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 18px 44px rgba(18, 50, 84, 0.14);
+        }
+
+        .mail-chrome {
+            display: grid;
+            gap: 6px;
+            padding: 16px 18px;
+            background: #f7fbff;
+            border-bottom: 1px solid #d8e4f2;
+            color: #475569;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .mail-body {
+            padding: 28px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 11px;
+            border-radius: 999px;
+            background: #fff7ed;
+            color: #9a3412;
+            font-weight: 900;
+            margin-bottom: 18px;
+        }
+
+        h2 {
+            margin: 0 0 10px;
+            color: #12375e;
+            font-size: 32px;
+            line-height: 1.1;
+        }
+
+        p {
+            line-height: 1.55;
+        }
+
+        .win-card {
+            margin: 20px 0;
+            border: 1px solid #bbf7d0;
+            border-radius: 14px;
+            background: #f0fdf4;
+            padding: 18px;
+        }
+
+        .win-card strong {
+            color: #14532d;
+        }
+
+        .button-row {
+            margin-top: 22px;
+        }
+
+        .mail-button {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 999px;
+            background: #1e6daa;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 900;
+        }
+
+        .small {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .footer-links {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .footer-links a {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 800;
+            margin: 0 7px;
+        }
+
+        .footer-links a:hover {
+            color: #1e6daa;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 760px) {
+            .page-header {
+                grid-template-columns: 1fr;
+            }
+
+            .header-art {
+                max-width: 420px;
+                justify-self: center;
+            }
+
+            .mail-body {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <a class="nav-tab" href="rank.html">Rank Interests</a>
+        <a class="nav-tab" href="lottery-info.html">How Lotteries Work</a>
+    </nav>
+    <main class="container">
+        <section class="page-header">
+            <div>
+                <h1>Lottery Win email template</h1>
+                <p class="lead">A preview of the good-news email students see when the automated lottery awards them a high-demand seat.</p>
+            </div>
+            <img class="header-art" src="assets/lottery-email-confetti.svg" alt="Email celebration with a winning class ticket">
+        </section>
+
+        <section class="preview-shell" aria-label="Email preview">
+            <div class="mail-chrome">
+                <div>Subject: You got a seat in Biology Honors</div>
+                <div>Preheader: Your Priority Points helped. Your schedule is ready to review.</div>
+            </div>
+            <article class="mail-body">
+                <div class="badge">🎟️ Lottery result</div>
+                <h2>You got the seat!</h2>
+                <p>Hi Hailey,</p>
+                <p>Good news: the high-demand lottery ran automatically, and you were placed into <strong>Biology Honors</strong>.</p>
+                <div class="win-card">
+                    <p><strong>Why you were included:</strong> Biology was in your priority list and had Priority Points attached before the drawing.</p>
+                    <p><strong>What happens next:</strong> ClassUp keeps this seat in your schedule options and checks the rest of your plan for conflicts.</p>
+                </div>
+                <p>Your final schedule still depends on room capacity, required classes, and any later changes you make, but this seat is yours in the current draft.</p>
+                <div class="button-row">
+                    <a class="mail-button" href="schedule-options.html">Review my schedule</a>
+                </div>
+                <p class="small">No reply needed. This lottery was handled automatically by ClassUp using the same rules for everyone.</p>
+            </article>
+        </section>
+
+        <p class="footer-links">
+            <a href="rank.html">Back to Rank Interests</a>
+            <a href="lottery-info.html">How lotteries work</a>
+        </p>
+    </main>
+</body>
+</html>
