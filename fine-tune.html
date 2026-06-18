@@ -84,6 +84,11 @@
             gap: 8px;
         }
 
+        .class-slot {
+            display: grid;
+            gap: 0;
+        }
+
         .class-row {
             display: grid;
             grid-template-columns: 1fr auto;
@@ -93,6 +98,17 @@
             border: 1px solid #d8e4f2;
             border-radius: 9px;
             padding: 10px;
+        }
+
+        .class-row.expanded {
+            position: relative;
+            border-color: #2f84c8;
+            border-bottom-color: #b8d6f2;
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+            background: #f1f8ff;
+            box-shadow: 0 6px 16px rgba(30, 109, 170, 0.08);
+            z-index: 1;
         }
 
         .class-name-wrap {
@@ -164,20 +180,30 @@
         }
 
         .option-explorer {
-            margin-top: 8px;
-            border: 1px solid #d8e4f2;
-            border-radius: 10px;
-            background: #f7fbff;
-            padding: 10px;
+            position: relative;
+            margin-top: -1px;
+            margin-left: 16px;
+            border: 1px solid #8fb9dc;
+            border-left: 4px solid #2f84c8;
+            border-radius: 0 0 10px 10px;
+            background: linear-gradient(180deg, #f1f8ff 0%, #f7fbff 100%);
+            padding: 11px 12px 12px;
             transform-origin: top center;
             animation: explorer-open 0.22s ease;
         }
 
         .option-explorer-title {
-            margin: 0 0 8px;
+            margin: 0;
             font-size: 13px;
-            font-weight: 700;
+            font-weight: 800;
             color: #12375e;
+        }
+
+        .option-explorer-link {
+            margin: 2px 0 9px;
+            color: #4b5563;
+            font-size: 12px;
+            font-weight: 700;
         }
 
         .option-list {
@@ -297,6 +323,10 @@
 
             .class-row {
                 grid-template-columns: 1fr;
+            }
+
+            .option-explorer {
+                margin-left: 10px;
             }
 
             .row-actions {
@@ -444,9 +474,13 @@
             targetEl.innerHTML = '';
 
             classes.forEach((className, index) => {
-                const row = document.createElement('div');
-                row.className = 'class-row';
                 const rowKey = `${dayKey}:${index}`;
+                const isExpanded = expandedRowKey === rowKey;
+                const slot = document.createElement('div');
+                slot.className = `class-slot${isExpanded ? ' expanded' : ''}`;
+
+                const row = document.createElement('div');
+                row.className = `class-row${isExpanded ? ' expanded' : ''}`;
 
                 const required = isRequired(className);
                 const tagClass = required ? 'tag-required' : 'tag-elective';
@@ -476,15 +510,19 @@
                         expandedRowKey === rowKey ? 'Hide Options' : 'Explore Options',
                         () => toggleExploreOptions(rowKey)
                     );
+                    exploreBtn.setAttribute('aria-expanded', String(isExpanded));
                     actionsEl.appendChild(exploreBtn);
                 }
 
-                targetEl.appendChild(row);
+                slot.appendChild(row);
 
-                if (expandedRowKey === rowKey) {
+                if (isExpanded) {
                     const explorer = document.createElement('div');
                     explorer.className = 'option-explorer';
-                    explorer.innerHTML = `<p class="option-explorer-title">Different options for this slot</p>`;
+                    explorer.innerHTML = `
+                        <p class="option-explorer-title">Different options for this slot</p>
+                        <p class="option-explorer-link">Linked to ${className}</p>
+                    `;
 
                     const optionList = document.createElement('div');
                     optionList.className = 'option-list';
@@ -499,14 +537,16 @@
                             </div>
                         `;
 
-                        const chooseBtn = createMiniButton('I want this', () => applyExploreOption(dayKey, index, option));
+                        const chooseBtn = createMiniButton('Swap', () => applyExploreOption(dayKey, index, option));
                         choice.appendChild(chooseBtn);
                         optionList.appendChild(choice);
                     });
 
                     explorer.appendChild(optionList);
-                    targetEl.appendChild(explorer);
+                    slot.appendChild(explorer);
                 }
+
+                targetEl.appendChild(slot);
             });
         }
 

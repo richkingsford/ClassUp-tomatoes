@@ -40,8 +40,22 @@
             margin-bottom: -1px; position: relative; z-index: 1;
         }
         h1 { text-align: center; color: #12375e; margin: 0 0 6px; }
-        .subtitle { text-align: center; color: #4b5563; margin: 0 0 20px; font-size: 14px; }
-        .dashboard { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+        .subtitle { text-align: center; color: #4b5563; margin: 0 0 26px; font-size: 14px; }
+        .admin-section {
+            position: relative; padding-top: 18px; margin-top: 28px;
+            border-top: 1px solid #d8e4f2;
+        }
+        .admin-section:first-of-type { margin-top: 0; }
+        .section-label {
+            display: inline-flex; align-items: center; gap: 8px;
+            margin: 0 0 14px; color: #12375e; font-size: 16px;
+            font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+        }
+        .section-label::before {
+            content: ""; width: 10px; height: 10px; border-radius: 999px;
+            background: #1e6daa; box-shadow: 0 0 0 5px #e8f4fd;
+        }
+        .dashboard { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 0; }
         .stat-card {
             flex: 1; min-width: 120px;
             background: #f7fbff; border: 1px solid #d8e4f2; border-radius: 10px;
@@ -50,7 +64,7 @@
         .stat-card .label { font-size: 11px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; }
         .stat-card .value { font-size: 22px; font-weight: 700; color: #12375e; margin: 4px 0; }
         .stat-card .detail { font-size: 12px; color: #4b5563; }
-        .demand-section { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+        .demand-section { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 0; }
         .demand-card {
             flex: 1; min-width: 280px;
             background: #f7fbff; border: 1px solid #d8e4f2; border-radius: 10px;
@@ -71,6 +85,519 @@
         }
         .demand-badge.high { background: #fff2d3; color: #9a670f; border: 1px solid #efd08f; }
         .demand-badge.low { background: #e8f4fd; color: #1e6daa; border: 1px solid #b3d7f0; }
+        .simulator-panel {
+            background: #f7fbff; border: 1px solid #d8e4f2; border-radius: 10px;
+            padding: 16px 18px; box-shadow: 0 8px 22px rgba(18, 50, 84, 0.08);
+        }
+        .sim-header {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
+        }
+        .sim-title {
+            margin: 0; color: #12375e; font-size: 15px; font-weight: 900;
+        }
+        .sim-note {
+            margin: 3px 0 0; color: #64748b; font-size: 12px; font-weight: 800;
+        }
+        .sim-reset {
+            border: 1px solid #bfdbfe; border-radius: 999px; background: #ffffff;
+            color: #1e6daa; font: inherit; font-size: 12px; font-weight: 900;
+            padding: 7px 12px; cursor: pointer;
+        }
+        .sim-reset:hover { background: #edf5ff; border-color: #8fc9ea; }
+        .sim-controls {
+            display: grid; grid-template-columns: repeat(4, minmax(180px, 1fr));
+            gap: 10px; margin-bottom: 12px;
+        }
+        .sim-control {
+            display: grid; gap: 7px; background: #ffffff; border: 1px solid #d8e4f2;
+            border-radius: 8px; padding: 11px;
+        }
+        .sim-label-row {
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            color: #12375e; font-size: 12px; font-weight: 900;
+        }
+        .sim-value {
+            min-width: 38px; text-align: center; color: #1e6daa; background: #edf5ff;
+            border: 1px solid #cfe0f2; border-radius: 999px; padding: 2px 7px;
+            font-size: 11px; font-weight: 900;
+        }
+        .sim-control input[type="range"] {
+            width: 100%; accent-color: #1e6daa;
+        }
+        .sim-toggle {
+            display: flex; align-items: center; gap: 9px; min-height: 58px;
+            color: #12375e; font-size: 13px; font-weight: 900;
+        }
+        .sim-toggle input {
+            width: 18px; height: 18px; accent-color: #1e6daa; flex: 0 0 auto;
+        }
+        .sim-impact-grid {
+            display: grid; grid-template-columns: repeat(4, minmax(140px, 1fr)); gap: 10px;
+        }
+        .sim-impact-card {
+            background: #ffffff; border: 1px solid #d8e4f2; border-radius: 8px;
+            padding: 11px 12px;
+        }
+        .sim-impact-label {
+            display: block; color: #64748b; font-size: 10px; font-weight: 900;
+            text-transform: uppercase; letter-spacing: 0.06em;
+        }
+        .sim-impact-value {
+            display: block; color: #12375e; font-size: 20px; font-weight: 900; margin-top: 3px;
+        }
+        .sim-impact-detail {
+            display: block; color: #475569; font-size: 11px; font-weight: 800; margin-top: 2px;
+        }
+        .sim-status {
+            min-height: 16px; margin: 10px 0 0; color: #15803d; font-size: 12px; font-weight: 900;
+        }
+        .journey-panel {
+            background: #f7fbff; border: 1px solid #d8e4f2; border-radius: 10px;
+            padding: 16px 18px; box-shadow: 0 8px 22px rgba(18, 50, 84, 0.08);
+        }
+        .journey-header {
+            display: flex; justify-content: space-between; gap: 12px; align-items: flex-start;
+            margin-bottom: 13px;
+        }
+        .journey-title { margin: 0; color: #12375e; font-size: 15px; font-weight: 900; }
+        .journey-note { margin: 3px 0 0; color: #64748b; font-size: 12px; font-weight: 800; }
+        .journey-profile-list {
+            display: grid; grid-template-columns: repeat(4, minmax(160px, 1fr));
+            gap: 10px; margin-bottom: 14px;
+        }
+        .journey-profile-card {
+            display: grid; grid-template-columns: 38px 1fr; gap: 9px; align-items: center;
+            border: 1px solid #d8e4f2; border-radius: 9px; background: #ffffff;
+            color: #12375e; padding: 10px; font: inherit; text-align: left; cursor: pointer;
+        }
+        .journey-profile-card:hover { background: #f1f8ff; border-color: #bfdbfe; }
+        .journey-profile-card[aria-selected="true"] {
+            border-color: #1e6daa; box-shadow: 0 0 0 3px rgba(30, 109, 170, 0.14);
+        }
+        .journey-profile-card:focus-visible {
+            outline: 3px solid rgba(30, 109, 170, 0.22); outline-offset: 2px;
+        }
+        .profile-avatar {
+            width: 38px; height: 38px; display: grid; place-items: center; border-radius: 999px;
+            background: #e8f4fd; color: #1e6daa; border: 1px solid #bfdbfe;
+            font-size: 12px; font-weight: 900;
+        }
+        .profile-name { display: block; font-size: 13px; font-weight: 900; line-height: 1.2; }
+        .profile-meta { display: block; margin-top: 2px; color: #64748b; font-size: 11px; font-weight: 800; }
+        .journey-detail {
+            display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 14px; align-items: start;
+        }
+        .journey-card {
+            background: #ffffff; border: 1px solid #d8e4f2; border-radius: 9px;
+            padding: 13px; min-width: 0;
+        }
+        .journey-card h4 {
+            margin: 0 0 9px; color: #12375e; font-size: 14px; font-weight: 900;
+        }
+        .journey-quote {
+            margin: 0 0 11px; color: #334155; font-size: 13px; font-weight: 800; line-height: 1.4;
+        }
+        .interest-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+        .interest-chip {
+            border-radius: 999px; background: #edf5ff; border: 1px solid #cfe0f2;
+            color: #1e6daa; padding: 3px 8px; font-size: 11px; font-weight: 900;
+        }
+        .priority-list { display: grid; gap: 8px; }
+        .priority-row {
+            display: grid; grid-template-columns: 82px 1fr 38px; gap: 8px; align-items: center;
+            color: #334155; font-size: 12px; font-weight: 900;
+        }
+        .priority-bar {
+            height: 8px; border-radius: 999px; background: #e5edf6; overflow: hidden;
+        }
+        .priority-fill { height: 100%; border-radius: inherit; background: #1e6daa; }
+        .similarity-block {
+            margin-top: 14px; padding-top: 12px; border-top: 1px solid #eef3fa;
+        }
+        .similarity-summary {
+            display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: center;
+            margin-bottom: 10px;
+        }
+        .similarity-ring {
+            --similarity-pct: 0%;
+            width: 70px; height: 70px; border-radius: 999px;
+            display: grid; place-items: center;
+            background: conic-gradient(#1e6daa var(--similarity-pct), #e5edf6 0);
+        }
+        .similarity-ring span {
+            width: 52px; height: 52px; display: grid; place-items: center;
+            border-radius: 999px; background: #ffffff; color: #12375e;
+            font-size: 17px; font-weight: 900;
+        }
+        .similarity-copy strong {
+            display: block; color: #12375e; font-size: 14px; font-weight: 900;
+        }
+        .similarity-copy span {
+            display: block; margin-top: 2px; color: #64748b; font-size: 11px; font-weight: 800;
+            line-height: 1.35;
+        }
+        .similarity-bars { display: grid; gap: 8px; }
+        .similarity-row {
+            display: grid; grid-template-columns: 84px 1fr 38px; gap: 7px; align-items: center;
+            color: #334155; font-size: 11px; font-weight: 900;
+        }
+        .similarity-bar {
+            height: 7px; border-radius: 999px; background: #e5edf6; overflow: hidden;
+        }
+        .similarity-fill { height: 100%; border-radius: inherit; background: #2f84c8; }
+        .similarity-fill.strong { background: #15803d; }
+        .similarity-fill.grade { background: #f59e0b; }
+        .similarity-by-grade {
+            margin-top: 11px; display: grid; gap: 6px;
+        }
+        .similarity-subhead {
+            color: #64748b; font-size: 10px; font-weight: 900; letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        .grade-sim-row {
+            display: grid; grid-template-columns: 24px 1fr 34px; gap: 7px; align-items: center;
+            color: #334155; font-size: 11px; font-weight: 900;
+        }
+        .journey-main { display: grid; gap: 12px; min-width: 0; }
+        .journey-metric-grid {
+            display: grid; grid-template-columns: repeat(3, minmax(120px, 1fr)); gap: 10px;
+        }
+        .journey-metric {
+            background: #f8fbff; border: 1px solid #e2edf8; border-radius: 8px; padding: 10px;
+        }
+        .journey-metric span {
+            display: block; color: #64748b; font-size: 10px; font-weight: 900;
+            text-transform: uppercase; letter-spacing: 0.06em;
+        }
+        .journey-metric strong {
+            display: block; color: #12375e; font-size: 20px; font-weight: 900; margin-top: 3px;
+        }
+        .journey-table-wrap {
+            overflow-x: auto; border: 1px solid #e5edf6; border-radius: 8px; background: #ffffff;
+        }
+        .journey-table { min-width: 720px; font-size: 12px; }
+        .journey-table th {
+            position: static; cursor: default; background: #eef3fa; color: #12375e;
+        }
+        .journey-table th:hover { background: #eef3fa; }
+        .journey-table td { vertical-align: top; }
+        .match-tag {
+            display: inline-flex; align-items: center; border-radius: 999px;
+            padding: 2px 7px; font-size: 10px; font-weight: 900; white-space: nowrap;
+            background: #e8f4fd; color: #1e6daa; border: 1px solid #b3d7f0;
+        }
+        .match-tag.required { background: #fff2d3; color: #9a670f; border-color: #efd08f; }
+        .match-tag.backup { background: #f8fafc; color: #475569; border-color: #cbd5e1; }
+        .match-tag.conflict { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+        .floor-link {
+            border: 1px solid #bfdbfe; border-radius: 999px; background: #ffffff;
+            color: #1e6daa; font: inherit; font-size: 11px; font-weight: 900;
+            padding: 4px 8px; cursor: pointer; white-space: nowrap;
+        }
+        .floor-link:hover { background: #edf5ff; border-color: #8fc9ea; }
+        .floor-link:focus-visible {
+            outline: 3px solid rgba(30, 109, 170, 0.22); outline-offset: 2px;
+        }
+        .backup-list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+        .backup-list li {
+            display: flex; justify-content: space-between; gap: 10px; align-items: center;
+            color: #334155; font-size: 12px; font-weight: 800; border-bottom: 1px solid #eef3fa;
+            padding-bottom: 7px;
+        }
+        .backup-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+        .journey-room-list {
+            display: grid; grid-template-columns: repeat(3, minmax(120px, 1fr)); gap: 8px;
+        }
+        .journey-room {
+            border: 1px solid #e2edf8; border-radius: 8px; padding: 9px; background: #f8fbff;
+            color: #334155; font-size: 12px; font-weight: 800;
+        }
+        .journey-room strong { display: block; color: #12375e; margin-bottom: 2px; }
+        .journey-status {
+            min-height: 16px; margin: 10px 0 0; color: #15803d; font-size: 12px; font-weight: 900;
+        }
+        .equity-panel {
+            background: #f7fbff; border: 1px solid #d8e4f2; border-radius: 10px;
+            padding: 16px 18px; box-shadow: 0 8px 22px rgba(18, 50, 84, 0.08);
+        }
+        .equity-header {
+            display: flex; justify-content: space-between; gap: 12px; align-items: flex-start;
+            margin-bottom: 12px; flex-wrap: wrap;
+        }
+        .equity-title { margin: 0; color: #12375e; font-size: 15px; font-weight: 900; }
+        .equity-note { margin: 3px 0 0; color: #64748b; font-size: 12px; font-weight: 800; }
+        .equity-grade-tabs {
+            display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+        }
+        .equity-grade-tab {
+            border: 1px solid #bfdbfe; border-radius: 999px; background: #ffffff;
+            color: #1e6daa; font: inherit; font-size: 12px; font-weight: 900;
+            padding: 6px 10px; cursor: pointer;
+        }
+        .equity-grade-tab:hover { background: #edf5ff; border-color: #8fc9ea; }
+        .equity-grade-tab[aria-selected="true"] {
+            background: #1e6daa; color: #ffffff; border-color: #1e6daa;
+            box-shadow: 0 2px 6px rgba(30, 109, 170, 0.18);
+        }
+        .equity-grade-tab:focus-visible {
+            outline: 3px solid rgba(30, 109, 170, 0.22); outline-offset: 2px;
+        }
+        .equity-grid {
+            display: grid; grid-template-columns: repeat(3, minmax(150px, 1fr));
+            gap: 10px; margin-bottom: 12px;
+        }
+        .equity-card {
+            background: #ffffff; border: 1px solid #d8e4f2; border-radius: 8px;
+            padding: 11px 12px;
+        }
+        .equity-card span {
+            display: block; color: #64748b; font-size: 10px; font-weight: 900;
+            text-transform: uppercase; letter-spacing: 0.06em;
+        }
+        .equity-card strong {
+            display: block; color: #12375e; font-size: 20px; font-weight: 900; margin-top: 3px;
+        }
+        .equity-card small {
+            display: block; color: #475569; font-size: 11px; font-weight: 800; margin-top: 2px;
+        }
+        .equity-table-wrap {
+            overflow-x: auto; border: 1px solid #e5edf6; border-radius: 8px; background: #ffffff;
+        }
+        .equity-table { min-width: 760px; font-size: 12px; }
+        .equity-table th {
+            position: static; cursor: default; background: #eef3fa; color: #12375e;
+        }
+        .equity-table th:hover { background: #eef3fa; }
+        .equity-table td { vertical-align: middle; }
+        .equity-risk {
+            display: inline-flex; align-items: center; border-radius: 999px; padding: 2px 7px;
+            font-size: 10px; font-weight: 900; white-space: nowrap;
+            background: #ecfdf5; color: #166534; border: 1px solid #bbf7d0;
+        }
+        .equity-risk.watch { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
+        .equity-risk.gap { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+        .equity-risk.review { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+        .equity-action {
+            border: 1px solid #bfdbfe; border-radius: 999px; background: #ffffff;
+            color: #1e6daa; font: inherit; font-size: 11px; font-weight: 900;
+            padding: 4px 9px; cursor: pointer; white-space: nowrap;
+        }
+        .equity-action:hover { background: #edf5ff; border-color: #8fc9ea; }
+        .equity-action:focus-visible {
+            outline: 3px solid rgba(30, 109, 170, 0.22); outline-offset: 2px;
+        }
+        .equity-status {
+            min-height: 16px; margin: 10px 0 0; color: #15803d; font-size: 12px; font-weight: 900;
+        }
+        .school-map {
+            background: #f7fbff; border: 1px solid #d8e4f2; border-radius: 10px;
+            padding: 16px 18px; margin: 0;
+            box-shadow: 0 8px 22px rgba(18, 50, 84, 0.08);
+        }
+        .map-header {
+            display: flex; justify-content: space-between; align-items: flex-end;
+            gap: 12px; margin-bottom: 12px; flex-wrap: wrap;
+        }
+        .map-title {
+            margin: 0; color: #12375e; font-size: 15px;
+        }
+        .map-status {
+            margin: 4px 0 0; color: #64748b; font-size: 12px; font-weight: 700;
+        }
+        .map-time-controls {
+            display: flex; gap: 8px; align-items: end; flex-wrap: wrap;
+        }
+        .map-field {
+            display: grid; gap: 3px; color: #55708b; font-size: 11px; font-weight: 800;
+        }
+        .map-field input {
+            border: 1px solid #cfe0f2; border-radius: 8px; background: #ffffff;
+            color: #12375e; font: inherit; font-size: 13px; padding: 7px 8px;
+        }
+        .period-picker {
+            display: grid; grid-template-columns: 1fr 28px; align-items: stretch;
+            min-width: 150px; border: 1px solid #cfe0f2; border-radius: 12px;
+            background: #ffffff; overflow: hidden; cursor: ns-resize;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.65);
+        }
+        .period-picker:focus-visible {
+            outline: 3px solid rgba(47, 132, 200, 0.24); outline-offset: 2px;
+        }
+        .period-readout {
+            display: grid; gap: 1px; padding: 7px 10px;
+        }
+        .period-label {
+            color: #12375e; font-size: 15px; font-weight: 800;
+        }
+        .period-time {
+            color: #64748b; font-size: 11px; font-weight: 800;
+        }
+        .period-stepper {
+            display: grid; border-left: 1px solid #d8e4f2;
+        }
+        .period-btn {
+            border: 0; background: #edf5ff; color: #1e6daa;
+            font-size: 12px; font-weight: 900; cursor: pointer; font-family: inherit;
+        }
+        .period-btn:hover { background: #e0efff; }
+        .period-btn:first-child { border-bottom: 1px solid #d8e4f2; }
+        .map-body {
+            display: grid; grid-template-columns: 118px 1fr; gap: 16px; align-items: stretch;
+        }
+        .school-stack {
+            display: grid; gap: 6px; align-content: center;
+            padding: 6px; background: #e8f1fb; border: 1px solid #cfe0f2; border-radius: 18px;
+        }
+        .stack-floor {
+            min-height: 40px; display: grid; place-items: center;
+            border: 0; border-radius: 999px; background: transparent; color: #40617e;
+            font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit;
+        }
+        .stack-floor:hover { background: #f8fbff; }
+        .stack-floor.active {
+            background: #1e6daa; color: #ffffff;
+            box-shadow: 0 2px 6px rgba(30, 109, 170, 0.22);
+        }
+        .floor-plan {
+            display: grid;
+            grid-template-columns: repeat(8, minmax(76px, 1fr));
+            grid-auto-rows: minmax(72px, auto);
+            gap: 7px;
+            min-height: 456px;
+            position: relative;
+        }
+        .room-tile, .map-feature, .map-core {
+            border: 1px solid #cfe0f2; background: #ffffff; border-radius: 8px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            padding: 7px 8px; min-width: 0; position: relative;
+        }
+        .map-node {
+            cursor: pointer; text-align: left; transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
+        }
+        .map-node:hover {
+            transform: translateY(-1px); box-shadow: 0 8px 18px rgba(18, 50, 84, 0.12);
+        }
+        .map-node:focus-visible {
+            outline: 3px solid rgba(30, 109, 170, 0.22); outline-offset: 2px;
+        }
+        .room-top {
+            display: flex; align-items: center; justify-content: space-between; gap: 6px;
+            margin-bottom: 4px;
+        }
+        .room-icon {
+            width: 25px; height: 21px; border-radius: 7px;
+            display: grid; place-items: center; flex: 0 0 auto;
+            background: #edf5ff; border: 1px solid #cfe0f2; color: #1e6daa;
+            font-size: 8px; font-weight: 900; letter-spacing: 0.03em;
+        }
+        .room-tile.lab { background: #f0fdf4; border-color: #bbdfc5; }
+        .room-tile.arts { background: #fff7ed; border-color: #fed7aa; }
+        .room-tile.gym { background: #eefdf5; border-color: #a7f3d0; }
+        .room-tile.media { background: #eef2ff; border-color: #c7d2fe; }
+        .room-tile.commons { background: #fffbeb; border-color: #fde68a; }
+        .room-tile.support { background: #f8fafc; border-color: #cbd5e1; }
+        .room-tile.unique { background: #fdf2f8; border-color: #fbcfe8; }
+        .room-tile.flex { background: #f5f3ff; border-color: #ddd6fe; }
+        .room-tile.occupied { background: #e8f4fd; border-color: #8fc9ea; }
+        .room-tile.conflict { background: #fff7ed; border-color: #fdba74; }
+        .room-tile.issue {
+            background: #fff1f2; border-color: #ef4444;
+            box-shadow: inset 4px 0 0 #dc2626;
+        }
+        .room-tile.resolved {
+            background: #ecfdf5; border-color: #86efac;
+            box-shadow: inset 4px 0 0 #22c55e;
+        }
+        .map-feature {
+            justify-content: center; min-height: 46px;
+            background: #eef3fa; border-color: #d2e2f3;
+        }
+        .map-feature.hall {
+            color: #52677e; text-align: center; font-size: 11px; font-weight: 900;
+            letter-spacing: 0.06em; text-transform: uppercase;
+            background: repeating-linear-gradient(90deg, #eef3fa 0 12px, #e2ecf7 12px 24px);
+        }
+        .map-feature.connector {
+            align-self: center; min-height: 22px; padding: 4px 7px;
+            color: #5b7087; text-align: center; font-size: 9px; font-weight: 900;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            border-radius: 999px; border-style: dashed;
+            background: repeating-linear-gradient(90deg, #f8fbff 0 8px, #e7f0fb 8px 16px);
+        }
+        .map-feature.connector .room-top {
+            justify-content: center; margin: 0;
+        }
+        .map-feature.connector .room-icon,
+        .map-feature.connector .room-use,
+        .map-feature.connector .room-teacher {
+            display: none;
+        }
+        .map-feature.vertical {
+            background: #f8fafc; border-style: dashed; color: #475569;
+        }
+        .map-feature.landmark {
+            background: #fefce8; border-color: #fde68a; color: #854d0e;
+        }
+        .map-feature.outdoor {
+            background: #ecfdf5; border-color: #bbf7d0; color: #166534;
+        }
+        .map-feature.span-2 { grid-column: span 2; }
+        .map-feature.span-3 { grid-column: span 3; }
+        .map-feature.span-4 { grid-column: span 4; }
+        .map-feature.span-5 { grid-column: span 5; }
+        .map-feature.span-6 { grid-column: span 6; }
+        .room-code { color: #12375e; font-size: 13px; font-weight: 800; }
+        .room-use { color: #334155; font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .room-teacher { color: #64748b; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .issue-badge {
+            display: inline-flex; align-items: center; align-self: flex-start;
+            margin-top: 4px; padding: 2px 6px; border-radius: 999px;
+            background: #fee2e2; color: #991b1b; border: 1px solid #fecaca;
+            font-size: 9px; font-weight: 900; letter-spacing: 0.03em;
+        }
+        .room-tile.resolved .issue-badge {
+            background: #dcfce7; color: #166534; border-color: #bbf7d0;
+        }
+        .ai-fix-btn {
+            margin-top: 4px; border: 1px solid #bfdbfe; border-radius: 999px;
+            background: #ffffff; color: #1e6daa; font: inherit; font-size: 10px;
+            font-weight: 900; padding: 3px 8px; cursor: pointer; align-self: flex-start;
+        }
+        .ai-fix-btn:hover { background: #edf5ff; border-color: #8fc9ea; }
+        .map-core {
+            align-items: center; text-align: center; color: #55708b; font-size: 11px;
+            background: #eef3fa; border-style: dashed;
+        }
+        .hallway {
+            grid-column: 1 / -1; display: grid; place-items: center;
+            color: #6b7280; font-size: 11px; font-weight: 800; letter-spacing: 0.4px;
+            background: repeating-linear-gradient(90deg, #eef3fa 0 12px, #e2ecf7 12px 24px);
+            border-radius: 999px; border: 1px solid #d2e2f3;
+        }
+        .map-tooltip {
+            position: fixed; z-index: 20; width: min(286px, calc(100vw - 28px));
+            background: #ffffff; border: 1px solid #cfe0f2; border-radius: 10px;
+            box-shadow: 0 16px 34px rgba(18, 50, 84, 0.2);
+            padding: 11px 12px; color: #334155; font-size: 12px;
+        }
+        .map-tooltip[hidden] { display: none; }
+        .tooltip-title {
+            display: flex; justify-content: space-between; gap: 10px; align-items: center;
+            color: #12375e; font-weight: 900; margin-bottom: 6px;
+        }
+        .tooltip-pill {
+            flex: 0 0 auto; border-radius: 999px; padding: 2px 7px;
+            background: #edf5ff; color: #1e6daa; font-size: 10px; font-weight: 900;
+        }
+        .tooltip-row { margin: 4px 0; line-height: 1.35; }
+        .tooltip-label { color: #64748b; font-weight: 900; }
+        .tooltip-issue {
+            margin-top: 8px; padding-top: 8px; border-top: 1px solid #fee2e2;
+            color: #7f1d1d;
+        }
+        .tooltip-issue .ai-fix-btn { margin-top: 7px; }
+        .tooltip-applied { color: #15803d; font-weight: 900; }
         .controls {
             display: flex; gap: 10px; flex-wrap: wrap;
             margin-bottom: 14px; align-items: center;
@@ -81,8 +608,45 @@
         }
         .controls input { flex: 1; min-width: 200px; }
         .controls select { min-width: 120px; }
+        .field-option input { flex: 0 0 auto; min-width: 15px; }
+        .field-picker { position: relative; }
+        .field-picker-button {
+            padding: 8px 12px; border: 1px solid #bfdbfe; border-radius: 8px;
+            background: #ffffff; color: #1e6daa; font: inherit; font-size: 13px;
+            font-weight: 900; cursor: pointer;
+        }
+        .field-picker-button:hover { background: #edf5ff; border-color: #8fc9ea; }
+        .field-menu {
+            position: absolute; left: 0; right: auto; top: calc(100% + 6px); z-index: 5;
+            width: min(244px, calc(100vw - 28px)); max-height: 320px; overflow-y: auto;
+            background: #ffffff; border: 1px solid #cfe0f2; border-radius: 10px;
+            box-shadow: 0 14px 28px rgba(18, 50, 84, 0.16); padding: 8px;
+        }
+        .field-menu[hidden] { display: none; }
+        .field-option {
+            display: flex; align-items: center; gap: 8px;
+            padding: 6px 7px; border-radius: 7px; color: #12375e;
+            font-size: 13px; font-weight: 800;
+        }
+        .field-option:hover { background: #f1f8ff; }
+        .field-option input { width: 15px; height: 15px; min-width: 15px; flex: 0 0 auto; }
+        .field-menu-actions {
+            display: flex; justify-content: flex-end; padding: 7px 6px 2px;
+            border-top: 1px solid #eef3fa; margin-top: 4px;
+        }
+        .field-menu-reset {
+            border: 0; background: transparent; color: #1e6daa;
+            font: inherit; font-size: 12px; font-weight: 900; cursor: pointer;
+        }
         .result-count { font-size: 13px; color: #6b7280; margin-left: auto; white-space: nowrap; }
-        .table-wrap { overflow-x: auto; max-height: 70vh; overflow-y: auto; }
+        .directory-panel {
+            background: #f7fbff; border: 1px solid #d8e4f2; border-radius: 10px;
+            padding: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+        }
+        .directory-layout {
+            display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; align-items: start;
+        }
+        .table-wrap { overflow-x: auto; max-height: 70vh; overflow-y: auto; background: #ffffff; border-radius: 8px; border: 1px solid #e5edf6; }
         table { width: 100%; border-collapse: collapse; font-size: 13px; }
         th {
             background: #eef3fa; color: #12375e; padding: 10px 8px;
@@ -94,6 +658,65 @@
         th.sorted .sort-arrow { opacity: 1; }
         td { padding: 8px; border-bottom: 1px solid #eef3fa; }
         tr:hover td { background: #f1f8ff; }
+        tr.selected td { background: #e8f4fd; }
+        .action-col { width: 76px; cursor: default; }
+        .table-action {
+            border: 1px solid #bfdbfe; border-radius: 999px; background: #ffffff;
+            color: #1e6daa; font: inherit; font-size: 11px; font-weight: 900;
+            padding: 4px 9px; cursor: pointer; white-space: nowrap;
+        }
+        .table-action:hover { background: #edf5ff; border-color: #8fc9ea; }
+        .course-editor {
+            position: sticky; top: 12px; background: #ffffff; border: 1px solid #d8e4f2;
+            border-radius: 10px; padding: 14px; box-shadow: 0 8px 22px rgba(18, 50, 84, 0.08);
+            min-height: 256px;
+        }
+        .editor-empty {
+            min-height: 228px; display: grid; place-items: center; text-align: center;
+            color: #64748b; font-size: 13px; font-weight: 800;
+            border: 1px dashed #cfe0f2; border-radius: 8px; background: #f8fbff;
+        }
+        .editor-head {
+            display: flex; align-items: start; justify-content: space-between; gap: 10px; margin-bottom: 12px;
+        }
+        .editor-title { margin: 0; color: #12375e; font-size: 16px; line-height: 1.2; }
+        .editor-subtitle { margin: 3px 0 0; color: #64748b; font-size: 12px; font-weight: 800; }
+        .editor-close {
+            border: 1px solid #d8e4f2; border-radius: 999px; background: #f8fbff;
+            color: #55708b; width: 28px; height: 28px; cursor: pointer; font-weight: 900;
+        }
+        .editor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+        .editor-field { display: grid; gap: 4px; color: #55708b; font-size: 11px; font-weight: 900; }
+        .editor-field.full { grid-column: 1 / -1; }
+        .editor-field input,
+        .editor-field select,
+        .editor-field textarea {
+            width: 100%; box-sizing: border-box; border: 1px solid #cfe0f2; border-radius: 8px;
+            padding: 7px 8px; color: #12375e; background: #ffffff; font: inherit; font-size: 13px;
+        }
+        .editor-field textarea { min-height: 82px; resize: vertical; line-height: 1.35; }
+        .editor-toggle {
+            grid-column: 1 / -1; display: flex; align-items: center; gap: 8px;
+            color: #12375e; font-size: 13px; font-weight: 800;
+        }
+        .editor-toggle input { width: 16px; height: 16px; }
+        .editor-actions {
+            display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap;
+        }
+        .editor-btn {
+            border: 1px solid #bfdbfe; border-radius: 999px; background: #1e6daa;
+            color: #ffffff; font: inherit; font-size: 12px; font-weight: 900;
+            padding: 7px 12px; cursor: pointer;
+        }
+        .editor-btn:hover { background: #185f95; }
+        .editor-btn.secondary { background: #ffffff; color: #1e6daa; }
+        .editor-btn.secondary:hover { background: #edf5ff; }
+        .editor-btn.danger { margin-left: auto; background: #ffffff; color: #b91c1c; border-color: #fecaca; }
+        .editor-btn.danger:hover { background: #fef2f2; }
+        .editor-status {
+            width: 100%; min-height: 16px; margin: 2px 0 0; color: #15803d;
+            font-size: 12px; font-weight: 900;
+        }
         .fill-bar {
             width: 60px; height: 8px; background: #e5e7eb; border-radius: 4px;
             display: inline-block; vertical-align: middle; margin-right: 6px;
@@ -108,8 +731,36 @@
         .tag-full { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
         @media (max-width: 768px) {
             .container { margin: 10px; padding: 14px; }
+            .map-body { grid-template-columns: 1fr; }
+            .map-time-controls { width: 100%; }
+            .map-field { flex: 1; }
+            .map-field input { width: 100%; box-sizing: border-box; }
+            .period-picker { min-width: 100%; }
+            .school-stack { grid-template-columns: repeat(3, 1fr); }
+            .stack-floor { min-height: 32px; }
+            .floor-plan { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+            .map-feature.span-2,
+            .map-feature.span-3,
+            .map-feature.span-4,
+            .map-feature.span-5,
+            .map-feature.span-6 { grid-column: 1 / -1; }
+            .hallway { grid-column: 1 / -1; min-height: 28px; }
+            .sim-controls,
+            .sim-impact-grid { grid-template-columns: 1fr; }
+            .journey-profile-list,
+            .journey-detail,
+            .journey-metric-grid,
+            .journey-room-list,
+            .equity-grid { grid-template-columns: 1fr; }
             .controls { flex-direction: column; }
             .controls input, .controls select { min-width: 100%; }
+            .field-picker,
+            .field-picker-button { width: 100%; }
+            .field-menu { position: static; width: auto; max-height: none; margin-top: 6px; }
+            .field-option input { width: 15px; min-width: 15px; }
+            .directory-layout { grid-template-columns: 1fr; }
+            .course-editor { position: static; }
+            .editor-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -120,23 +771,157 @@
     </nav>
     <div class="container">
         <h1>Admin View — Course Overview</h1>
-        <p class="subtitle">Read-only view of all course sections with enrollment data and demand analytics</p>
-        <div class="dashboard" id="dashboard"></div>
-        <div class="demand-section" id="demand-section"></div>
+        <p class="subtitle">Manage course sections with enrollment data, demand analytics, and classroom scheduling</p>
+        <section class="admin-section">
+            <h2 class="section-label">At a Glance</h2>
+            <div class="dashboard" id="dashboard"></div>
+        </section>
+        <section class="admin-section">
+            <h2 class="section-label">Classroom Schedule</h2>
+            <div class="school-map" aria-label="Classroom map">
+            <div class="map-header">
+                <div>
+                    <h2 class="map-title" id="map-title">Classroom Map - Floor 1</h2>
+                    <p class="map-status" id="map-status"></p>
+                </div>
+                <div class="map-time-controls">
+                    <label class="map-field" for="map-date">
+                        Date
+                        <input type="date" id="map-date">
+                    </label>
+                    <div class="map-field">
+                        Time
+                        <div class="period-picker" id="period-picker" tabindex="0" role="spinbutton" aria-label="Schedule period" aria-valuemin="1" aria-valuemax="6" aria-valuenow="3" title="Scroll to change period">
+                            <div class="period-readout">
+                                <span class="period-label" id="period-label">Period 3</span>
+                                <span class="period-time" id="period-time">10:10-11:05</span>
+                            </div>
+                            <div class="period-stepper">
+                                <button class="period-btn" type="button" data-period-delta="-1" aria-label="Previous period">&#9650;</button>
+                                <button class="period-btn" type="button" data-period-delta="1" aria-label="Next period">&#9660;</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="map-body">
+                <div class="school-stack" id="school-stack" aria-label="Select floor"></div>
+                <div class="floor-plan" id="floor-plan"></div>
+            </div>
+            <div class="map-tooltip" id="map-tooltip" hidden></div>
+            </div>
+        </section>
+        <section class="admin-section">
+            <h2 class="section-label">Section Directory</h2>
+            <div class="directory-panel">
         <div class="controls">
-            <input type="text" id="search" placeholder="Search courses, instructors, rooms…">
+            <input type="text" id="search" placeholder="Search courses, instructors, rooms...">
             <select id="filter-subject"><option value="">All Subjects</option></select>
             <select id="filter-type"><option value="">All Types</option></select>
             <select id="filter-level"><option value="">All Levels</option></select>
             <select id="filter-pattern"><option value="">All Days</option></select>
+            <div class="field-picker" id="field-picker">
+                <button class="field-picker-button" id="field-menu-button" type="button" aria-expanded="false" aria-controls="field-menu">Fields</button>
+                <div class="field-menu" id="field-menu" hidden></div>
+            </div>
             <span class="result-count" id="result-count"></span>
         </div>
-        <div class="table-wrap">
-            <table>
-                <thead id="thead"></thead>
-                <tbody id="tbody"></tbody>
-            </table>
-        </div>
+                <div class="directory-layout">
+                    <div class="table-wrap">
+                        <table>
+                            <thead id="thead"></thead>
+                            <tbody id="tbody"></tbody>
+                        </table>
+                    </div>
+                    <aside class="course-editor" id="course-editor" aria-live="polite"></aside>
+                </div>
+            </div>
+        </section>
+        <section class="admin-section">
+            <h2 class="section-label">Demand Signals</h2>
+            <div class="demand-section" id="demand-section"></div>
+        </section>
+        <section class="admin-section">
+            <h2 class="section-label">What-If Simulator</h2>
+            <div class="simulator-panel" aria-labelledby="what-if-title">
+                <div class="sim-header">
+                    <div>
+                        <h3 class="sim-title" id="what-if-title">Scenario Controls</h3>
+                        <p class="sim-note">Changes update the dashboard, map, and directory immediately.</p>
+                    </div>
+                    <button class="sim-reset" type="button" id="what-if-reset">Reset scenario</button>
+                </div>
+                <div class="sim-controls">
+                    <label class="sim-control" for="what-if-algebra">
+                        <span class="sim-label-row">
+                            Add Algebra sections
+                            <output class="sim-value" id="what-if-algebra-value" for="what-if-algebra">0</output>
+                        </span>
+                        <input id="what-if-algebra" type="range" min="0" max="3" step="1" value="0">
+                    </label>
+                    <label class="sim-control" for="what-if-cap">
+                        <span class="sim-label-row">
+                            Class-size cap
+                            <output class="sim-value" id="what-if-cap-value" for="what-if-cap">None</output>
+                        </span>
+                        <input id="what-if-cap" type="range" min="22" max="34" step="1" value="34">
+                    </label>
+                    <label class="sim-control sim-toggle" for="what-if-engineering-lab">
+                        <input id="what-if-engineering-lab" type="checkbox">
+                        Move Engineering to Lab 2
+                    </label>
+                    <label class="sim-control sim-toggle" for="what-if-floor3-electives">
+                        <input id="what-if-floor3-electives" type="checkbox">
+                        Use Floor 3 for electives
+                    </label>
+                </div>
+                <div class="sim-impact-grid" id="what-if-impact" aria-live="polite"></div>
+                <p class="sim-status" id="what-if-status" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+        <section class="admin-section">
+            <h2 class="section-label">Student Journey</h2>
+            <div class="journey-panel" aria-labelledby="student-journey-title">
+                <div class="journey-header">
+                    <div>
+                        <h3 class="journey-title" id="student-journey-title">Student Journey Preview</h3>
+                        <p class="journey-note">See how priority points, required classes, backup choices, and rooms come together.</p>
+                    </div>
+                </div>
+                <div class="journey-profile-list" id="journey-profile-list" role="tablist" aria-label="Student profiles"></div>
+                <div class="journey-detail" id="journey-detail" role="tabpanel" aria-live="polite"></div>
+                <p class="journey-status" id="journey-status" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+        <section class="admin-section">
+            <h2 class="section-label">Equity Lens</h2>
+            <div class="equity-panel" aria-labelledby="equity-title">
+                <div class="equity-header">
+                    <div>
+                        <h3 class="equity-title" id="equity-title">Access Signals</h3>
+                        <p class="equity-note">Spot high-demand classes that may need more seats, backups, or a closer room.</p>
+                    </div>
+                    <div class="equity-grade-tabs" id="equity-grade-tabs" role="tablist" aria-label="Grade access view"></div>
+                </div>
+                <div class="equity-grid" id="equity-summary" aria-live="polite"></div>
+                <div class="equity-table-wrap">
+                    <table class="equity-table">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Demand</th>
+                                <th>Grade View</th>
+                                <th>Access Signal</th>
+                                <th>Suggested Next Step</th>
+                                <th>Directory</th>
+                            </tr>
+                        </thead>
+                        <tbody id="equity-body"></tbody>
+                    </table>
+                </div>
+                <p class="equity-status" id="equity-status" role="status" aria-live="polite"></p>
+            </div>
+        </section>
     </div>
 
     <script src="classes-data.js"></script>
@@ -153,10 +938,872 @@
         }));
 
         // Enrich class data
-        const data = classes.map(c => ({
+        const baseData = classes.map(c => ({
             ...c,
             studentCount: sectionStudentCount[c.id] || 0
         }));
+        const baseCourseById = new Map(baseData.map(course => [String(course.id), course]));
+        const COURSE_STORE_KEY = 'classup-admin-course-edits-v1';
+        const WHAT_IF_DEFAULTS = {
+            algebraSections: 0,
+            classSizeCap: 34,
+            engineeringToLab: false,
+            floor3Electives: false
+        };
+        let whatIfState = { ...WHAT_IF_DEFAULTS };
+
+        function createEmptyCourseStore() {
+            return { updates: {}, deletedIds: [] };
+        }
+
+        function loadCourseStore() {
+            if (typeof localStorage === 'undefined') return createEmptyCourseStore();
+
+            try {
+                const parsed = JSON.parse(localStorage.getItem(COURSE_STORE_KEY) || 'null');
+                if (!parsed || typeof parsed !== 'object') return createEmptyCourseStore();
+                return {
+                    updates: parsed.updates && typeof parsed.updates === 'object' ? parsed.updates : {},
+                    deletedIds: Array.isArray(parsed.deletedIds) ? parsed.deletedIds : []
+                };
+            } catch {
+                return createEmptyCourseStore();
+            }
+        }
+
+        function saveCourseStore() {
+            if (typeof localStorage === 'undefined') return;
+            localStorage.setItem(COURSE_STORE_KEY, JSON.stringify(courseStore));
+        }
+
+        let courseStore = loadCourseStore();
+        let data = buildCourseData();
+
+        function buildStoredCourseData() {
+            const deletedIds = new Set(courseStore.deletedIds.map(String));
+            return baseData
+                .filter(c => !deletedIds.has(String(c.id)))
+                .map(c => ({
+                    ...c,
+                    ...(courseStore.updates[c.id] || {}),
+                    studentCount: sectionStudentCount[c.id] || 0
+                }));
+        }
+
+        function buildCourseData() {
+            return applyWhatIfScenario(buildStoredCourseData());
+        }
+
+        function rebuildCourseData() {
+            data = buildCourseData();
+        }
+
+        function getScenarioCapValue() {
+            return Number(whatIfState.classSizeCap) >= 34 ? null : Number(whatIfState.classSizeCap);
+        }
+
+        function createWhatIfAlgebraSection(index, cap) {
+            const period = (index % 3) + 2;
+            const roomPool = whatIfState.floor3Electives ? ['136', '137', '128'] : ['118', 'Lab 2', '107'];
+            return {
+                id: 900001 + index,
+                subject: 'Algebra',
+                isRequired: false,
+                level: index === 0 ? 'I' : index === 1 ? 'II' : 'III',
+                name: `Algebra Flex Lab ${index + 1}`,
+                type: 'regular',
+                sectionNumber: 90 + index,
+                sectionCode: `ALG-WI-${index + 1}`,
+                meetingPattern: index % 2 === 0 ? 'A' : 'B',
+                period,
+                instructor: 'AI Scenario',
+                room: roomPool[index % roomPool.length],
+                enrolled: 0,
+                maxEnrolled: cap || 28,
+                coursePopularity: 9.4,
+                teacherPopularity: 8.0,
+                location: 'Main Campus',
+                description: 'What-if preview section created by the simulator.',
+                studentCount: 0,
+                isScenario: true
+            };
+        }
+
+        function applyWhatIfScenario(rows) {
+            const cap = getScenarioCapValue();
+            const floor3Rooms = ['123', '124', '127', '128', '131', '132', '133', '134', '135', '136', '137', '138', '139', '140'];
+            const next = rows.map((course, index) => {
+                const updated = { ...course, scenarioTags: [] };
+
+                if (cap && updated.maxEnrolled > cap) {
+                    updated.maxEnrolled = cap;
+                    updated.enrolled = Math.min(updated.enrolled, cap);
+                    updated.scenarioTags.push('capacity cap');
+                }
+
+                if (whatIfState.engineeringToLab && updated.subject === 'Engineering') {
+                    updated.room = 'Lab 2';
+                    updated.location = 'Main Campus';
+                    updated.scenarioTags.push('engineering lab');
+                }
+
+                if (whatIfState.floor3Electives && !updated.isRequired && updated.location === 'Main Campus') {
+                    updated.room = floor3Rooms[index % floor3Rooms.length];
+                    updated.scenarioTags.push('floor 3 elective');
+                }
+
+                return updated;
+            });
+
+            const algebraCap = cap || 28;
+            for (let index = 0; index < Number(whatIfState.algebraSections); index++) {
+                next.push(createWhatIfAlgebraSection(index, algebraCap));
+            }
+
+            return next;
+        }
+
+        function countScheduleConflicts(rows) {
+            const groups = {};
+            rows.forEach(course => {
+                if (!course.room || !course.meetingPattern || !course.period) return;
+                const key = `${course.room}|${course.meetingPattern}|${course.period}`;
+                groups[key] = (groups[key] || 0) + 1;
+            });
+            return Object.values(groups).filter(count => count > 1).length;
+        }
+
+        function getWhatIfImpact() {
+            const storedRows = buildStoredCourseData();
+            const baselineSeats = storedRows.reduce((sum, course) => sum + course.maxEnrolled, 0);
+            const scenarioSeats = data.reduce((sum, course) => sum + course.maxEnrolled, 0);
+            const baselineConflicts = countScheduleConflicts(storedRows);
+            const scenarioConflicts = countScheduleConflicts(data);
+            const scenarioSections = data.filter(course => course.isScenario).length;
+            const floor3Electives = data.filter(course =>
+                !course.isRequired && ['123','124','127','128','131','132','133','134','135','136','137','138','139','140'].includes(String(course.room))
+            ).length;
+
+            return {
+                seatDelta: scenarioSeats - baselineSeats,
+                conflictDelta: scenarioConflicts - baselineConflicts,
+                scenarioSections,
+                floor3Electives
+            };
+        }
+
+        const journeyProfiles = [
+            {
+                id: 'maya',
+                name: 'Maya Ortiz',
+                grade: 'Freshman',
+                theme: 'Robotics builder',
+                quote: 'I want classes where I can build things and still keep math moving.',
+                interests: ['Robotics', 'Maker projects', 'Coding', 'Space'],
+                priorities: [
+                    { subject: 'Engineering', points: 4 },
+                    { subject: 'Computer Science', points: 3 },
+                    { subject: 'Algebra', points: 3 }
+                ],
+                requiredSubjects: ['Mathematics', 'English', 'Science', 'History'],
+                backupSubjects: ['Technology', 'Physics', 'Astronomy']
+            },
+            {
+                id: 'leo',
+                name: 'Leo Chen',
+                grade: 'Sophomore',
+                theme: 'Space storyteller',
+                quote: 'I like science, but I want my schedule to leave room for creating things.',
+                interests: ['Astronomy', 'Photography', 'School news', 'Debate'],
+                priorities: [
+                    { subject: 'Astronomy', points: 4 },
+                    { subject: 'Journalism', points: 3 },
+                    { subject: 'Photography', points: 3 }
+                ],
+                requiredSubjects: ['Mathematics', 'English', 'Science', 'History'],
+                backupSubjects: ['Writing', 'Debate', 'Environmental Science']
+            },
+            {
+                id: 'aaliyah',
+                name: 'Aaliyah Brooks',
+                grade: 'Junior',
+                theme: 'Stage and studio',
+                quote: 'I want a schedule that feels creative without losing my core classes.',
+                interests: ['Theater', 'Studio art', 'Music', 'Peer critique'],
+                priorities: [
+                    { subject: 'Drama', points: 4 },
+                    { subject: 'Art', points: 3 },
+                    { subject: 'Music', points: 3 }
+                ],
+                requiredSubjects: ['English', 'Mathematics', 'Science', 'History'],
+                backupSubjects: ['Photography', 'Literature', 'Writing']
+            },
+            {
+                id: 'sam',
+                name: 'Sam Rivera',
+                grade: 'Freshman',
+                theme: 'Sports science',
+                quote: 'I want gym, health, and science classes that connect to how athletes train.',
+                interests: ['Fitness', 'Body systems', 'Team strategy', 'Coaching'],
+                priorities: [
+                    { subject: 'Physical Education', points: 4 },
+                    { subject: 'Anatomy', points: 3 },
+                    { subject: 'Health', points: 3 }
+                ],
+                requiredSubjects: ['Mathematics', 'English', 'Science', 'History'],
+                backupSubjects: ['Biology', 'Psychology', 'Physics']
+            }
+        ];
+        let activeJourneyId = journeyProfiles[0].id;
+        const profileInterestAliases = {
+            Robotics: ['Engineering', 'Computer Science', 'Technology'],
+            'Maker projects': ['Engineering', 'Technology'],
+            Coding: ['Computer Science', 'Technology'],
+            Space: ['Astronomy', 'Physics'],
+            'School news': ['Journalism', 'Writing', 'Debate'],
+            Theater: ['Drama', 'Literature'],
+            'Studio art': ['Art', 'Photography'],
+            'Peer critique': ['Art', 'Writing'],
+            Fitness: ['Physical Education', 'Health'],
+            'Body systems': ['Anatomy', 'Biology', 'Health'],
+            'Team strategy': ['Physical Education', 'Psychology'],
+            Coaching: ['Physical Education', 'Health']
+        };
+        const journeyGradeOrder = ['Freshman', 'Sophomore', 'Junior', 'Senior'];
+
+        function getInitials(name) {
+            return name.split(' ').map(part => part[0]).join('').slice(0, 2).toUpperCase();
+        }
+
+        function getOpenSeats(course) {
+            return Math.max(0, Number(course.maxEnrolled || 0) - Number(course.enrolled || 0));
+        }
+
+        function getCourseScheduleKey(course) {
+            if (!course || !course.meetingPattern || !course.period) return '';
+            return `${course.meetingPattern}-${course.period}`;
+        }
+
+        function clampPercent(value) {
+            if (!Number.isFinite(value)) return 0;
+            return Math.max(0, Math.min(100, Math.round(value)));
+        }
+
+        function getCourseSubjectSet() {
+            return new Set(baseData.map(course => course.subject));
+        }
+
+        function getProfileSignalSubjects(profile) {
+            const courseSubjects = getCourseSubjectSet();
+            const signals = new Set();
+
+            profile.priorities.forEach(priority => signals.add(priority.subject));
+            profile.backupSubjects.forEach(subject => signals.add(subject));
+            profile.interests.forEach(interest => {
+                if (courseSubjects.has(interest)) signals.add(interest);
+                (profileInterestAliases[interest] || []).forEach(subject => signals.add(subject));
+            });
+
+            return signals;
+        }
+
+        function getStudentSubjectSet(student) {
+            return new Set(student.enrolledSections
+                .map(sectionId => getCourseById(sectionId) || baseCourseById.get(String(sectionId)))
+                .filter(Boolean)
+                .map(course => course.subject));
+        }
+
+        function getProfileSimilarity(profile) {
+            const signalSubjects = getProfileSignalSubjects(profile);
+            const prioritySubjects = new Set(profile.priorities.map(priority => priority.subject));
+            const similarByGrade = {};
+            const gradeTotals = {};
+            let similarCount = 0;
+            let strongCount = 0;
+            let overlapCount = 0;
+            let sameGradeSimilar = 0;
+            let sameGradeTotal = 0;
+
+            journeyGradeOrder.forEach(grade => {
+                similarByGrade[grade] = 0;
+                gradeTotals[grade] = 0;
+            });
+
+            students.forEach(student => {
+                const subjects = getStudentSubjectSet(student);
+                const signalMatches = [...signalSubjects].filter(subject => subjects.has(subject)).length;
+                const priorityMatches = [...prioritySubjects].filter(subject => subjects.has(subject)).length;
+                const score = priorityMatches * 2 + Math.max(0, signalMatches - priorityMatches);
+                const isSimilar = score >= 3;
+                const isStrong = priorityMatches >= 2 || (priorityMatches >= 1 && signalMatches >= 3);
+
+                gradeTotals[student.grade] = (gradeTotals[student.grade] || 0) + 1;
+                if (student.grade === profile.grade) sameGradeTotal += 1;
+                if (signalMatches > 0) overlapCount += 1;
+                if (isStrong) strongCount += 1;
+                if (isSimilar) {
+                    similarCount += 1;
+                    similarByGrade[student.grade] = (similarByGrade[student.grade] || 0) + 1;
+                    if (student.grade === profile.grade) sameGradeSimilar += 1;
+                }
+            });
+
+            const totalStudents = students.length || 1;
+            return {
+                similarCount,
+                similarPercent: clampPercent(similarCount / totalStudents * 100),
+                strongCount,
+                strongPercent: clampPercent(strongCount / totalStudents * 100),
+                overlapCount,
+                overlapPercent: clampPercent(overlapCount / totalStudents * 100),
+                sameGradeSimilar,
+                sameGradeTotal,
+                sameGradePercent: clampPercent(sameGradeTotal ? sameGradeSimilar / sameGradeTotal * 100 : 0),
+                gradeRows: journeyGradeOrder.map(grade => ({
+                    grade,
+                    label: grade[0],
+                    similar: similarByGrade[grade] || 0,
+                    total: gradeTotals[grade] || 0,
+                    percent: clampPercent(gradeTotals[grade] ? (similarByGrade[grade] || 0) / gradeTotals[grade] * 100 : 0)
+                }))
+            };
+        }
+
+        function getRoomFloor(roomCode) {
+            const target = String(roomCode || '').toLowerCase();
+            if (!target) return null;
+
+            for (const [floor, rooms] of Object.entries(floorMaps)) {
+                const found = rooms.some(room => {
+                    if (isMapFeature(room)) return false;
+                    return [room.code, getScheduleRoom(room), getRoomLabel(room)]
+                        .filter(Boolean)
+                        .some(value => String(value).toLowerCase() === target);
+                });
+                if (found) return floor;
+            }
+
+            return null;
+        }
+
+        function getRoomFloorLabel(roomCode) {
+            const floor = getRoomFloor(roomCode);
+            return floor ? `Floor ${floor}` : 'Off campus';
+        }
+
+        function getBestCourseForSubject(subject, usedSlots = new Set(), usedIds = new Set()) {
+            const candidates = data.filter(course =>
+                course.subject === subject &&
+                !usedIds.has(String(course.id))
+            );
+            if (!candidates.length) return null;
+
+            return [...candidates].sort((a, b) => {
+                const aConflict = usedSlots.has(getCourseScheduleKey(a)) ? 1 : 0;
+                const bConflict = usedSlots.has(getCourseScheduleKey(b)) ? 1 : 0;
+                if (aConflict !== bConflict) return aConflict - bConflict;
+
+                const aOnMap = getRoomFloor(a.room) ? 1 : 0;
+                const bOnMap = getRoomFloor(b.room) ? 1 : 0;
+                if (aOnMap !== bOnMap) return bOnMap - aOnMap;
+
+                const aSeats = getOpenSeats(a);
+                const bSeats = getOpenSeats(b);
+                const aFull = aSeats === 0 ? 1 : 0;
+                const bFull = bSeats === 0 ? 1 : 0;
+                if (aFull !== bFull) return aFull - bFull;
+
+                return (b.coursePopularity - a.coursePopularity) ||
+                    (bSeats - aSeats) ||
+                    ((b.teacherPopularity || 0) - (a.teacherPopularity || 0));
+            })[0];
+        }
+
+        function addJourneyPick(plan, subject, matchType, points = 0) {
+            const course = getBestCourseForSubject(subject, plan.usedSlots, plan.usedIds);
+            if (!course) return false;
+
+            const scheduleKey = getCourseScheduleKey(course);
+            const conflict = Boolean(scheduleKey && plan.usedSlots.has(scheduleKey));
+            plan.picks.push({ course, matchType, points, conflict });
+            plan.usedIds.add(String(course.id));
+            plan.usedSubjects.add(subject);
+            if (scheduleKey && !conflict) plan.usedSlots.add(scheduleKey);
+            return true;
+        }
+
+        function buildStudentJourney(profile) {
+            const plan = {
+                picks: [],
+                backups: [],
+                usedIds: new Set(),
+                usedSlots: new Set(),
+                usedSubjects: new Set()
+            };
+
+            profile.priorities.forEach(priority => {
+                addJourneyPick(plan, priority.subject, 'Priority', priority.points);
+            });
+
+            profile.requiredSubjects.forEach(subject => {
+                if (!plan.usedSubjects.has(subject)) addJourneyPick(plan, subject, 'Required');
+            });
+
+            profile.backupSubjects.forEach(subject => {
+                if (plan.backups.length >= 3 || plan.usedSubjects.has(subject)) return;
+                const backup = getBestCourseForSubject(subject, new Set(), plan.usedIds);
+                if (backup) plan.backups.push({ subject, course: backup });
+            });
+
+            const priorityMatched = profile.priorities.filter(priority =>
+                plan.picks.some(pick => pick.course.subject === priority.subject)
+            );
+            const requiredMatched = profile.requiredSubjects.filter(subject =>
+                plan.picks.some(pick => pick.course.subject === subject)
+            );
+
+            return {
+                ...plan,
+                priorityMatched,
+                requiredMatched,
+                matchedPoints: priorityMatched.reduce((sum, priority) => sum + priority.points, 0),
+                conflicts: plan.picks.filter(pick => pick.conflict).length
+            };
+        }
+
+        function formatCourseTime(course) {
+            const period = periodSchedule.find(item => item.period === Number(course.period));
+            const time = period ? ` ${period.start}-${period.end}` : '';
+            return `${course.meetingPattern} Day P${course.period}${time}`;
+        }
+
+        function renderJourneyProfiles(activeId) {
+            document.getElementById('journey-profile-list').innerHTML = journeyProfiles.map(profile => `
+                <button
+                    class="journey-profile-card"
+                    type="button"
+                    role="tab"
+                    id="journey-tab-${profile.id}"
+                    aria-controls="journey-detail"
+                    aria-selected="${profile.id === activeId}"
+                    tabindex="${profile.id === activeId ? '0' : '-1'}"
+                    data-journey-profile="${profile.id}"
+                >
+                    <span class="profile-avatar" aria-hidden="true">${escapeHTML(getInitials(profile.name))}</span>
+                    <span>
+                        <span class="profile-name">${escapeHTML(profile.name)}</span>
+                        <span class="profile-meta">${escapeHTML(profile.grade)} - ${escapeHTML(profile.theme)}</span>
+                    </span>
+                </button>
+            `).join('');
+        }
+
+        function renderPriorityList(profile) {
+            const total = profile.priorities.reduce((sum, item) => sum + item.points, 0);
+            return profile.priorities.map(priority => {
+                const width = total ? Math.round(priority.points / total * 100) : 0;
+                return `
+                    <div class="priority-row">
+                        <span>${escapeHTML(priority.subject)}</span>
+                        <span class="priority-bar" aria-hidden="true"><span class="priority-fill" style="width:${width}%"></span></span>
+                        <span>${priority.points}/10</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderSimilarityRow(label, percent, detail, fillClass = '') {
+            return `
+                <div class="similarity-row">
+                    <span>${escapeHTML(label)}</span>
+                    <span class="similarity-bar" aria-hidden="true">
+                        <span class="similarity-fill ${escapeHTML(fillClass)}" style="width:${percent}%"></span>
+                    </span>
+                    <span title="${escapeHTML(detail)}">${percent}%</span>
+                </div>
+            `;
+        }
+
+        function renderProfileSimilarity(profile) {
+            const similarity = getProfileSimilarity(profile);
+            return `
+                <div class="similarity-block">
+                    <h4>Similar Students</h4>
+                    <div class="similarity-summary">
+                        <div
+                            class="similarity-ring"
+                            style="--similarity-pct:${similarity.similarPercent}%"
+                            role="img"
+                            aria-label="${similarity.similarPercent}% of students have a similar interest pattern to ${escapeHTML(profile.name)}"
+                        >
+                            <span>${similarity.similarPercent}%</span>
+                        </div>
+                        <div class="similarity-copy">
+                            <strong>${similarity.similarCount} students</strong>
+                            <span>share multiple priority or interest signals with this profile.</span>
+                        </div>
+                    </div>
+                    <div class="similarity-bars" aria-label="Profile similarity percentages">
+                        ${renderSimilarityRow('Strong', similarity.strongPercent, `${similarity.strongCount} students`, 'strong')}
+                        ${renderSimilarityRow(profile.grade, similarity.sameGradePercent, `${similarity.sameGradeSimilar} of ${similarity.sameGradeTotal} ${profile.grade} students`, 'grade')}
+                        ${renderSimilarityRow('Any overlap', similarity.overlapPercent, `${similarity.overlapCount} students`)}
+                    </div>
+                    <div class="similarity-by-grade" aria-label="Similar students by grade">
+                        <span class="similarity-subhead">By grade</span>
+                        ${similarity.gradeRows.map(row => `
+                            <div class="grade-sim-row">
+                                <span>${escapeHTML(row.label)}</span>
+                                <span class="similarity-bar" aria-hidden="true">
+                                    <span class="similarity-fill" style="width:${row.percent}%"></span>
+                                </span>
+                                <span title="${escapeHTML(`${row.similar} of ${row.total} ${row.grade} students`)}">${row.percent}%</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderJourneyScheduleRows(plan) {
+            if (!plan.picks.length) {
+                return '<tr><td colspan="6">No available sections match this profile right now.</td></tr>';
+            }
+
+            return plan.picks.map(pick => {
+                const course = pick.course;
+                const floor = getRoomFloor(course.room);
+                const matchClass = pick.conflict ? 'conflict' : pick.matchType.toLowerCase();
+                const matchLabel = pick.conflict ? 'Needs review' : pick.matchType;
+                const floorAction = floor
+                    ? `<button class="floor-link" type="button" data-journey-floor="${floor}">View Floor ${floor}</button>`
+                    : '<span class="match-tag backup">Off campus</span>';
+                return `
+                    <tr>
+                        <td>
+                            <strong>${escapeHTML(course.name)}</strong><br>
+                            ${escapeHTML(course.sectionCode)}${course.isScenario ? ' - Scenario' : ''}
+                        </td>
+                        <td><span class="match-tag ${matchClass}">${escapeHTML(matchLabel)}</span></td>
+                        <td>${escapeHTML(formatCourseTime(course))}</td>
+                        <td>${escapeHTML(course.instructor)}</td>
+                        <td>${escapeHTML(course.room)}<br>${escapeHTML(getRoomFloorLabel(course.room))}</td>
+                        <td>${floorAction}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderBackupList(plan) {
+            if (!plan.backups.length) {
+                return '<li>No backup sections are available for this profile.</li>';
+            }
+
+            return plan.backups.map(item => `
+                <li>
+                    <span><strong>${escapeHTML(item.subject)}</strong> - ${escapeHTML(item.course.name)}</span>
+                    <span>${escapeHTML(item.course.meetingPattern)} Day P${item.course.period}</span>
+                </li>
+            `).join('');
+        }
+
+        function renderJourneyRooms(plan) {
+            const roomMap = new Map();
+            plan.picks.forEach(pick => {
+                const floor = getRoomFloor(pick.course.room);
+                if (!floor) return;
+                const key = `${floor}-${pick.course.room}`;
+                if (!roomMap.has(key)) {
+                    roomMap.set(key, { floor, room: pick.course.room, courses: [] });
+                }
+                roomMap.get(key).courses.push(pick.course.subject);
+            });
+
+            const rooms = [...roomMap.values()];
+            if (!rooms.length) {
+                return '<div class="journey-room"><strong>Off campus</strong>No mapped rooms in this preview.</div>';
+            }
+
+            return rooms.slice(0, 6).map(item => `
+                <div class="journey-room">
+                    <strong>${escapeHTML(item.room)} - Floor ${escapeHTML(item.floor)}</strong>
+                    ${escapeHTML([...new Set(item.courses)].join(', '))}
+                </div>
+            `).join('');
+        }
+
+        function renderStudentJourney(message = '') {
+            const profile = journeyProfiles.find(item => item.id === activeJourneyId) || journeyProfiles[0];
+            activeJourneyId = profile.id;
+            const plan = buildStudentJourney(profile);
+            const totalPriority = profile.priorities.reduce((sum, item) => sum + item.points, 0);
+            const status = document.getElementById('journey-status');
+
+            renderJourneyProfiles(profile.id);
+            document.getElementById('journey-detail').setAttribute('aria-labelledby', `journey-tab-${profile.id}`);
+            document.getElementById('journey-detail').innerHTML = `
+                <aside class="journey-card">
+                    <h4>${escapeHTML(profile.name)}</h4>
+                    <p class="journey-quote">${escapeHTML(profile.quote)}</p>
+                    <div class="interest-chip-row" aria-label="Interests">
+                        ${profile.interests.map(interest => `<span class="interest-chip">${escapeHTML(interest)}</span>`).join('')}
+                    </div>
+                    <h4>Priority Points</h4>
+                    <div class="priority-list" aria-label="${escapeHTML(totalPriority)} priority points">
+                        ${renderPriorityList(profile)}
+                    </div>
+                    ${renderProfileSimilarity(profile)}
+                </aside>
+                <div class="journey-main">
+                    <div class="journey-metric-grid">
+                        <div class="journey-metric">
+                            <span>Priority Fit</span>
+                            <strong>${plan.matchedPoints}/${totalPriority}</strong>
+                        </div>
+                        <div class="journey-metric">
+                            <span>Core Coverage</span>
+                            <strong>${plan.requiredMatched.length}/${profile.requiredSubjects.length}</strong>
+                        </div>
+                        <div class="journey-metric">
+                            <span>Room Checks</span>
+                            <strong>${plan.conflicts ? `${plan.conflicts} review` : 'Clear'}</strong>
+                        </div>
+                    </div>
+                    <div class="journey-card">
+                        <h4>Recommended Schedule</h4>
+                        <div class="journey-table-wrap">
+                            <table class="journey-table">
+                                <thead>
+                                    <tr>
+                                        <th>Course</th>
+                                        <th>Match</th>
+                                        <th>Time</th>
+                                        <th>Teacher</th>
+                                        <th>Room</th>
+                                        <th>Map</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${renderJourneyScheduleRows(plan)}</tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="journey-card">
+                        <h4>Map Landings</h4>
+                        <div class="journey-room-list">${renderJourneyRooms(plan)}</div>
+                    </div>
+                    <div class="journey-card">
+                        <h4>Backups</h4>
+                        <ul class="backup-list">${renderBackupList(plan)}</ul>
+                    </div>
+                </div>
+            `;
+            status.textContent = message;
+        }
+
+        function setActiveJourneyProfile(profileId, message = '') {
+            if (!journeyProfiles.some(profile => profile.id === profileId)) return;
+            activeJourneyId = profileId;
+            renderStudentJourney(message);
+            const activeButton = document.querySelector(`[data-journey-profile="${profileId}"]`);
+            if (activeButton) activeButton.focus();
+        }
+
+        const equityGrades = ['All', 'Freshman', 'Sophomore', 'Junior', 'Senior'];
+        let activeEquityGrade = 'All';
+
+        function getStudentsForGrade(grade) {
+            return grade === 'All' ? students : students.filter(student => student.grade === grade);
+        }
+
+        function getElectiveSubjectSummaries() {
+            const subjectMap = {};
+            data.filter(course => !course.isRequired).forEach(course => {
+                if (!subjectMap[course.subject]) {
+                    subjectMap[course.subject] = {
+                        subject: course.subject,
+                        courses: [],
+                        enrolled: 0,
+                        seats: 0,
+                        popularity: 0,
+                        students: 0
+                    };
+                }
+
+                const item = subjectMap[course.subject];
+                item.courses.push(course);
+                item.enrolled += Number(course.enrolled || 0);
+                item.seats += Number(course.maxEnrolled || 0);
+                item.popularity += Number(course.coursePopularity || 0);
+                item.students += Number(course.studentCount || 0);
+            });
+
+            return Object.values(subjectMap).map(item => {
+                const openSeats = Math.max(0, item.seats - item.enrolled);
+                const fillPct = item.seats ? Math.round(item.enrolled / item.seats * 100) : 0;
+                const avgPopularity = item.courses.length ? item.popularity / item.courses.length : 0;
+                const roomFriction = item.courses.filter(course => !getRoomFloor(course.room)).length;
+                return {
+                    ...item,
+                    openSeats,
+                    fillPct,
+                    avgPopularity,
+                    roomFriction
+                };
+            }).sort((a, b) =>
+                ((b.avgPopularity * 8) + b.fillPct + (b.students * 0.08)) -
+                ((a.avgPopularity * 8) + a.fillPct + (a.students * 0.08))
+            );
+        }
+
+        function getElectiveEnrollmentCountsForGrade(grade) {
+            const counts = {};
+            getStudentsForGrade(grade).forEach(student => {
+                student.enrolledSections.forEach(sectionId => {
+                    const course = getCourseById(sectionId);
+                    if (!course || course.isRequired) return;
+                    counts[course.subject] = (counts[course.subject] || 0) + 1;
+                });
+            });
+            return counts;
+        }
+
+        function getEquityRisk(row, gradeShare, schoolShare) {
+            if (row.fillPct >= 95 || row.openSeats <= 10) return {
+                key: 'watch',
+                label: 'Seat watch',
+                nextStep: 'Add a backup section or reserve seats before publishing.'
+            };
+
+            if (activeEquityGrade !== 'All' && gradeShare + 0.04 < schoolShare) return {
+                key: 'gap',
+                label: 'Grade gap',
+                nextStep: `Check whether ${activeEquityGrade} students can reach this period.`
+            };
+
+            if (row.roomFriction > 0) return {
+                key: 'review',
+                label: 'Room review',
+                nextStep: 'Prefer an on-map room or add transportation notes.'
+            };
+
+            return {
+                key: 'healthy',
+                label: 'Healthy',
+                nextStep: 'Keep as a strong backup option for matching.'
+            };
+        }
+
+        function buildEquityLensRows() {
+            const selectedStudents = getStudentsForGrade(activeEquityGrade);
+            const selectedCounts = getElectiveEnrollmentCountsForGrade(activeEquityGrade);
+            const schoolCounts = getElectiveEnrollmentCountsForGrade('All');
+            const schoolTotal = students.length || 1;
+            const selectedTotal = selectedStudents.length || 1;
+
+            return getElectiveSubjectSummaries().slice(0, 6).map(row => {
+                const selectedCount = selectedCounts[row.subject] || 0;
+                const schoolCount = schoolCounts[row.subject] || 0;
+                const gradeShare = selectedCount / selectedTotal;
+                const schoolShare = schoolCount / schoolTotal;
+                const risk = getEquityRisk(row, gradeShare, schoolShare);
+
+                return {
+                    ...row,
+                    selectedCount,
+                    schoolCount,
+                    gradeShare,
+                    schoolShare,
+                    risk
+                };
+            });
+        }
+
+        function renderEquityTabs() {
+            document.getElementById('equity-grade-tabs').innerHTML = equityGrades.map(grade => `
+                <button
+                    class="equity-grade-tab"
+                    type="button"
+                    role="tab"
+                    aria-selected="${grade === activeEquityGrade}"
+                    tabindex="${grade === activeEquityGrade ? '0' : '-1'}"
+                    data-equity-grade="${grade}"
+                >${escapeHTML(grade)}</button>
+            `).join('');
+        }
+
+        function renderEquityLens(message = '') {
+            const rows = buildEquityLensRows();
+            const watchCount = rows.filter(row => row.risk.key === 'watch' || row.risk.key === 'gap').length;
+            const roomReviewCount = rows.reduce((sum, row) => sum + row.roomFriction, 0);
+            const strongest = rows[0];
+            const status = document.getElementById('equity-status');
+
+            renderEquityTabs();
+            document.getElementById('equity-summary').innerHTML = [
+                {
+                    label: 'Access Watch',
+                    value: watchCount,
+                    detail: 'Top electives needing attention'
+                },
+                {
+                    label: 'Grade View',
+                    value: activeEquityGrade,
+                    detail: activeEquityGrade === 'All' ? 'Schoolwide elective access' : 'Compared with school average'
+                },
+                {
+                    label: 'Room Friction',
+                    value: roomReviewCount,
+                    detail: 'Top-demand sections off the map'
+                }
+            ].map(card => `
+                <div class="equity-card">
+                    <span>${escapeHTML(card.label)}</span>
+                    <strong>${escapeHTML(card.value)}</strong>
+                    <small>${escapeHTML(card.detail)}</small>
+                </div>
+            `).join('');
+
+            document.getElementById('equity-body').innerHTML = rows.map(row => {
+                const gradeLabel = activeEquityGrade === 'All'
+                    ? `${row.schoolCount} enrollments`
+                    : `${row.selectedCount} ${activeEquityGrade} enrollments`;
+                const comparison = activeEquityGrade === 'All'
+                    ? `${Math.round(row.schoolShare * 100)}% of students`
+                    : `${Math.round(row.gradeShare * 100)}% vs ${Math.round(row.schoolShare * 100)}% school`;
+
+                return `
+                    <tr>
+                        <td><strong>${escapeHTML(row.subject)}</strong><br>${row.courses.length} sections</td>
+                        <td>${row.openSeats} open seats<br>${row.fillPct}% full - ${row.avgPopularity.toFixed(1)} pop</td>
+                        <td>${escapeHTML(gradeLabel)}<br>${escapeHTML(comparison)}</td>
+                        <td><span class="equity-risk ${row.risk.key}">${escapeHTML(row.risk.label)}</span></td>
+                        <td>${escapeHTML(row.risk.nextStep)}</td>
+                        <td><button class="equity-action" type="button" data-equity-subject="${escapeHTML(row.subject)}">View sections</button></td>
+                    </tr>
+                `;
+            }).join('');
+
+            status.textContent = message || (strongest ? `${strongest.subject} is the current top access signal.` : '');
+        }
+
+        function setActiveEquityGrade(grade, message = '') {
+            if (!equityGrades.includes(grade)) return;
+            activeEquityGrade = grade;
+            renderEquityLens(message || `${grade} access view loaded`);
+            const activeButton = document.querySelector(`[data-equity-grade="${grade}"]`);
+            if (activeButton) activeButton.focus();
+        }
+
+        function focusDirectorySubject(subject) {
+            const subjectFilter = document.getElementById('filter-subject');
+            subjectFilter.value = [...subjectFilter.options].some(option => option.value === subject) ? subject : '';
+            document.getElementById('search').value = '';
+            render();
+            document.getElementById('equity-status').textContent = subjectFilter.value
+                ? `Directory filtered to ${subject}.`
+                : `Subject ${subject} is not available in the current filters.`;
+            document.querySelector('.directory-panel').scrollIntoView({ block: 'start', behavior: 'smooth' });
+        }
 
         const columns = [
             { key: 'sectionCode', label: 'Section' },
@@ -175,6 +1822,38 @@
         ];
 
         let sortCol = 'name', sortDir = 1;
+        const COLUMN_VISIBILITY_STORE_KEY = 'classup-admin-visible-columns-v1';
+        const defaultVisibleColumnKeys = columns.map(c => c.key);
+        let visibleColumnKeys = loadVisibleColumnKeys();
+
+        function loadVisibleColumnKeys() {
+            if (typeof localStorage === 'undefined') return [...defaultVisibleColumnKeys];
+
+            try {
+                const saved = JSON.parse(localStorage.getItem(COLUMN_VISIBILITY_STORE_KEY) || 'null');
+                if (!Array.isArray(saved)) return [...defaultVisibleColumnKeys];
+                const clean = [...new Set(saved)].filter(key => defaultVisibleColumnKeys.includes(key));
+                return clean.length ? clean : [...defaultVisibleColumnKeys];
+            } catch {
+                return [...defaultVisibleColumnKeys];
+            }
+        }
+
+        function saveVisibleColumnKeys() {
+            if (typeof localStorage === 'undefined') return;
+            localStorage.setItem(COLUMN_VISIBILITY_STORE_KEY, JSON.stringify(visibleColumnKeys));
+        }
+
+        function visibleColumns() {
+            return columns.filter(column => visibleColumnKeys.includes(column.key));
+        }
+
+        function ensureSortableColumnVisible() {
+            if (!visibleColumnKeys.includes(sortCol)) {
+                sortCol = visibleColumnKeys[0] || 'name';
+                sortDir = 1;
+            }
+        }
 
         // Dashboard
         const totalSections = data.length;
@@ -219,25 +1898,745 @@
             ).join('')}</ul></div>`;
         }
         document.getElementById('demand-section').innerHTML =
-            demandHTML('🔥 High Demand (Top 5)', top5, 'high') +
-            demandHTML('📉 Low Demand (Bottom 5)', bot5, 'low');
+            demandHTML('High Demand (Top 5)', top5, 'high') +
+            demandHTML('Low Demand (Bottom 5)', bot5, 'low');
+
+        function refreshAdminSummary() {
+            const summarySections = data.length;
+            const summaryEnrolled = data.reduce((s, c) => s + c.enrolled, 0);
+            const summarySeats = data.reduce((s, c) => s + c.maxEnrolled, 0);
+            const summaryFull = data.filter(c => c.enrolled >= c.maxEnrolled).length;
+            const summaryPopularity = data.length ? (data.reduce((s, c) => s + c.coursePopularity, 0) / data.length).toFixed(1) : '0.0';
+            const summarySubjects = new Set(data.map(c => c.subject)).size;
+            const summaryOccupancy = summarySeats ? Math.round(summaryEnrolled / summarySeats * 100) + '%' : '0%';
+
+            document.getElementById('dashboard').innerHTML = [
+                { label: 'Students', value: totalStudents.toLocaleString(), detail: gradeStr },
+                { label: 'Sections', value: summarySections, detail: `${summarySubjects} subjects` },
+                { label: 'Enrolled', value: summaryEnrolled.toLocaleString(), detail: `of ${summarySeats.toLocaleString()} seats` },
+                { label: 'Occupancy', value: summaryOccupancy, detail: `${summaryFull} full` },
+                { label: 'Avg Popularity', value: summaryPopularity, detail: 'out of 10' },
+            ].map(s => `<div class="stat-card"><div class="label">${s.label}</div><div class="value">${s.value}</div><div class="detail">${s.detail}</div></div>`).join('');
+
+            const nextSubjMap = {};
+            data.forEach(c => {
+                if (!nextSubjMap[c.subject]) nextSubjMap[c.subject] = { pop: 0, n: 0, enrolled: 0, max: 0, students: 0 };
+                nextSubjMap[c.subject].pop += c.coursePopularity;
+                nextSubjMap[c.subject].n++;
+                nextSubjMap[c.subject].enrolled += c.enrolled;
+                nextSubjMap[c.subject].max += c.maxEnrolled;
+                nextSubjMap[c.subject].students += c.studentCount;
+            });
+            const nextSubjList = Object.entries(nextSubjMap).map(([s, d]) => ({
+                subject: s,
+                avgPop: d.pop / d.n,
+                fillPct: d.max ? Math.round(d.enrolled / d.max * 100) : 0,
+                students: d.students
+            })).sort((a, b) => b.avgPop - a.avgPop);
+            document.getElementById('demand-section').innerHTML =
+                demandHTML('High Demand (Top 5)', nextSubjList.slice(0, 5), 'high') +
+                demandHTML('Low Demand (Bottom 5)', [...nextSubjList].sort((a, b) => a.avgPop - b.avgPop).slice(0, 5), 'low');
+        }
+
+        function renderWhatIfImpact(message = '') {
+            const cap = getScenarioCapValue();
+            const impact = getWhatIfImpact();
+            document.getElementById('what-if-algebra-value').textContent = String(whatIfState.algebraSections);
+            document.getElementById('what-if-cap-value').textContent = cap ? String(cap) : 'None';
+
+            document.getElementById('what-if-impact').innerHTML = [
+                {
+                    label: 'Seat Change',
+                    value: `${impact.seatDelta >= 0 ? '+' : ''}${impact.seatDelta}`,
+                    detail: cap ? `Cap at ${cap}` : 'No cap active'
+                },
+                {
+                    label: 'Room Conflicts',
+                    value: `${impact.conflictDelta >= 0 ? '+' : ''}${impact.conflictDelta}`,
+                    detail: 'Compared with saved schedule'
+                },
+                {
+                    label: 'Scenario Sections',
+                    value: impact.scenarioSections,
+                    detail: 'Preview-only rows'
+                },
+                {
+                    label: 'Floor 3 Electives',
+                    value: impact.floor3Electives,
+                    detail: 'Using upper-floor rooms'
+                }
+            ].map(card => `
+                <div class="sim-impact-card">
+                    <span class="sim-impact-label">${escapeHTML(card.label)}</span>
+                    <span class="sim-impact-value">${escapeHTML(card.value)}</span>
+                    <span class="sim-impact-detail">${escapeHTML(card.detail)}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('what-if-status').textContent = message || 'Scenario ready';
+        }
+
+        function syncWhatIfControls() {
+            document.getElementById('what-if-algebra').value = String(whatIfState.algebraSections);
+            document.getElementById('what-if-cap').value = String(whatIfState.classSizeCap);
+            document.getElementById('what-if-engineering-lab').checked = whatIfState.engineeringToLab;
+            document.getElementById('what-if-floor3-electives').checked = whatIfState.floor3Electives;
+            renderWhatIfImpact();
+        }
+
+        function applyWhatIfFromControls(message = 'Scenario updated') {
+            whatIfState = {
+                algebraSections: Number(document.getElementById('what-if-algebra').value),
+                classSizeCap: Number(document.getElementById('what-if-cap').value),
+                engineeringToLab: document.getElementById('what-if-engineering-lab').checked,
+                floor3Electives: document.getElementById('what-if-floor3-electives').checked
+            };
+
+            rebuildCourseData();
+            refreshFilterOptions();
+            refreshAdminSummary();
+            renderClassroomMap(activeMapFloor);
+            render();
+            renderCourseEditor(selectedCourseId);
+            renderStudentJourney();
+            renderEquityLens();
+            renderWhatIfImpact(message);
+        }
+
+        function resetWhatIfScenario() {
+            whatIfState = { ...WHAT_IF_DEFAULTS };
+            syncWhatIfControls();
+            applyWhatIfFromControls('Scenario reset');
+        }
+
+        const periodSchedule = [
+            { period: 1, start: '08:00', end: '08:55' },
+            { period: 2, start: '09:05', end: '10:00' },
+            { period: 3, start: '10:10', end: '11:05' },
+            { period: 4, start: '11:15', end: '12:10' },
+            { period: 5, start: '12:50', end: '13:45' },
+            { period: 6, start: '13:55', end: '14:50' }
+        ];
+
+        const floorMaps = {
+            1: [
+                { code: '101', label: '101', kind: 'classroom', icon: 'C', capacity: 28, details: 'Core classroom by the front entry. Used by math and PE health blocks.' },
+                { code: '102', label: '102', kind: 'classroom', icon: 'C', capacity: 30, details: 'Flexible classroom with movable tables and shared cart storage.' },
+                { code: '103', label: '103 STEM', kind: 'lab', icon: 'LAB', capacity: 24, details: 'First-floor STEM lab with sinks, demo bench, and charging lockers.' },
+                { code: '104', label: '104', kind: 'classroom', icon: 'C', capacity: 28, details: 'Windowed classroom near the cafeteria corridor.' },
+                { code: '105', label: '105', kind: 'classroom', icon: 'C', capacity: 28, details: 'General classroom often shared by social studies and support sections.' },
+                { code: '106', label: '106', kind: 'classroom', icon: 'C', capacity: 28, details: 'Corner classroom with presentation wall and small-group table.' },
+                { type: 'feature', label: 'Front Hall', kind: 'hall', icon: 'HALL', span: 4, status: 'Main traffic spine', details: 'Connects the entry, office, commons, cafeteria, and gym wing.' },
+                { type: 'feature', label: 'West Stairs', kind: 'vertical', icon: 'STR', status: 'Vertical core', details: 'Primary stairwell for the gym and first-floor academic wing.' },
+                { type: 'feature', label: 'Entry Vestibule', kind: 'landmark', icon: 'ENT', status: 'Visitor checkpoint', details: 'Secure entry with badge station and sightline into the office.' },
+                { type: 'feature', label: '101-106 Spur', kind: 'connector', icon: 'LINK', span: 2, status: 'Back-room connector', details: 'Short side hall that ties rooms 101 through 106 back into Front Hall.' },
+                { code: '107', label: '107 Robot', kind: 'lab', icon: 'BOT', capacity: 24, details: 'Robotics and applied algebra lab with tool cages and team benches.' },
+                { code: '108', label: '108 Art', kind: 'arts', icon: 'ART', capacity: 26, details: 'Messy art studio with drying racks, sink wall, and supply closet.' },
+                { code: '109', label: '109', kind: 'classroom', icon: 'C', capacity: 30, details: 'Quiet academic classroom near main hall supervision.' },
+                { code: '110', label: '110', kind: 'classroom', icon: 'C', capacity: 30, details: 'Large English classroom with flexible reading circles.' },
+                { type: 'feature', label: 'Arts Spur', kind: 'connector', icon: 'LINK', span: 2, status: 'Studio connector', details: 'Small connector hallway between Art, Robotics, and the main classroom corridor.' },
+                { code: 'Gym', label: 'Main Gym', kind: 'gym', icon: 'GYM', capacity: 96, details: 'Full court, bleachers, and event setup zone.', issue: { title: 'PE overflow', detail: 'Two PE groups and assembly setup are competing for the same court this period.', fix: 'Split warmups into Aux Gym and reserve Main Gym for the larger PE section.' } },
+                { code: 'Aux Gym', label: 'Aux Gym', kind: 'gym', icon: 'AUX', capacity: 44, details: 'Half-court gym for fitness circuits, clubs, and overflow PE.' },
+                { type: 'feature', label: 'Gym Connector', kind: 'hall', icon: 'HALL', span: 3, status: 'PE traffic route', details: 'Keeps gym traffic and equipment carts away from the classroom corridor.' },
+                { type: 'feature', label: 'Nurse Suite', kind: 'landmark', icon: 'NRS', status: 'Student support', details: 'First aid, medication storage, and wellness check-ins near the office.' },
+                { code: 'Weight Room', label: 'Weights', kind: 'gym', icon: 'FIT', capacity: 24, details: 'Strength and conditioning room with coach sightline to the gym.' },
+                { code: 'Dance Studio', label: 'Dance', kind: 'gym', icon: 'DAN', capacity: 28, details: 'Mirrored movement studio used by PE, drama, and dance electives.' },
+                { code: 'Commons', label: 'Commons', kind: 'commons', icon: 'HUB', capacity: 120, details: 'Student hub for lunch overflow, clubs, and flexible supervision.' },
+                { code: 'Cafeteria', label: 'Cafe', kind: 'commons', icon: 'CAF', capacity: 180, details: 'Dining hall that can convert into large-group meeting space.' },
+                { type: 'feature', label: 'Service Hall', kind: 'hall', icon: 'SERV', span: 2, status: 'Back-of-house route', details: 'Cafeteria deliveries, event setup, and custodial movement.' },
+                { type: 'feature', label: 'Courtyard Door', kind: 'outdoor', icon: 'YARD', status: 'Outdoor access', details: 'Controlled access to the lunch courtyard and outdoor club tables.' },
+                { type: 'feature', label: 'Cafe Spur', kind: 'connector', icon: 'LINK', span: 2, status: 'Back-room connector', details: 'Narrow connector from the cafeteria and commons back to the service hall.' },
+                { code: 'Main Office', label: 'Office', kind: 'support', icon: 'ADM', capacity: 12, details: 'Attendance, records, and visitor intake near the main entry.' },
+                { code: 'Makerspace', label: 'Maker', kind: 'unique', icon: 'MKR', capacity: 26, details: 'Prototype room with hand tools, storage bins, and project tables.' }
+            ],
+            2: [
+                { code: '111', label: '111 Music', kind: 'arts', icon: 'MUS', capacity: 34, details: 'Music classroom with risers, keyboards, and acoustic panels.' },
+                { code: '112', label: '112', kind: 'classroom', icon: 'C', capacity: 30, details: 'Second-floor academic classroom near the east stairs.' },
+                { code: '113', label: '113 Art', kind: 'arts', icon: 'ART', capacity: 28, details: 'Digital and studio art room with shared equipment carts.' },
+                { code: '114', label: '114', kind: 'classroom', icon: 'C', capacity: 30, details: 'General classroom with strong visibility from the central hall.' },
+                { code: '115', label: '115 Bio', kind: 'lab', icon: 'BIO', capacity: 26, details: 'Biology lab with specimen storage and wet lab stations.' },
+                { code: '116', label: '116 Env', kind: 'lab', icon: 'ENV', capacity: 26, details: 'Environmental science lab with prep sink and outdoor gear closet.' },
+                { type: 'feature', label: 'Learning Hall', kind: 'hall', icon: 'HALL', span: 4, status: 'Academic corridor', details: 'Second-floor spine with locker bays and small standing collaboration spots.' },
+                { type: 'feature', label: 'Elevator Core', kind: 'vertical', icon: 'ELV', status: 'Accessible route', details: 'Elevator, stairs, and fire door connecting all three floors.' },
+                { type: 'feature', label: 'Water Nook', kind: 'landmark', icon: 'WTR', status: 'Passing-period anchor', details: 'Bottle fill station and announcement screen at the middle of the floor.' },
+                { type: 'feature', label: 'Lab Spur', kind: 'connector', icon: 'LINK', span: 2, status: 'Back-room connector', details: 'Narrow side hallway that connects labs 115 and 116 into Learning Hall.' },
+                { code: '117', label: '117', kind: 'classroom', icon: 'C', capacity: 30, details: 'Flexible classroom used by mixed grade electives.' },
+                { code: '118', label: '118', kind: 'classroom', icon: 'C', capacity: 30, details: 'Math and physics classroom with whiteboard walls.' },
+                { code: '119', label: '119', kind: 'classroom', icon: 'C', capacity: 28, details: 'Small-group friendly classroom beside the teacher workroom.' },
+                { code: '120', label: '120', kind: 'classroom', icon: 'C', capacity: 30, details: 'Humanities classroom with seminar layout.' },
+                { code: '121', label: '121 Lang', kind: 'classroom', icon: 'LNG', capacity: 28, details: 'Language classroom with recording corner and conversation tables.' },
+                { code: '122', label: '122 Clay', kind: 'arts', icon: 'CLY', capacity: 24, details: 'Ceramics studio with kiln access and drying shelves.' },
+                { type: 'feature', label: 'Media Bridge', kind: 'hall', icon: 'HALL', span: 3, status: 'Library approach', details: 'Short bridge between the academic hall and media center doors.' },
+                { type: 'feature', label: 'Reading Porch', kind: 'landmark', icon: 'READ', status: 'Quiet zone', details: 'Soft seating and display shelves outside the media center.' },
+                { type: 'feature', label: 'Media Spur', kind: 'connector', icon: 'LINK', span: 2, status: 'Back-room connector', details: 'Short connector from the back media rooms into the Media Bridge.' },
+                { code: 'Media Center', label: 'Media', kind: 'media', icon: 'LIB', capacity: 70, details: 'Library, checkout desk, quiet reading area, and research stations.', issue: { title: 'Testing block collision', detail: 'Media checkout, quiet testing, and a science support group all need supervised zones at the same time.', fix: 'Move quiet testing into Testing Center and keep Media Center open for checkout.' } },
+                { code: 'Lab 2', label: 'Lab 2', kind: 'lab', icon: 'LAB', capacity: 30, details: 'Shared math and science lab with laptops, lab tables, and charging wall.' },
+                { code: 'Counseling', label: 'Counsel', kind: 'support', icon: 'CNS', capacity: 16, details: 'Counseling suite with three offices and a small conference room.' },
+                { code: 'Testing Center', label: 'Testing', kind: 'support', icon: 'TST', capacity: 22, details: 'Quiet testing room with dividers and proctor station.' },
+                { type: 'feature', label: 'Support Hall', kind: 'hall', icon: 'HALL', span: 2, status: 'Low-noise corridor', details: 'Connects counseling, testing, and quiet study with softer traffic flow.' },
+                { type: 'feature', label: 'Restrooms', kind: 'landmark', icon: 'RR', status: 'Shared support', details: 'Restrooms and custodial closet tucked between supervision points.' },
+                { type: 'feature', label: 'Support Spur', kind: 'connector', icon: 'LINK', span: 2, status: 'Back-room connector', details: 'Small connector that joins counseling, testing, and quiet study to Support Hall.' },
+                { code: 'Teacher Collab', label: 'Collab', kind: 'support', icon: 'TCH', capacity: 18, details: 'Teacher planning room with shared printers and meeting table.' },
+                { code: 'Quiet Study', label: 'Study', kind: 'media', icon: 'Q', capacity: 24, details: 'Supervised study room connected to the media wing.' }
+            ],
+            3: [
+                { code: '123', label: '123 Chem', kind: 'lab', icon: 'CHM', capacity: 26, details: 'Chemistry lab with hood access and secured materials storage.' },
+                { code: '124', label: '124', kind: 'classroom', icon: 'C', capacity: 30, details: 'Seminar classroom used by philosophy and language electives.' },
+                { code: '125', label: 'Black Box', kind: 'unique', icon: 'STG', capacity: 44, details: 'Small theater with lights, curtains, and rehearsal seating.' },
+                { code: '126', label: 'Robotics', kind: 'lab', icon: 'BOT', capacity: 24, details: 'Upper robotics bay with field mat and tool storage.' },
+                { code: '127', label: '127', kind: 'classroom', icon: 'C', capacity: 28, details: 'Literature classroom with quiet reading wall.' },
+                { code: '128', label: '128', kind: 'classroom', icon: 'C', capacity: 30, details: 'Upper math classroom with projection and whiteboard rails.' },
+                { type: 'feature', label: 'Sky Hall', kind: 'hall', icon: 'HALL', span: 4, status: 'Upper-floor spine', details: 'Bright corridor with skylights, display rails, and senior project boards.' },
+                { type: 'feature', label: 'East Stairs', kind: 'vertical', icon: 'STR', status: 'Vertical core', details: 'Stairwell serving the science and arts end of the third floor.' },
+                { type: 'feature', label: 'Project Gallery', kind: 'landmark', icon: 'GAL', status: 'Showcase zone', details: 'Student exhibits, model displays, and rotating elective showcases.' },
+                { type: 'feature', label: 'Theater Spur', kind: 'connector', icon: 'LINK', span: 2, status: 'Back-room connector', details: 'Short connector from Black Box, Robotics, and upper classrooms to Sky Hall.' },
+                { code: '129', label: '129 Flex', kind: 'flex', icon: 'FLX', capacity: 26, details: 'Breakout classroom for tutorials, push-in support, and clubs.' },
+                { code: '130', label: '130 Bio', kind: 'lab', icon: 'BIO', capacity: 26, details: 'Life science lab with prep island and microscope cabinets.' },
+                { code: '131', label: '131', kind: 'classroom', icon: 'C', capacity: 30, details: 'Civics and economics classroom with debate seating.' },
+                { code: '132', label: '132', kind: 'classroom', icon: 'C', capacity: 28, details: 'Writing classroom with conference table and peer review board.' },
+                { code: '133', label: '133 Choir', kind: 'arts', icon: 'MUS', capacity: 36, details: 'Choir and music theory room with risers and piano.' },
+                { code: '134', label: 'Observatory', kind: 'unique', icon: 'AST', capacity: 22, details: 'Astronomy classroom connected to the roof observation deck.' },
+                { type: 'feature', label: 'Roof Access', kind: 'outdoor', icon: 'ROOF', status: 'Supervised access', details: 'Locked access point for astronomy, environmental science, and maintenance.' },
+                { type: 'feature', label: 'Science Prep Hall', kind: 'hall', icon: 'PREP', span: 3, status: 'Lab support route', details: 'Shared prep corridor with carts, chemical storage, and reset stations.' },
+                { type: 'feature', label: 'Lab Spur', kind: 'connector', icon: 'LINK', span: 2, status: 'Back-room connector', details: 'Small side hallway tying the science prep corridor to labs 135 through 138.' },
+                { code: '135', label: '135 Photo', kind: 'arts', icon: 'PHO', capacity: 24, details: 'Photography room with edit stations and light table.' },
+                { code: '136', label: '136 Eng', kind: 'lab', icon: 'ENG', capacity: 28, details: 'Engineering classroom with CAD stations and storage carts.' },
+                { code: '137', label: '137 CS', kind: 'lab', icon: 'CS', capacity: 28, details: 'Computer science lab with desktop rows and demo display.' },
+                { code: '138', label: '138 Phys', kind: 'lab', icon: 'PHY', capacity: 26, details: 'Physics lab with carts, sensor kits, and shared prep space.', issue: { title: 'Lab reset gap', detail: 'Science sections are stacked with no cleanup buffer for shared equipment.', fix: 'Move the smaller support block to Room 136 and hold 138 for labs only.' } },
+                { type: 'feature', label: 'Senior Lounge', kind: 'landmark', icon: 'LOUN', status: 'Student anchor', details: 'Small supervised study lounge at the quieter end of the third floor.' },
+                { type: 'feature', label: 'Mech Chase', kind: 'vertical', icon: 'MECH', status: 'Building systems', details: 'Mechanical riser and secure service access between labs.' },
+                { type: 'feature', label: 'Lounge Spur', kind: 'connector', icon: 'LINK', span: 2, status: 'Back-room connector', details: 'Connector from the senior lounge and back classrooms into the science prep hall.' },
+                { code: '139', label: '139', kind: 'classroom', icon: 'C', capacity: 30, details: 'Social studies classroom with project display rail.' },
+                { code: '140', label: 'Studio A', kind: 'arts', icon: 'ART', capacity: 28, details: 'Large studio for drama, art critique, and flexible performances.' }
+            ]
+        };
+
+        let activeMapFloor = '1';
+        let activePeriodIndex = 2;
+        let currentRoomDetails = {};
+        const appliedMapFixes = new Set();
+
+        function getRoomLabel(room) {
+            return room.label || room.code;
+        }
+
+        function getRoomIssueState(room, floor) {
+            const hasIssue = Boolean(room.issue);
+            const resolved = hasIssue && appliedMapFixes.has(String(floor));
+            return { hasIssue, resolved, active: hasIssue && !resolved };
+        }
+
+        function isMapFeature(item) {
+            return item.type === 'feature';
+        }
+
+        function featureHTML(feature, index, floor) {
+            const key = `f${floor}-feature${index}`;
+            const issueState = { hasIssue: false, resolved: false, active: false };
+            const occupancy = {
+                state: 'feature',
+                primary: feature.status || 'Map feature',
+                secondary: feature.details || 'Floor circulation',
+                title: `${feature.label}: ${feature.details || feature.status || 'Map feature'}`,
+                matches: []
+            };
+            currentRoomDetails[key] = { room: feature, occupancy, issueState, floor: String(floor), feature: true };
+            const classes = [
+                'map-feature',
+                'map-node',
+                feature.kind || 'landmark',
+                feature.span ? `span-${feature.span}` : ''
+            ].filter(Boolean).join(' ');
+
+            return `
+                <div class="${classes}" title="${escapeHTML(occupancy.title)}" tabindex="0" data-room-key="${key}">
+                    <div class="room-top">
+                        <span class="room-code">${escapeHTML(feature.label)}</span>
+                        <span class="room-icon" aria-hidden="true">${escapeHTML(feature.icon || 'MAP')}</span>
+                    </div>
+                    <span class="room-use">${escapeHTML(occupancy.primary)}</span>
+                    <span class="room-teacher">${escapeHTML(feature.details || '')}</span>
+                </div>
+            `;
+        }
+
+        function roomHTML(room, index, context, floor) {
+            if (isMapFeature(room)) return featureHTML(room, index, floor);
+
+            const occupancy = getRoomOccupancy(room, context);
+            const issueState = getRoomIssueState(room, floor);
+            const key = `f${floor}-r${index}`;
+            currentRoomDetails[key] = { room, occupancy, issueState, floor: String(floor) };
+            const classes = [
+                'room-tile',
+                room.kind || 'classroom',
+                occupancy.state,
+                issueState.active ? 'issue' : '',
+                issueState.resolved ? 'resolved' : ''
+            ].filter(Boolean).join(' ');
+            const issueBadge = issueState.active
+                ? '<span class="issue-badge">Issue</span>'
+                : issueState.resolved
+                    ? '<span class="issue-badge">Fixed</span>'
+                    : '';
+            const fixButton = issueState.active
+                ? `<button class="ai-fix-btn" type="button" data-fix-floor="${floor}" data-room-key="${key}" aria-label="Apply AI fix for ${escapeHTML(getRoomLabel(room))}">AI fix</button>`
+                : '';
+            const roomTile = `
+                <div class="${classes} map-node" title="${escapeHTML(occupancy.title)}" tabindex="0" data-room-key="${key}">
+                    <div class="room-top">
+                        <span class="room-code">${escapeHTML(getRoomLabel(room))}</span>
+                        <span class="room-icon" aria-hidden="true">${escapeHTML(room.icon || 'C')}</span>
+                    </div>
+                    <span class="room-use">${escapeHTML(occupancy.primary)}</span>
+                    <span class="room-teacher">${escapeHTML(occupancy.secondary)}</span>
+                    ${issueBadge}
+                    ${fixButton}
+                </div>
+            `;
+
+            return roomTile;
+        }
+
+        function escapeHTML(value) {
+            return String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function getCurrentPeriod() {
+            return periodSchedule[activePeriodIndex];
+        }
+
+        function isWeekday(date) {
+            const day = date.getDay();
+            return day !== 0 && day !== 6;
+        }
+
+        function getSchoolDayPattern(dateValue) {
+            const selected = new Date(`${dateValue}T00:00:00`);
+            if (!isWeekday(selected)) return null;
+
+            const base = new Date('2026-01-05T00:00:00');
+            const step = selected >= base ? 1 : -1;
+            let cursor = new Date(base);
+            let schoolDays = 0;
+
+            while (cursor.toDateString() !== selected.toDateString()) {
+                cursor.setDate(cursor.getDate() + step);
+                if (isWeekday(cursor)) schoolDays += step;
+            }
+
+            return Math.abs(schoolDays) % 2 === 0 ? 'A' : 'B';
+        }
+
+        function getMapContext() {
+            const dateValue = document.getElementById('map-date').value;
+            const dayPattern = getSchoolDayPattern(dateValue);
+            const period = getCurrentPeriod();
+
+            return { dateValue, dayPattern, period };
+        }
+
+        function getScheduleRoom(room) {
+            return room.scheduleRoom || room.code;
+        }
+
+        function getSharedTeacherCount(room) {
+            const roomCode = getScheduleRoom(room);
+            return new Set(data.filter(c => c.room === roomCode).map(c => c.instructor)).size;
+        }
+
+        function getSharedTeacherLabel(room) {
+            const sharedTeachers = getSharedTeacherCount(room);
+            const capacityLabel = room.capacity ? `${room.capacity} capacity` : 'Flexible capacity';
+            if (sharedTeachers === 0) return capacityLabel;
+            return `${sharedTeachers} shared teacher${sharedTeachers === 1 ? '' : 's'} - ${capacityLabel}`;
+        }
+
+        function getRoomOccupancy(room, context) {
+            const roomCode = getScheduleRoom(room);
+            const roomLabel = getRoomLabel(room);
+            const sharedLabel = getSharedTeacherLabel(room);
+
+            if (!context.dayPattern) {
+                return {
+                    state: 'free',
+                    primary: 'No classes today',
+                    secondary: sharedLabel,
+                    title: `${roomLabel}: no classes today`,
+                    matches: []
+                };
+            }
+
+            if (!context.period) {
+                return {
+                    state: 'free',
+                    primary: 'Between periods',
+                    secondary: sharedLabel,
+                    title: `${roomLabel}: no active period`,
+                    matches: []
+                };
+            }
+
+            const matches = data.filter(c =>
+                c.room === roomCode &&
+                c.meetingPattern === context.dayPattern &&
+                c.period === context.period.period
+            );
+
+            if (matches.length === 0) {
+                return {
+                    state: 'free',
+                    primary: 'Open this period',
+                    secondary: sharedLabel,
+                    title: `${roomLabel}: open during period ${context.period.period}`,
+                    matches
+                };
+            }
+
+            if (matches.length > 1) {
+                return {
+                    state: 'conflict',
+                    primary: `${matches.length} sections`,
+                    secondary: 'Room conflict',
+                    title: matches.map(c => `${c.name} - ${c.instructor}`).join(' | '),
+                    matches
+                };
+            }
+
+            const scheduled = matches[0];
+            return {
+                state: 'occupied',
+                primary: scheduled.name,
+                secondary: `${scheduled.instructor} - ${scheduled.enrolled}/${scheduled.maxEnrolled}`,
+                title: `${scheduled.name} with ${scheduled.instructor}, ${scheduled.enrolled}/${scheduled.maxEnrolled} seats`,
+                matches
+            };
+        }
+
+        function updateMapStatus(context) {
+            const statusEl = document.getElementById('map-status');
+
+            if (!context.dayPattern) {
+                statusEl.textContent = 'Weekend - no class schedule';
+                return;
+            }
+
+            if (!context.period) {
+                statusEl.textContent = `${context.dayPattern} Day - between class periods`;
+                return;
+            }
+
+            statusEl.textContent = `${context.dayPattern} Day - Period ${context.period.period} (${context.period.start}-${context.period.end})`;
+        }
+
+        function updatePeriodPicker() {
+            const current = getCurrentPeriod();
+            const picker = document.getElementById('period-picker');
+            document.getElementById('period-label').textContent = `Period ${current.period}`;
+            document.getElementById('period-time').textContent = `${current.start}-${current.end}`;
+            picker.setAttribute('aria-valuenow', String(current.period));
+            picker.setAttribute('aria-valuetext', `Period ${current.period}, ${current.start} to ${current.end}`);
+        }
+
+        function adjustPeriod(delta) {
+            const nextIndex = Math.max(0, Math.min(periodSchedule.length - 1, activePeriodIndex + delta));
+            if (nextIndex === activePeriodIndex) return;
+            activePeriodIndex = nextIndex;
+            renderClassroomMap(activeMapFloor);
+        }
+
+        function renderClassroomMap(floor) {
+            const activeFloor = String(floor);
+            const context = getMapContext();
+            activeMapFloor = activeFloor;
+            currentRoomDetails = {};
+            document.getElementById('map-title').textContent = `Classroom Map - Floor ${activeFloor}`;
+            updatePeriodPicker();
+            updateMapStatus(context);
+            document.getElementById('floor-plan').innerHTML = floorMaps[activeFloor].map((room, index) => roomHTML(room, index, context, activeFloor)).join('');
+            document.getElementById('school-stack').innerHTML = [3, 2, 1].map(level =>
+                `<button class="stack-floor${String(level) === activeFloor ? ' active' : ''}" type="button" data-floor="${level}" aria-pressed="${String(level) === activeFloor}">Floor ${level}</button>`
+            ).join('');
+            hideRoomTooltip(true);
+        }
+
+        let roomTooltipPinned = false;
+
+        function buildRoomTooltip(detail) {
+            const { room, occupancy, issueState, floor } = detail;
+            const scheduled = detail.feature
+                ? escapeHTML(occupancy.primary)
+                : occupancy.matches.length
+                ? occupancy.matches.slice(0, 3).map(c => `${escapeHTML(c.name)} - ${escapeHTML(c.instructor)} (${c.enrolled}/${c.maxEnrolled})`).join('<br>')
+                : escapeHTML(occupancy.primary);
+            const overflow = occupancy.matches.length > 3 ? `<br>${occupancy.matches.length - 3} more scheduled sections` : '';
+            const typeLabel = detail.feature ? 'map feature' : room.kind || 'classroom';
+            const sharingHTML = detail.feature
+                ? `<div class="tooltip-row"><span class="tooltip-label">Purpose:</span> ${escapeHTML(room.details || occupancy.secondary)}</div>`
+                : `<div class="tooltip-row"><span class="tooltip-label">Sharing:</span> ${escapeHTML(getSharedTeacherLabel(room))}</div>
+                <div class="tooltip-row"><span class="tooltip-label">Room:</span> ${escapeHTML(room.details || 'Flexible teaching space.')}</div>`;
+            const issueHTML = issueState.hasIssue
+                ? issueState.active
+                    ? `<div class="tooltip-issue">
+                        <div class="tooltip-row"><span class="tooltip-label">Issue:</span> ${escapeHTML(room.issue.title)}</div>
+                        <div class="tooltip-row">${escapeHTML(room.issue.detail)}</div>
+                        <div class="tooltip-row"><span class="tooltip-label">Suggested fix:</span> ${escapeHTML(room.issue.fix)}</div>
+                        <button class="ai-fix-btn" type="button" data-fix-floor="${floor}">Apply AI fix</button>
+                    </div>`
+                    : `<div class="tooltip-issue"><span class="tooltip-applied">AI fix applied.</span> ${escapeHTML(room.issue.fix)}</div>`
+                : '';
+
+            return `
+                <div class="tooltip-title">
+                    <span>${escapeHTML(getRoomLabel(room))}</span>
+                    <span class="tooltip-pill">${escapeHTML(room.icon || 'C')}</span>
+                </div>
+                <div class="tooltip-row"><span class="tooltip-label">Type:</span> ${escapeHTML(typeLabel)}</div>
+                <div class="tooltip-row"><span class="tooltip-label">Now:</span> ${scheduled}${overflow}</div>
+                ${sharingHTML}
+                ${issueHTML}
+            `;
+        }
+
+        function positionRoomTooltip(source) {
+            const tooltip = document.getElementById('map-tooltip');
+            let x = 0;
+            let y = 0;
+
+            if (source && typeof source.clientX === 'number') {
+                x = source.clientX;
+                y = source.clientY;
+            } else if (source && source.getBoundingClientRect) {
+                const rect = source.getBoundingClientRect();
+                x = rect.left + rect.width / 2;
+                y = rect.top + rect.height / 2;
+            }
+
+            const margin = 14;
+            const rect = tooltip.getBoundingClientRect();
+            const left = Math.max(margin, Math.min(window.innerWidth - rect.width - margin, x + 14));
+            const top = Math.max(margin, Math.min(window.innerHeight - rect.height - margin, y + 14));
+            tooltip.style.left = `${left}px`;
+            tooltip.style.top = `${top}px`;
+        }
+
+        function showRoomTooltip(tile, source, pin = false) {
+            const detail = currentRoomDetails[tile.dataset.roomKey];
+            if (!detail) return;
+
+            const tooltip = document.getElementById('map-tooltip');
+            tooltip.innerHTML = buildRoomTooltip(detail);
+            tooltip.hidden = false;
+            roomTooltipPinned = pin;
+            positionRoomTooltip(source || tile);
+        }
+
+        function hideRoomTooltip(force = false) {
+            if (roomTooltipPinned && !force) return;
+            const tooltip = document.getElementById('map-tooltip');
+            if (tooltip) tooltip.hidden = true;
+            roomTooltipPinned = false;
+        }
+
+        function applyMapFix(floor) {
+            appliedMapFixes.add(String(floor));
+            renderClassroomMap(floor);
+            const statusEl = document.getElementById('map-status');
+            if (statusEl.textContent && !statusEl.textContent.includes('AI fix applied')) {
+                statusEl.textContent = `${statusEl.textContent} - AI fix applied`;
+            }
+        }
+
+        document.getElementById('school-stack').addEventListener('click', event => {
+            const button = event.target.closest('.stack-floor');
+            if (button) renderClassroomMap(button.dataset.floor);
+        });
+
+        const floorPlanEl = document.getElementById('floor-plan');
+        const mapTooltipEl = document.getElementById('map-tooltip');
+
+        floorPlanEl.addEventListener('pointerover', event => {
+            const tile = event.target.closest('.map-node');
+            if (tile && floorPlanEl.contains(tile) && !roomTooltipPinned) {
+                showRoomTooltip(tile, event);
+            }
+        });
+        floorPlanEl.addEventListener('pointermove', event => {
+            if (!mapTooltipEl.hidden && !roomTooltipPinned) positionRoomTooltip(event);
+        });
+        floorPlanEl.addEventListener('pointerleave', () => hideRoomTooltip());
+        floorPlanEl.addEventListener('focusin', event => {
+            const tile = event.target.closest('.map-node');
+            if (tile) showRoomTooltip(tile, tile, true);
+        });
+        floorPlanEl.addEventListener('focusout', event => {
+            if (!floorPlanEl.contains(event.relatedTarget)) hideRoomTooltip(true);
+        });
+        floorPlanEl.addEventListener('click', event => {
+            const fixButton = event.target.closest('.ai-fix-btn');
+            if (fixButton) {
+                event.stopPropagation();
+                applyMapFix(fixButton.dataset.fixFloor);
+                return;
+            }
+
+            const tile = event.target.closest('.map-node');
+            if (tile) {
+                event.stopPropagation();
+                showRoomTooltip(tile, event, true);
+            }
+        });
+        mapTooltipEl.addEventListener('click', event => {
+            const fixButton = event.target.closest('.ai-fix-btn');
+            if (fixButton) {
+                event.stopPropagation();
+                applyMapFix(fixButton.dataset.fixFloor);
+            }
+        });
+        document.addEventListener('click', event => {
+            if (!event.target.closest('.school-map')) hideRoomTooltip(true);
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') hideRoomTooltip(true);
+        });
+        window.addEventListener('resize', () => hideRoomTooltip(true));
+
+        function todayString() {
+            const now = new Date();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            return `${now.getFullYear()}-${month}-${day}`;
+        }
+
+        document.getElementById('map-date').value = todayString();
+        document.getElementById('map-date').addEventListener('change', () => renderClassroomMap(activeMapFloor));
+        document.getElementById('period-picker').addEventListener('wheel', event => {
+            event.preventDefault();
+            adjustPeriod(event.deltaY > 0 ? 1 : -1);
+        });
+        document.getElementById('period-picker').addEventListener('click', () => {
+            document.getElementById('period-picker').focus();
+        });
+        document.getElementById('period-picker').addEventListener('keydown', event => {
+            if (event.key === 'ArrowUp' || event.key === 'PageUp') {
+                event.preventDefault();
+                adjustPeriod(-1);
+            }
+            if (event.key === 'ArrowDown' || event.key === 'PageDown') {
+                event.preventDefault();
+                adjustPeriod(1);
+            }
+            if (event.key === 'Home') {
+                event.preventDefault();
+                activePeriodIndex = 0;
+                renderClassroomMap(activeMapFloor);
+            }
+            if (event.key === 'End') {
+                event.preventDefault();
+                activePeriodIndex = periodSchedule.length - 1;
+                renderClassroomMap(activeMapFloor);
+            }
+        });
+        document.querySelectorAll('.period-btn').forEach(button => {
+            button.addEventListener('click', event => {
+                event.stopPropagation();
+                document.getElementById('period-picker').focus();
+                adjustPeriod(Number(button.dataset.periodDelta));
+            });
+        });
+
+        renderClassroomMap(activeMapFloor);
 
         // Filters
-        function populateSelect(id, values) {
+        const filterLabels = {
+            'filter-subject': 'All Subjects',
+            'filter-type': 'All Types',
+            'filter-level': 'All Levels',
+            'filter-pattern': 'All Days'
+        };
+
+        function setFilterOptions(id, values) {
             const sel = document.getElementById(id);
-            [...new Set(values)].sort().forEach(v => {
-                sel.innerHTML += `<option value="${v}">${v}</option>`;
-            });
+            const current = sel.value;
+            const options = [...new Set(values)].filter(Boolean).sort();
+            sel.innerHTML = `<option value="">${filterLabels[id]}</option>` + options.map(v => `<option value="${escapeHTML(v)}">${escapeHTML(v)}</option>`).join('');
+            sel.value = options.includes(current) ? current : '';
         }
-        populateSelect('filter-subject', data.map(c => c.subject));
-        populateSelect('filter-type', data.map(c => c.type));
-        populateSelect('filter-level', data.map(c => c.level));
-        populateSelect('filter-pattern', data.map(c => c.meetingPattern));
+
+        function refreshFilterOptions() {
+            setFilterOptions('filter-subject', data.map(c => c.subject));
+            setFilterOptions('filter-type', data.map(c => c.type));
+            setFilterOptions('filter-level', data.map(c => c.level));
+            setFilterOptions('filter-pattern', data.map(c => c.meetingPattern));
+        }
+
+        refreshFilterOptions();
 
         // Header
         document.getElementById('thead').innerHTML = '<tr>' + columns.map(c =>
             `<th data-key="${c.key}">${c.label}<span class="sort-arrow">▲</span></th>`
-        ).join('') + '</tr>';
+        ).join('') + '<th class="action-col">Edit</th></tr>';
+
+        function renderHeader() {
+            ensureSortableColumnVisible();
+            document.getElementById('thead').innerHTML = '<tr>' + visibleColumns().map(c =>
+                `<th data-key="${c.key}">${c.label}<span class="sort-arrow">▲</span></th>`
+            ).join('') + '<th class="action-col">Edit</th></tr>';
+        }
+
+        function renderFieldMenu() {
+            const onlyOneVisible = visibleColumnKeys.length === 1;
+            document.getElementById('field-menu').innerHTML = columns.map(column => `
+                <label class="field-option">
+                    <input
+                        type="checkbox"
+                        data-column-toggle="${column.key}"
+                        ${visibleColumnKeys.includes(column.key) ? 'checked' : ''}
+                        ${onlyOneVisible && visibleColumnKeys.includes(column.key) ? 'disabled' : ''}
+                    >
+                    ${escapeHTML(column.label)}
+                </label>
+            `).join('') + `
+                <div class="field-menu-actions">
+                    <button class="field-menu-reset" type="button" data-reset-fields>Show all</button>
+                </div>
+            `;
+            positionFieldMenu();
+        }
+
+        function positionFieldMenu() {
+            const menu = document.getElementById('field-menu');
+            const picker = document.getElementById('field-picker');
+            if (!menu || !picker || menu.hidden) return;
+
+            menu.style.left = '0px';
+            menu.style.right = 'auto';
+
+            const margin = 14;
+            const menuRect = menu.getBoundingClientRect();
+            const pickerRect = picker.getBoundingClientRect();
+            const maxLeft = Math.max(margin, window.innerWidth - margin - menuRect.width);
+            const desiredLeft = Math.min(Math.max(pickerRect.left, margin), maxLeft);
+            menu.style.left = `${desiredLeft - pickerRect.left}px`;
+        }
+
+        function setColumnVisibility(key, visible) {
+            if (!defaultVisibleColumnKeys.includes(key)) return;
+
+            if (visible) {
+                visibleColumnKeys = [...new Set([...visibleColumnKeys, key])];
+            } else if (visibleColumnKeys.length > 1) {
+                visibleColumnKeys = visibleColumnKeys.filter(columnKey => columnKey !== key);
+            }
+
+            saveVisibleColumnKeys();
+            renderFieldMenu();
+            render();
+        }
 
         function getFiltered() {
             const q = document.getElementById('search').value.toLowerCase();
@@ -274,40 +2673,323 @@
             return '#22c55e';
         }
 
+        function courseCellHTML(course, key) {
+            const pct = Math.round(course.enrolled / course.maxEnrolled * 100);
+            const cellMap = {
+                sectionCode: () => escapeHTML(course.sectionCode),
+                name: () => escapeHTML(course.name),
+                subject: () => escapeHTML(course.subject),
+                level: () => escapeHTML(course.level),
+                type: () => escapeHTML(course.type),
+                isRequired: () => course.isRequired ? '<span class="tag tag-required">Required</span>' : '<span class="tag tag-elective">Elective</span>',
+                instructor: () => escapeHTML(course.instructor),
+                meetingPattern: () => escapeHTML(course.meetingPattern),
+                period: () => course.period,
+                room: () => escapeHTML(course.room),
+                enrollment: () => `<span class="fill-bar"><span class="fill-bar-inner" style="width:${pct}%;background:${fillColor(pct)}"></span></span>${course.enrolled}/${course.maxEnrolled}${pct >= 100 ? ' <span class="tag tag-full">FULL</span>' : ''}`,
+                studentCount: () => course.studentCount,
+                coursePopularity: () => course.coursePopularity
+            };
+
+            return cellMap[key] ? cellMap[key]() : escapeHTML(course[key] ?? '');
+        }
+
+        let selectedCourseId = null;
+
+        function getCourseById(id) {
+            return data.find(c => String(c.id) === String(id));
+        }
+
+        function numberValue(value, fallback, min = -Infinity, max = Infinity) {
+            const parsed = Number(value);
+            if (!Number.isFinite(parsed)) return fallback;
+            return Math.max(min, Math.min(max, parsed));
+        }
+
+        function renderCourseEditor(courseId = selectedCourseId, message = '') {
+            const editor = document.getElementById('course-editor');
+            const course = courseId ? getCourseById(courseId) : null;
+
+            if (!course) {
+                selectedCourseId = null;
+                editor.innerHTML = `<div class="editor-empty">${message ? escapeHTML(message) : 'No course selected'}</div>`;
+                return;
+            }
+
+            selectedCourseId = course.id;
+            if (course.isScenario) {
+                editor.innerHTML = `
+                    <div class="editor-head">
+                        <div>
+                            <h3 class="editor-title">${escapeHTML(course.name)}</h3>
+                            <p class="editor-subtitle">${escapeHTML(course.sectionCode)} - What-if preview</p>
+                        </div>
+                        <button class="editor-close" type="button" data-editor-close aria-label="Close editor">x</button>
+                    </div>
+                    <div class="editor-empty">
+                        Preview-only section<br>
+                        ${escapeHTML(course.meetingPattern)} Day Period ${course.period} - Room ${escapeHTML(course.room)} - ${course.maxEnrolled} seats
+                    </div>
+                    <div class="editor-actions">
+                        <button class="editor-btn secondary" type="button" data-editor-close>Close</button>
+                    </div>
+                `;
+                return;
+            }
+
+            editor.innerHTML = `
+                <form id="course-edit-form" data-course-id="${course.id}">
+                    <div class="editor-head">
+                        <div>
+                            <h3 class="editor-title">${escapeHTML(course.name)}</h3>
+                            <p class="editor-subtitle">${escapeHTML(course.sectionCode)} - ${escapeHTML(course.subject)}</p>
+                        </div>
+                        <button class="editor-close" type="button" data-editor-close aria-label="Close editor">x</button>
+                    </div>
+                    <div class="editor-grid">
+                        <label class="editor-field">
+                            Section
+                            <input name="sectionCode" value="${escapeHTML(course.sectionCode)}" required>
+                        </label>
+                        <label class="editor-field">
+                            Course
+                            <input name="name" value="${escapeHTML(course.name)}" required>
+                        </label>
+                        <label class="editor-field">
+                            Subject
+                            <input name="subject" value="${escapeHTML(course.subject)}" required>
+                        </label>
+                        <label class="editor-field">
+                            Level
+                            <input name="level" value="${escapeHTML(course.level)}" required>
+                        </label>
+                        <label class="editor-field">
+                            Type
+                            <select name="type">
+                                ${['regular','honors','AP','concurrent','off-site'].map(type => `<option value="${type}"${course.type === type ? ' selected' : ''}>${type}</option>`).join('')}
+                            </select>
+                        </label>
+                        <label class="editor-field">
+                            Instructor
+                            <input name="instructor" value="${escapeHTML(course.instructor)}" required>
+                        </label>
+                        <label class="editor-field">
+                            Day
+                            <select name="meetingPattern">
+                                ${['A','B'].map(day => `<option value="${day}"${course.meetingPattern === day ? ' selected' : ''}>${day}</option>`).join('')}
+                            </select>
+                        </label>
+                        <label class="editor-field">
+                            Period
+                            <select name="period">
+                                ${periodSchedule.map(p => `<option value="${p.period}"${course.period === p.period ? ' selected' : ''}>${p.period}</option>`).join('')}
+                            </select>
+                        </label>
+                        <label class="editor-field">
+                            Room
+                            <input name="room" value="${escapeHTML(course.room)}" required>
+                        </label>
+                        <label class="editor-field">
+                            Location
+                            <input name="location" value="${escapeHTML(course.location || 'Main Campus')}">
+                        </label>
+                        <label class="editor-field">
+                            Enrolled
+                            <input name="enrolled" type="number" min="0" value="${course.enrolled}" required>
+                        </label>
+                        <label class="editor-field">
+                            Capacity
+                            <input name="maxEnrolled" type="number" min="1" value="${course.maxEnrolled}" required>
+                        </label>
+                        <label class="editor-field">
+                            Course Pop.
+                            <input name="coursePopularity" type="number" min="0" max="10" step="0.1" value="${course.coursePopularity}" required>
+                        </label>
+                        <label class="editor-field">
+                            Teacher Pop.
+                            <input name="teacherPopularity" type="number" min="0" max="10" step="0.1" value="${course.teacherPopularity || 0}" required>
+                        </label>
+                        <label class="editor-toggle">
+                            <input name="isRequired" type="checkbox"${course.isRequired ? ' checked' : ''}>
+                            Required course
+                        </label>
+                        <label class="editor-field full">
+                            Description
+                            <textarea name="description">${escapeHTML(course.description || '')}</textarea>
+                        </label>
+                    </div>
+                    <div class="editor-actions">
+                        <button class="editor-btn" type="submit">Save</button>
+                        <button class="editor-btn secondary" type="button" data-editor-close>Close</button>
+                        <button class="editor-btn danger" type="button" data-delete-course="${course.id}">Delete</button>
+                        <p class="editor-status">${escapeHTML(message)}</p>
+                    </div>
+                </form>
+            `;
+        }
+
+        function getCourseUpdateFromForm(form, existing) {
+            const formData = new FormData(form);
+            const maxEnrolled = Math.round(numberValue(formData.get('maxEnrolled'), existing.maxEnrolled, 1));
+            const enrolled = Math.round(numberValue(formData.get('enrolled'), existing.enrolled, 0, maxEnrolled));
+
+            return {
+                sectionCode: String(formData.get('sectionCode') || '').trim(),
+                name: String(formData.get('name') || '').trim(),
+                subject: String(formData.get('subject') || '').trim(),
+                level: String(formData.get('level') || '').trim(),
+                type: String(formData.get('type') || existing.type).trim(),
+                isRequired: formData.has('isRequired'),
+                instructor: String(formData.get('instructor') || '').trim(),
+                meetingPattern: String(formData.get('meetingPattern') || existing.meetingPattern).trim(),
+                period: Math.round(numberValue(formData.get('period'), existing.period, 1, 6)),
+                room: String(formData.get('room') || '').trim(),
+                location: String(formData.get('location') || 'Main Campus').trim(),
+                enrolled,
+                maxEnrolled,
+                coursePopularity: numberValue(formData.get('coursePopularity'), existing.coursePopularity, 0, 10),
+                teacherPopularity: numberValue(formData.get('teacherPopularity'), existing.teacherPopularity || 0, 0, 10),
+                description: String(formData.get('description') || '').trim()
+            };
+        }
+
+        function afterCourseMutation(courseId, message) {
+            rebuildCourseData();
+            refreshFilterOptions();
+            refreshAdminSummary();
+            renderClassroomMap(activeMapFloor);
+            render();
+            renderCourseEditor(courseId, message);
+            renderStudentJourney();
+            renderEquityLens();
+            renderWhatIfImpact(message);
+        }
+
+        function saveCourseEdits(form) {
+            const courseId = Number(form.dataset.courseId);
+            const existing = getCourseById(courseId);
+            if (!existing) return;
+            const update = getCourseUpdateFromForm(form, existing);
+
+            if (!update.sectionCode || !update.name || !update.subject || !update.instructor || !update.room) {
+                renderCourseEditor(courseId, 'Section, course, subject, instructor, and room are required.');
+                return;
+            }
+
+            courseStore.updates[courseId] = update;
+            courseStore.deletedIds = courseStore.deletedIds.filter(id => String(id) !== String(courseId));
+            saveCourseStore();
+            afterCourseMutation(courseId, 'Saved');
+        }
+
+        function deleteCourse(courseId) {
+            const course = getCourseById(courseId);
+            if (!course) return;
+            const confirmed = typeof confirm === 'function'
+                ? confirm(`Delete ${course.sectionCode} - ${course.name}?`)
+                : true;
+            if (!confirmed) return;
+
+            courseStore.deletedIds = [...new Set([...courseStore.deletedIds, courseId])];
+            delete courseStore.updates[courseId];
+            saveCourseStore();
+            selectedCourseId = null;
+            rebuildCourseData();
+            refreshFilterOptions();
+            refreshAdminSummary();
+            renderClassroomMap(activeMapFloor);
+            render();
+            renderCourseEditor(null, 'Course deleted');
+            renderStudentJourney();
+            renderEquityLens();
+            renderWhatIfImpact('Course deleted');
+        }
+
         function render() {
+            renderHeader();
             const filtered = sortData(getFiltered());
             document.getElementById('result-count').textContent = `${filtered.length} of ${data.length} sections`;
             document.querySelectorAll('th').forEach(th => {
+                if (!th.dataset.key) return;
                 th.classList.toggle('sorted', th.dataset.key === sortCol);
                 th.querySelector('.sort-arrow').textContent = th.dataset.key === sortCol ? (sortDir === 1 ? '▲' : '▼') : '▲';
             });
             document.getElementById('tbody').innerHTML = filtered.map(c => {
-                const pct = Math.round(c.enrolled / c.maxEnrolled * 100);
-                return `<tr>
-                    <td>${c.sectionCode}</td>
-                    <td>${c.name}</td>
-                    <td>${c.subject}</td>
-                    <td>${c.level}</td>
-                    <td>${c.type}</td>
-                    <td>${c.isRequired ? '<span class="tag tag-required">Required</span>' : '<span class="tag tag-elective">Elective</span>'}</td>
-                    <td>${c.instructor}</td>
-                    <td>${c.meetingPattern}</td>
-                    <td>${c.period}</td>
-                    <td>${c.room}</td>
-                    <td><span class="fill-bar"><span class="fill-bar-inner" style="width:${pct}%;background:${fillColor(pct)}"></span></span>${c.enrolled}/${c.maxEnrolled}${pct >= 100 ? ' <span class="tag tag-full">FULL</span>' : ''}</td>
-                    <td>${c.studentCount}</td>
-                    <td>${c.coursePopularity}</td>
+                return `<tr data-course-id="${c.id}" class="${String(c.id) === String(selectedCourseId) ? 'selected' : ''}">
+                    ${visibleColumns().map(column => `<td>${courseCellHTML(c, column.key)}</td>`).join('')}
+                    <td><button class="table-action" type="button" data-edit-course="${c.id}">${c.isScenario ? 'Preview' : 'Edit'}</button></td>
                 </tr>`;
             }).join('');
         }
 
         document.getElementById('thead').addEventListener('click', e => {
             const th = e.target.closest('th');
-            if (!th) return;
+            if (!th || !th.dataset.key) return;
             const key = th.dataset.key;
             if (sortCol === key) sortDir *= -1;
             else { sortCol = key; sortDir = 1; }
             render();
+        });
+
+        document.getElementById('tbody').addEventListener('click', e => {
+            const editButton = e.target.closest('[data-edit-course]');
+            const row = e.target.closest('tr[data-course-id]');
+            const courseId = editButton ? editButton.dataset.editCourse : row?.dataset.courseId;
+            if (!courseId) return;
+            selectedCourseId = Number(courseId);
+            renderCourseEditor(selectedCourseId);
+            render();
+        });
+
+        document.getElementById('course-editor').addEventListener('submit', e => {
+            e.preventDefault();
+            saveCourseEdits(e.target);
+        });
+
+        document.getElementById('course-editor').addEventListener('click', e => {
+            const closeButton = e.target.closest('[data-editor-close]');
+            if (closeButton) {
+                selectedCourseId = null;
+                renderCourseEditor();
+                render();
+                return;
+            }
+
+            const deleteButton = e.target.closest('[data-delete-course]');
+            if (deleteButton) deleteCourse(Number(deleteButton.dataset.deleteCourse));
+        });
+
+        document.getElementById('field-menu-button').addEventListener('click', e => {
+            e.stopPropagation();
+            const menu = document.getElementById('field-menu');
+            const nextHidden = !menu.hidden;
+            menu.hidden = nextHidden;
+            e.currentTarget.setAttribute('aria-expanded', String(!nextHidden));
+            positionFieldMenu();
+        });
+
+        document.getElementById('field-menu').addEventListener('click', e => {
+            e.stopPropagation();
+            if (e.target.closest('[data-reset-fields]')) {
+                visibleColumnKeys = [...defaultVisibleColumnKeys];
+                saveVisibleColumnKeys();
+                renderFieldMenu();
+                render();
+            }
+        });
+
+        document.getElementById('field-menu').addEventListener('change', e => {
+            const toggle = e.target.closest('[data-column-toggle]');
+            if (!toggle) return;
+            setColumnVisibility(toggle.dataset.columnToggle, toggle.checked);
+        });
+        window.addEventListener('resize', positionFieldMenu);
+
+        document.addEventListener('click', e => {
+            if (e.target.closest('#field-picker')) return;
+            document.getElementById('field-menu').hidden = true;
+            document.getElementById('field-menu').style.left = '0px';
+            document.getElementById('field-menu-button').setAttribute('aria-expanded', 'false');
         });
 
         ['search', 'filter-subject', 'filter-type', 'filter-level', 'filter-pattern'].forEach(id => {
@@ -315,7 +2997,87 @@
             document.getElementById(id).addEventListener('change', render);
         });
 
+        ['what-if-algebra', 'what-if-cap'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => applyWhatIfFromControls());
+        });
+        ['what-if-engineering-lab', 'what-if-floor3-electives'].forEach(id => {
+            document.getElementById(id).addEventListener('change', () => applyWhatIfFromControls());
+        });
+        document.getElementById('what-if-reset').addEventListener('click', resetWhatIfScenario);
+
+        document.getElementById('journey-profile-list').addEventListener('click', event => {
+            const button = event.target.closest('[data-journey-profile]');
+            if (!button) return;
+            const profile = journeyProfiles.find(item => item.id === button.dataset.journeyProfile);
+            setActiveJourneyProfile(button.dataset.journeyProfile, profile ? `${profile.name} preview loaded` : '');
+        });
+
+        document.getElementById('journey-profile-list').addEventListener('keydown', event => {
+            const keys = ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'];
+            if (!keys.includes(event.key)) return;
+            event.preventDefault();
+
+            const currentIndex = Math.max(0, journeyProfiles.findIndex(profile => profile.id === activeJourneyId));
+            let nextIndex = currentIndex;
+            if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+                nextIndex = (currentIndex + 1) % journeyProfiles.length;
+            } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+                nextIndex = (currentIndex - 1 + journeyProfiles.length) % journeyProfiles.length;
+            } else if (event.key === 'Home') {
+                nextIndex = 0;
+            } else if (event.key === 'End') {
+                nextIndex = journeyProfiles.length - 1;
+            }
+
+            const nextProfile = journeyProfiles[nextIndex];
+            setActiveJourneyProfile(nextProfile.id, `${nextProfile.name} preview loaded`);
+        });
+
+        document.getElementById('journey-detail').addEventListener('click', event => {
+            const floorButton = event.target.closest('[data-journey-floor]');
+            if (!floorButton) return;
+            renderClassroomMap(floorButton.dataset.journeyFloor);
+            document.getElementById('journey-status').textContent = `Classroom map switched to Floor ${floorButton.dataset.journeyFloor}`;
+        });
+
+        document.getElementById('equity-grade-tabs').addEventListener('click', event => {
+            const button = event.target.closest('[data-equity-grade]');
+            if (!button) return;
+            setActiveEquityGrade(button.dataset.equityGrade);
+        });
+
+        document.getElementById('equity-grade-tabs').addEventListener('keydown', event => {
+            const keys = ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'];
+            if (!keys.includes(event.key)) return;
+            event.preventDefault();
+
+            const currentIndex = Math.max(0, equityGrades.indexOf(activeEquityGrade));
+            let nextIndex = currentIndex;
+            if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+                nextIndex = (currentIndex + 1) % equityGrades.length;
+            } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+                nextIndex = (currentIndex - 1 + equityGrades.length) % equityGrades.length;
+            } else if (event.key === 'Home') {
+                nextIndex = 0;
+            } else if (event.key === 'End') {
+                nextIndex = equityGrades.length - 1;
+            }
+
+            setActiveEquityGrade(equityGrades[nextIndex]);
+        });
+
+        document.getElementById('equity-body').addEventListener('click', event => {
+            const button = event.target.closest('[data-equity-subject]');
+            if (!button) return;
+            focusDirectorySubject(button.dataset.equitySubject);
+        });
+
+        syncWhatIfControls();
+        renderFieldMenu();
+        renderCourseEditor();
         render();
+        renderStudentJourney();
+        renderEquityLens();
     })();
     </script>
 </body>

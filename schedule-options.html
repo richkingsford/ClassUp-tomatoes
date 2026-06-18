@@ -70,10 +70,17 @@
         .option-header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
             flex-wrap: wrap;
             gap: 8px;
             margin-bottom: 12px;
+        }
+
+        .option-heading {
+            display: grid;
+            gap: 4px;
+            min-width: 220px;
+            flex: 1;
         }
 
         .option-title {
@@ -82,7 +89,15 @@
             margin: 0;
         }
 
-        .fit-score {
+        .option-description {
+            margin: 0;
+            color: #4b5563;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .favorite-badge {
             background: #ecf6ff;
             border: 1px solid #c8def6;
             border-radius: 999px;
@@ -90,6 +105,15 @@
             color: #1e6daa;
             font-weight: 700;
             font-size: 14px;
+            max-width: 310px;
+            text-align: center;
+            line-height: 1.25;
+        }
+
+        .favorite-badge.warning {
+            background: #fef2f2;
+            border-color: #fecaca;
+            color: #991b1b;
         }
 
         .days-grid {
@@ -134,16 +158,6 @@
             color: #4b5563;
             font-size: 13px;
             margin-top: 1px;
-        }
-
-        .notes {
-            margin: 0;
-            padding: 10px 12px;
-            background: #fff6e5;
-            border: 1px solid #efc16a;
-            border-radius: 9px;
-            color: #6b7280;
-            font-size: 14px;
         }
 
         .actions {
@@ -279,9 +293,9 @@
 </head>
 <body>
     <div class="container">
-        <h1>Review Your 3 Schedule Options</h1>
+        <h1>Start with an option</h1>
         <div class="greeting">Hi Hailey Kingsford, Senior at Riverbend High School</div>
-        <p class="subtitle">Step through each option, compare your A/B days, and choose the one you like best before fine-tuning details.</p>
+        <p class="subtitle">Pick the schedule starting point that fits best. Each option explains what it protects and how it differs before you fine-tune details.</p>
 
         <div id="summary" class="summary">Option 1 of 3</div>
 
@@ -291,8 +305,11 @@
 
         <section id="option-card" class="option-card" hidden>
             <div class="option-header">
-                <h2 id="option-title" class="option-title">Option 1</h2>
-                <span id="fit-score" class="fit-score">Fit Score: --</span>
+                <div class="option-heading">
+                    <h2 id="option-title" class="option-title">Option 1</h2>
+                    <p id="option-description" class="option-description"></p>
+                </div>
+                <span id="favorite-badge" class="favorite-badge">Secures your top 3 favorites</span>
             </div>
 
             <div class="days-grid">
@@ -305,8 +322,6 @@
                     <ol id="bday-list" class="class-list"></ol>
                 </div>
             </div>
-
-            <p id="option-notes" class="notes"></p>
         </section>
 
         <div class="option-nav">
@@ -323,18 +338,20 @@
 
     <script>
         const REQUIRED_SUBJECTS = ["English", "Mathematics", "Science", "History", "Physical"];
+        const PRIORITY_POINT_BUDGET = 10;
+        const PRIORITY_ELIGIBLE_COUNT = 3;
 
         const rankedInterests = parseArrayFromStorage('rankedInterests');
-        const strongPreferenceCounts = parseObjectFromStorage('strongPreferenceCounts');
+        const priorityPointCounts = normalizePriorityPointCounts(loadPriorityPointCounts(), rankedInterests);
 
         const summaryEl = document.getElementById('summary');
         const optionCardEl = document.getElementById('option-card');
         const emptyStateEl = document.getElementById('empty-state');
         const optionTitleEl = document.getElementById('option-title');
-        const fitScoreEl = document.getElementById('fit-score');
+        const favoriteBadgeEl = document.getElementById('favorite-badge');
+        const optionDescriptionEl = document.getElementById('option-description');
         const adayListEl = document.getElementById('aday-list');
         const bdayListEl = document.getElementById('bday-list');
-        const notesEl = document.getElementById('option-notes');
         const dotsEl = document.getElementById('dots');
         const prevArrow = document.getElementById('prev-arrow');
         const nextArrow = document.getElementById('next-arrow');
@@ -383,7 +400,7 @@
                 return;
             }
 
-            options = buildScheduleOptions(electives, strongPreferenceCounts);
+            options = buildScheduleOptions(electives, priorityPointCounts);
             localStorage.setItem('scheduleOptions', JSON.stringify(options));
 
             renderDots();
@@ -400,32 +417,116 @@
             fineTuneBtn.disabled = true;
         }
 
-        function buildScheduleOptions(electives, preferenceMap) {
+        function loadPriorityPointCounts() {
+            const currentPoints = parseObjectFromStorage('priorityPointCounts');
+
+            if (Object.keys(currentPoints).length > 0) {
+                return currentPoints;
+            }
+
+            return parseObjectFromStorage('strongPreferenceCounts');
+        }
+
+        function normalizePriorityPointCounts(rawPoints, rankedSubjects) {
+            const eligibleSubjects = new Set(rankedSubjects.slice(0, PRIORITY_ELIGIBLE_COUNT));
+            const normalized = {};
+
+            rankedSubjects.slice(0, PRIORITY_ELIGIBLE_COUNT).forEach((subject) => {
+                const pointValue = Math.floor(Number(rawPoints[subject]) || 0);
+                if (eligibleSubjects.has(subject) && pointValue > 0) {
+                    normalized[subject] = Math.min(pointValue, PRIORITY_POINT_BUDGET);
+                }
+            });
+
+            let pointTotal = Object.values(normalized).reduce((sum, value) => sum + value, 0);
+            for (let index = PRIORITY_ELIGIBLE_COUNT - 1; pointTotal > PRIORITY_POINT_BUDGET && index >= 0; index -= 1) {
+                const subject = rankedSubjects[index];
+                const current = normalized[subject] || 0;
+                const refund = Math.min(current, pointTotal - PRIORITY_POINT_BUDGET);
+
+                if (refund > 0) {
+                    normalized[subject] = current - refund;
+                    pointTotal -= refund;
+                }
+
+                if (normalized[subject] <= 0) {
+                    delete normalized[subject];
+                }
+            }
+
+            return normalized;
+        }
+
+        function buildScheduleOptions(electives, priorityMap) {
             const requiredA = ["English", "Mathematics", "Science"];
             const requiredB = ["History", "Physical Education"];
+            const rankIndex = new Map(electives.map((subject, index) => [subject, index]));
 
-            const weighted = [...electives].sort((a, b) => {
-                const aScore = preferenceMap[a] || 0;
-                const bScore = preferenceMap[b] || 0;
-                return bScore - aScore;
+            const byPriority = [...electives].sort((a, b) => {
+                const pointDifference = (priorityMap[b] || 0) - (priorityMap[a] || 0);
+                return pointDifference || rankIndex.get(a) - rankIndex.get(b);
             });
 
             const byRank = [...electives];
-            const balanced = interleaveArrays(weighted, byRank).slice(0, electives.length);
+            const balanced = interleaveArrays(byPriority, byRank).slice(0, electives.length);
+            const smartBackup = buildSmartBackupElectives(byRank, byPriority, priorityMap);
             const sectionCatalog = createSectionCatalog(electives);
 
-            const option1Electives = byRank.slice(0, 6);
-            const option2Electives = rotateArray(weighted, 1).slice(0, 6);
-            const option3Electives = rotateArray(balanced, 2).slice(0, 6);
+            const option1Electives = byPriority.slice(0, 6);
+            const option2Electives = balanced.slice(0, 6);
+            let option3Electives = smartBackup.slice(0, 6);
+            let option3Unavailable = electives.find((subject) => !option3Electives.includes(subject));
+
+            if (!option3Unavailable && option3Electives.length > PRIORITY_ELIGIBLE_COUNT) {
+                option3Unavailable = option3Electives[option3Electives.length - 1];
+                option3Electives = option3Electives.filter((subject) => subject !== option3Unavailable);
+            }
 
             return [
-                buildOption(1, requiredA, requiredB, option1Electives, 92, 'Leans heavily into your ranked order and top classes.', sectionCatalog),
-                buildOption(2, requiredA, requiredB, option2Electives, 95, 'Optimized around your Strong Preference points.', sectionCatalog),
-                buildOption(3, requiredA, requiredB, option3Electives, 89, 'Balanced mix between rank order and preference strength.', sectionCatalog)
+                buildOption(
+                    1,
+                    'Priority First',
+                    'Locks onto your top 3 favorites before filling the rest.',
+                    requiredA,
+                    requiredB,
+                    option1Electives,
+                    'Starts with your strongest signals, then fills from rank order.',
+                    priorityMap,
+                    sectionCatalog
+                ),
+                buildOption(
+                    2,
+                    'Balanced Mix',
+                    'Keeps your top 3 favorites central while adding range.',
+                    requiredA,
+                    requiredB,
+                    option2Electives,
+                    'Blends Priority Points with your overall ranking across both days.',
+                    priorityMap,
+                    sectionCatalog
+                ),
+                buildOption(
+                    3,
+                    'Backup Smart',
+                    'Secures your top 3 favorites with safer backups nearby.',
+                    requiredA,
+                    requiredB,
+                    option3Electives,
+                    'Keeps boosted classes while rotating in backup choices that still work.',
+                    priorityMap,
+                    sectionCatalog,
+                    option3Unavailable
+                        ? {
+                            badgeLabel: `${option3Unavailable} isn't available with this schedule`,
+                            badgeTone: 'warning',
+                            unavailableSubject: option3Unavailable
+                        }
+                        : {}
+                )
             ];
         }
 
-        function buildOption(id, requiredA, requiredB, electives, fitScore, notes, sectionCatalog) {
+        function buildOption(id, label, description, requiredA, requiredB, electives, notes, priorityMap, sectionCatalog, meta = {}) {
             const aElectives = electives.filter((_, index) => index % 2 === 0).slice(0, 3);
             const bElectives = electives.filter((_, index) => index % 2 !== 0).slice(0, 3);
             const aDay = mixDaySchedule(requiredA, aElectives, id, 'A');
@@ -435,13 +536,23 @@
 
             return {
                 id,
-                title: `Option ${id}`,
-                fitScore,
+                title: label,
+                description,
+                favoriteBadge: meta.badgeLabel || 'Secures your top 3 favorites',
+                badgeTone: meta.badgeTone || 'default',
+                unavailableSubject: meta.unavailableSubject || '',
                 aDay,
                 bDay,
                 sectionAssignments,
                 notes
             };
+        }
+
+        function buildSmartBackupElectives(byRank, byPriority, priorityMap) {
+            const boostedSubjects = byPriority.filter((subject) => (priorityMap[subject] || 0) > 0);
+            const unboostedSubjects = byRank.filter((subject) => !boostedSubjects.includes(subject));
+
+            return [...boostedSubjects, ...rotateArray(unboostedSubjects, 2)];
         }
 
         function mixDaySchedule(requiredSubjects, electiveSubjects, optionId, dayPattern) {
@@ -582,9 +693,9 @@
 
             summaryEl.textContent = `Option ${currentIndex + 1} of ${options.length}`;
             optionTitleEl.textContent = option.title;
-            fitScoreEl.textContent = `Fit Score: ${option.fitScore}%`;
-            notesEl.textContent = option.notes;
-
+            favoriteBadgeEl.textContent = option.favoriteBadge || 'Secures your top 3 favorites';
+            favoriteBadgeEl.classList.toggle('warning', option.badgeTone === 'warning');
+            optionDescriptionEl.textContent = option.description;
             renderClassList(adayListEl, option.aDay, option.sectionAssignments);
             renderClassList(bdayListEl, option.bDay, option.sectionAssignments);
 

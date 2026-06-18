@@ -125,6 +125,12 @@
             font-size: 14px;
         }
 
+        .form-tools {
+            display: flex;
+            justify-content: flex-end;
+            margin: -8px 0 12px;
+        }
+
         button {
             display: block;
             margin: 0 auto;
@@ -184,29 +190,59 @@
         }
 
         .random-pick-btn {
-            position: fixed;
-            left: 12px;
-            bottom: 12px;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            border: 1px solid rgba(18, 55, 94, 0.2);
-            background: rgba(18, 55, 94, 0.08);
-            color: #12375e;
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            border: 1px solid #b8c9dd;
+            background: #f8fbff;
             display: grid;
             place-items: center;
             cursor: pointer;
-            opacity: 0.02;
-            transition: opacity 0.2s ease;
+            transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
             box-shadow: none;
             padding: 0;
             margin: 0;
-            z-index: 20;
         }
 
         .random-pick-btn:hover {
-            opacity: 0.12;
-            transform: none;
+            border-color: #2f84c8;
+            background: #eef7ff;
+            transform: translateY(-1px);
+            box-shadow: none;
+        }
+
+        .dice-icon {
+            width: 14px;
+            height: 14px;
+            border: 1.5px solid #12375e;
+            border-radius: 4px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 1px;
+            padding: 2px;
+            box-sizing: border-box;
+            transform: rotate(-8deg);
+        }
+
+        .dice-icon span {
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            background: #12375e;
+            align-self: center;
+            justify-self: center;
+        }
+
+        .dice-icon span:nth-child(1) { grid-area: 1 / 1; }
+        .dice-icon span:nth-child(2) { grid-area: 1 / 3; }
+        .dice-icon span:nth-child(3) { grid-area: 2 / 2; }
+        .dice-icon span:nth-child(4) { grid-area: 3 / 1; }
+        .dice-icon span:nth-child(5) { grid-area: 3 / 3; }
+
+        .random-pick-btn:focus-visible {
+            outline: 3px solid rgba(47, 132, 200, 0.28);
+            outline-offset: 2px;
         }
 
         @media (max-width: 640px) {
@@ -233,9 +269,27 @@
     <div class="container">
         <h1>Select Your Interests</h1>
         <div class="greeting">Hi Hailey Kingsford, Senior at Riverbend High School</div>
-        <p>Pick classes you are interested in. Core graduation subjects are already selected for you, and your electives help us build your first schedule options.</p>
+        <p>Pick classes you are interested in. Your required subjects and electives help us build your first schedule options.</p>
 
         <form id="interests-form">
+            <div class="form-tools">
+                <button
+                    type="button"
+                    id="random-pick-btn"
+                    class="random-pick-btn"
+                    aria-label="Randomly select interests"
+                    title="Randomly select interests"
+                >
+                    <span class="dice-icon" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+            </div>
+
             <div class="interests">
             <div class="interest-item">
                 <input type="checkbox" id="algebra" name="interests" value="Algebra">
@@ -286,7 +340,7 @@
                 <label for="engineering">Engineering</label>
             </div>
             <div class="interest-item required">
-                <input type="checkbox" id="english" name="interests" value="English" checked disabled>
+                <input type="checkbox" id="english" name="interests" value="English">
                 <label for="english">English</label>
                 <span class="required-label">Required</span>
             </div>
@@ -311,7 +365,7 @@
                 <label for="health">Health</label>
             </div>
             <div class="interest-item required">
-                <input type="checkbox" id="history" name="interests" value="History" checked disabled>
+                <input type="checkbox" id="history" name="interests" value="History">
                 <label for="history">History</label>
                 <span class="required-label">Required</span>
             </div>
@@ -324,7 +378,7 @@
                 <label for="literature">Literature</label>
             </div>
             <div class="interest-item required">
-                <input type="checkbox" id="mathematics" name="interests" value="Mathematics" checked disabled>
+                <input type="checkbox" id="mathematics" name="interests" value="Mathematics">
                 <label for="mathematics">Mathematics</label>
                 <span class="required-label">Required</span>
             </div>
@@ -341,7 +395,7 @@
                 <label for="photography">Photography</label>
             </div>
             <div class="interest-item required">
-                <input type="checkbox" id="physical" name="interests" value="Physical" checked disabled>
+                <input type="checkbox" id="physical" name="interests" value="Physical">
                 <label for="physical">Physical Education</label>
                 <span class="required-label">Required</span>
             </div>
@@ -358,7 +412,7 @@
                 <label for="robotics">Robotics</label>
             </div>
             <div class="interest-item required">
-                <input type="checkbox" id="science" name="interests" value="Science" checked disabled>
+                <input type="checkbox" id="science" name="interests" value="Science">
                 <label for="science">Science</label>
                 <span class="required-label">Required</span>
             </div>
@@ -392,20 +446,10 @@
                 <p><strong id="required-summary">Required Subjects Selected: 0</strong></p>
                 <p><strong id="elective-summary">Elective Subjects Selected: 0 of 0</strong></p>
             </div>
-            <p class="helper-text" id="helper-text">Select exactly 7 electives to continue.</p>
+            <p class="helper-text" id="helper-text">Select 5 required subjects and exactly 7 electives to continue.</p>
             <button type="button" id="next-btn" disabled>Next: Rank Your Interests</button>
         </form>
     </div>
-
-    <button
-        type="button"
-        id="random-pick-btn"
-        class="random-pick-btn"
-        aria-label="Randomly select electives"
-        title="Randomly select electives"
-    >
-        ○
-    </button>
 
     <script>
         const ELECTIVE_LIMIT = 7;
@@ -416,10 +460,19 @@
         const randomPickButton = document.getElementById('random-pick-btn');
 
         function pickRandomElectives() {
-            electiveInputs.forEach((input) => {
+            allInputs.forEach((input) => {
                 input.checked = false;
+            });
+
+            electiveInputs.forEach((input) => {
                 input.disabled = false;
             });
+
+            allInputs
+                .filter((input) => requiredSubjects.includes(input.value))
+                .forEach((input) => {
+                    input.checked = true;
+                });
 
             const shuffled = [...electiveInputs].sort(() => Math.random() - 0.5);
             shuffled.slice(0, ELECTIVE_LIMIT).forEach((input) => {
@@ -435,7 +488,7 @@
             const electivesSelected = electiveInputs.filter((input) => input.checked).length;
 
             document.getElementById('required-summary').textContent =
-                `Required Subjects Selected: ${requiredSelected}`;
+                `Required Subjects Selected: ${requiredSelected} of ${requiredSubjects.length}`;
             document.getElementById('elective-summary').textContent =
                 `Elective Subjects Selected: ${electivesSelected} of ${ELECTIVE_LIMIT}`;
 
@@ -450,7 +503,7 @@
             nextButton.disabled = !canContinue;
             helper.textContent = canContinue
                 ? 'Great. You are ready to rank your interests.'
-                : `Select exactly ${ELECTIVE_LIMIT} electives to continue.`;
+                : `Select ${requiredSubjects.length} required subjects and exactly ${ELECTIVE_LIMIT} electives to continue.`;
         }
 
         allInputs.forEach((input) => {
